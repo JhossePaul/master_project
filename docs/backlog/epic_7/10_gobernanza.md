@@ -1,6 +1,6 @@
 # Paso 10. Feature 7.11: Data Card, Model Card y FMEA
 
-* **Estado (2026-11-28):** Pendiente y **urgente** (con la tesis, lo que falta para terminar). Los pasos 1 a 9 que describe ya están construidos.
+* **Estado (2026-11-29):** **Terminado** en lo imprescindible: los tres documentos. La página `/gobernanza` (deseable, sección 4) queda **pendiente**.
 * **Nivel:** imprescindible (los documentos); la página del portal, deseable.
 * **Depende de:** pasos 1 a 8, porque los documentos describen lo que quedó construido. Como solo toca `docs/governance/`, puede correr en una sesión paralela cuando los pasos 1 a 8 estén terminados.
 * **Objetivo:** que los tres documentos de `docs/governance/` reflejen lo decidido en EPIC-5, lo desplegado en EPIC-6 y el portal de EPIC-7, sin texto de la especificación anterior (Delora como propuesta, entropía 0.65, 768 dimensiones, paridad dialectal sintética, "priorizar incidencias").
@@ -62,10 +62,41 @@
 
 ## Terminado cuando
 
-* [ ] Los tres documentos reflejan lo decidido y lo construido, y `grep -i -E "delora|0\.65|768|paridad dialectal|incidencias"` en `docs/governance/{data_card,model_card,ethical_fmea_matrix}.md` solo encuentra menciones históricas explícitas (Delora como resultado negativo).
-* [ ] F-15, F-19 y F-22 a F-25 están calificadas.
-* [ ] (Deseable) `/gobernanza` muestra los tres documentos.
+* [x] Los tres documentos reflejan lo decidido y lo construido, y `grep -i -E "delora|0\.65|768|paridad dialectal|incidencias"` en `docs/governance/{data_card,model_card,ethical_fmea_matrix}.md` solo encuentra menciones históricas explícitas (Delora como resultado negativo).
+* [x] F-15, F-19 y F-22 a F-25 están calificadas (y las dos filas nuevas, F-26 y F-27).
+* [ ] (Deseable) `/gobernanza` muestra los tres documentos. Pendiente.
 
 ## Avance
 
-_(Se llena al ejecutar.)_
+* **Documentos (2026-11-29):** Model Card 0.2 (conserva la numeración de los 12 límites, que citan otros reportes, y suma el 13 y el 14), Data Card 0.4 y FMEA reescrita en lenguaje común, sin códigos del backlog, con F-26 (texto en la laptop al etiquetar en Streamlit) y F-27 (avisos que nadie recibe). En `epic_5.md` se corrigió la línea de `docs/governance/`; las otras menciones de la `v0.2` son registro de lo que entregó 5.2.
+* **Comprobaciones:** el `grep` de menciones obsoletas deja tres coincidencias: Delora como resultado negativo en la Model Card y en F-13, y el "0.65" que es el límite inferior del IC de κ de las estrellas (0.65–0.72), no el umbral de entropía. Los enlaces y las anclas de los tres documentos resuelven y las 25 filas con calificación multiplican bien. Los hechos del portal y de la inferencia se verificaron leyendo el código; no se consultó GCP ni Kaggle.
+* **Decisiones del autor (2026-11-28 y 29), en S·O·D = RPN:**
+
+| Tema | Decisión |
+| :--- | :--- |
+| F-15 | 5·1·7 = 35; si otra cuenta recibe el rol de analista, O sube a 2 (70) |
+| F-22 | Se amplía a todo el texto libre del portal; 5·2·7 = 70 por los campos sin DLP |
+| F-23, F-24, F-25 | 5·2·5 = 50; 2·2·7 = 28; 3·1·10 = 30 |
+| F-26 (Streamlit) | 5·2·7 = 70; D baja a 4 cuando una prueba verifique que no se escribe texto en disco |
+| F-27 (avisos) | 3·8·5 = 120, sobre el umbral; acción a cargo del autor |
+| F-17 y F-20 | D sube a 7 (63 y 56): sus controles de detección no operan |
+| F-19 | Confirmada; los controles del cockpit están en el código |
+| F-09 y F-11 | F-09 cerrada; F-11 sigue abierta hasta respaldar y borrar las copias |
+| Introducción | Calificaciones del autor sin validación independiente; Data Owner y QA serían requisito de un uso real |
+| Kaggle | El dataset sin borrar (`voc-training-202610260031`) queda como acción abierta de F-13 |
+| Accesos | Hoy solo la cuenta del autor |
+
+* **Diferencias entre lo que decía el backlog y lo construido** (los documentos describen lo construido):
+  * a Kaggle van ids de *tokens* con el tokenizador, así que el texto se puede reconstruir; "ids de tokens, no texto" (`epic_6.md`, restricciones de despliegue) no es anonimización;
+  * `bbva.com` no entra al portal (bloqueo de su Workspace);
+  * los registros de auditoría de BigQuery no identifican a quien usa el portal, y no hay registro de qué reseña se leyó; no se comprobó en dev que estén activos;
+  * la regla de solo inserción la cumple el código, no IAM, y el TDS sí se actualiza;
+  * el delta usa 4 GiB (la Model Card 0.1 decía 2 GiB).
+* **Hallazgos de código, para la sesión principal** (fuera de las rutas de este paso; candidatos a EPIC-8):
+  1. **Con fecha límite:** `ml_inference/monitor/quality.py` calcula el κ solo del último trimestre cerrado y con la muestra completa. Si las 300 del 3T no se revisan antes del 2026-12-31, el monitor no lo calculará.
+  2. Sin DLP: ticket de alerta, nombre curado de tópico (lo ve el lector) y motivos; el buscador no avisa sobre datos personales y el aviso de la revisión promete un reemplazo que DLP no garantiza.
+  3. El dataset de Kaggle y `rescore/<corrida>/texts/` solo se borran si la corrida termina bien, y el ciclo de vida de 7 días no cubre `rescore/`.
+  4. `promote` por línea de comandos no exige un *re-scoring* verificado (el botón del portal sí).
+  5. No hay avisos por fallos de Jobs, ingesta o DLP.
+  6. Quien es analista y revisor puede ver en el Explorador la predicción de un caso a ciegas.
+* **Pendiente:** la página `/gobernanza` (sección 4).
