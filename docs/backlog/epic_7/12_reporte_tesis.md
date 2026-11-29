@@ -1,6 +1,6 @@
 # Paso 12. Feature 7.4: Reporte de la tesis
 
-* **Estado (2026-11-28):** Pendiente y **urgente**: el portal ya está cerrado, así que la tesis es lo que falta para terminar el proyecto (la prioridad mínima del 2026-10-25 solo la ponía detrás del portal). `docs/thesis/` todavía no existe.
+* **Estado (2026-11-29):** **borrador en Markdown terminado**, en la rama `claude/tesis-redaccion-d26a4a`, para que el autor lo revise y lo reescriba. Están los capítulos 1 a 5, el resumen, el glosario, `references.json` (52 entradas verificadas) y `tools/check_thesis.py`, que pasa. Falta: los datos de portada que no se dieron (programa, asesor y año), la revisión del autor, la sección `/reporte` del portal con D3 (sección 3) y el tag `tesis-v1`.
 * **Depende de:** el aporte reformulado del autor (insumo 1) y su visto bueno al índice (insumo 3). No espera al paso 11.
 * **Objetivo:** la tesis redactada, publicada como sección del portal con un submenú por capítulo. Cuenta una historia en lenguaje humano y académico. **No es una copia de los reportes de `docs/analytics/`:** esos reportes son la evidencia de la experimentación, se conservan como histórico y la tesis los usa como fuente de cifras. Es una **foto versionada** (fecha y commit) que no cambia con la operación diaria.
 
@@ -156,4 +156,25 @@ Cada archivo lleva la fecha de corte y la consulta que lo produjo. Ningún archi
 
 ## Avance
 
-_(Se llena al ejecutar.)_
+**2026-11-28 y 2026-11-29: borrador en Markdown (rama `claude/tesis-redaccion-d26a4a`).**
+
+* **Decisiones del autor** (2026-11-28, en esta sesión):
+  * **Aporte:** la opción A, medición y operación: las estrellas son una etiqueta ruidosa (12.5 %), RoBERTuito ajustado con la plata empata con Gemini en el *test* (κ 0.929 contra 0.943) y el *gap* en estrellas se estima con PPI; después se opera con MLOps, HITL y gobernanza. Las preguntas P1 a P4 están en la introducción.
+  * **Título:** «*Label Noise Bias* y *Satisfaction Gap* en reseñas de apps bancarias mexicanas: estimación con PPI y operación con MLOps y revisión humana». El programa, el asesor y el año quedan como marcadores en `thesis.json` y en la portada.
+  * **Índice detallado:** aprobado tal cual ([`indice_detallado.md`](../../thesis/indice_detallado.md)).
+  * **Alcance:** primero solo Markdown (`.md`, no MDX), legible en GitHub; la sección del portal va después. Las figuras son tablas con los datos del JSON, más un registro (`figuras.json`, 16 figuras) que dice qué gráfica de D3 las dibujará.
+  * **Agregados de BigQuery:** no se exportaron; la tesis usa solo los JSON de `docs/analytics/` y las cifras de operación de [`epics.md`](../epics.md). `tools/export_thesis_aggregates.py` y `docs/thesis/data/` quedan para cuando se haga el portal.
+* **Hecho:**
+  * `docs/thesis/`: portada con resumen, capítulos 1 a 4 (unas 34 000 palabras), referencias generadas de `references.json` y un glosario de 67 términos. Los bancos aparecen siempre con su seudónimo; BBVA, solo en la declaración de patrocinio.
+  * Las referencias: 52 entradas verificadas en su página primaria, en `references.json` y en la sección 12.1 de [`references.md`](../../governance/references.md), con las correcciones de autor y año (Aralikatte et al., 2018; Abaiyan et al., 2026; Zuhir et al., 2025, que resuelve el «Zuhir 2025» del caso de uso; y PPI++, 2026).
+  * `tools/check_thesis.py` y sus pruebas (98 % de cobertura). Verifica que no haya nombres reales de banco fuera del patrocinio, columnas de reseña en `data/`, citas sin verificar, enlaces rotos, figuras sin registro ni códigos del backlog, y que `05_referencias.md` esté al día. La prueba `test_la_tesis_del_repo_pasa` lo corre sobre `docs/thesis/` en el paso de CI de `tools/tests`.
+* **Cifras corregidas al redactar** (la tesis usa la vigente o la del JSON, y aquí se anota para corregir los reportes si el autor quiere):
+  * el *gap* por banco del KPI adoptado (clases) va de +0.10 a +0.26; el +0.27 del registro de decisión y del README es la variante con probabilidades;
+  * «2 a 4 veces más estrecho con PPI» vale para el corpus; por banco va de 1.5 a 5.7;
+  * «17–23 % de error en los casos difíciles revisando el 20 %»: el 23 % es sin revisión y revisando el 20 % queda en ~17–18 %;
+  * el *test* no tiene matriz de confusión, así que la figura 3.3 usa la del *dev* aleatorio;
+  * el *backfill* en la T4 tomó ~6 min de GPU por semilla (los ~9 min eran la proyección);
+  * las familias del histórico se midieron en 659 416 textos por $60.61 (la proyección era de ~788 000 y ~$72);
+  * nombres propios: 0 en 1 000 (cota de 0.3 %, del reporte del oro), contra las 1 300 y el ~0.4 % de la Model Card y la FMEA.
+* **Para el autor al revisar:** el capítulo 4.2 dice que los ids de tokens del *re-scoring* en Kaggle se pueden volver a convertir en texto con el tokenizador público, así que el riesgo es el mismo que subir texto; la FMEA dice «nunca texto». Los umbrales de 94 % (acuerdo con Gemini) y 53 % (familias) no tienen una derivación escrita en los reportes: la tesis los describe como debajo del mínimo observado y cerca del límite inferior del IC.
+* **Falta:** los datos de portada; la revisión y reescritura del autor; la sección `/reporte` del portal (MDX, D3, `<Cite>`, `<Figure>`) con los agregados de BigQuery; el tag `tesis-v1` con su commit en `thesis.json`; que la Model Card y la Data Card enlacen los capítulos (paso 10).

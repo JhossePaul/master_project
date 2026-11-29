@@ -1,0 +1,271 @@
+{
+  "fig3_01_estrellas_vs_oro": {
+    "numero": "3.1",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Estrellas contra la clase del texto: conteos del oro (dev aleatorio de la segunda ronda) y proporciones ponderadas de la plata de Gemini.",
+    "source": [
+      "../analytics/labeling/gold_v1_metrics.json",
+      "../analytics/labeling/silver_v0_metrics.json"
+    ],
+    "claves": [
+      "poblacion_dev_aleatorio.confusion_estrellas",
+      "plata_por_estrellas"
+    ],
+    "grafica": "matriz de calor 5 × 3 (estrellas × clase del texto) con los conteos del oro, y al lado barras apiladas al 100 % por nivel de estrellas con la plata ponderada",
+    "como_leerla": "Con una etiqueta perfecta, las 1–2★ serían todas NEG y las 4–5★ todas POS. Los conteos del oro no son poblacionales (el diseño sobremuestrea las 3–4★); la plata sí está ponderada."
+  },
+  "fig3_02_escalera": {
+    "numero": "3.2",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Escalera de modelos en el oro dev: κ con IC 95 % en el bloque aleatorio y en el dirigido, macro-F1 y F1 de NEU.",
+    "source": [
+      "../analytics/sentiment/sentiment_models_gold_v1_metrics.json"
+    ],
+    "claves": [
+      "oro_dev.<modelo>.muestra.kappa",
+      "oro_dev.<modelo>.muestra.kappa_ic95",
+      "oro_dev.<modelo>.muestra.macro_f1",
+      "oro_dev.<modelo>.muestra.f1_por_clase.NEU",
+      "oro_dev_dirigido.<modelo>.muestra.kappa",
+      "oro_dev_dirigido.<modelo>.muestra.kappa_ic95"
+    ],
+    "grafica": "puntos con barras de error horizontales (κ e IC 95 %), un renglón por modelo ordenado por κ del bloque aleatorio; segundo punto para el dirigido; rango de semillas como barra en los modelos con tres semillas",
+    "como_leerla": "El bloque aleatorio mide cómo reproduce cada modelo al oro en una muestra representativa; el dirigido mide los casos difíciles y no es poblacional. RoBERTuito ajustado con la plata queda a +0.021 de Gemini, sin excluir el cero."
+  },
+  "fig3_03_confusion": {
+    "numero": "3.3",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Errores por clase: (a) matriz de confusión en el dev aleatorio (el test no tiene matriz porque sus predicciones no se guardaron); (b) métricas por clase en el test.",
+    "source": [
+      "../analytics/sentiment/sentiment_models_gold_v1_metrics.json",
+      "../analytics/sentiment/sentiment_models_test_metrics.json"
+    ],
+    "claves": [
+      "oro_dev_confusion.M4_robertuito_s1",
+      "oro_dev_confusion.M9_gemini",
+      "modelos.<modelo>.muestra.f1_por_clase",
+      "modelos.<modelo>.muestra.neg_recall",
+      "modelos.<modelo>.muestra.neg_precision",
+      "m9_menos_m4_regla"
+    ],
+    "grafica": "dos matrices de calor 3 × 3 lado a lado (RoBERTuito ajustado y Gemini, dev aleatorio) y una tabla o barras agrupadas por clase con las métricas del test",
+    "como_leerla": "En la matriz, la diagonal son los aciertos: los dos modelos fallan igual en NEG y Gemini acierta más neutros. En el test, ningún IC de la diferencia por clase excluye el cero."
+  },
+  "fig3_04_confiabilidad": {
+    "numero": "3.4",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Confiabilidad de RoBERTuito ajustado (semilla desplegada) en el dev aleatorio, antes y después de la temperatura, ponderada por población.",
+    "source": [
+      "../analytics/calibration/calibration_v0_metrics.json"
+    ],
+    "claves": [
+      "modelos.M4_robertuito_s1_ppi.sin_calibrar.fiabilidad",
+      "modelos.M4_robertuito_s1_ppi.temperature.dev_fuera_de_particion.fiabilidad",
+      "modelos.M4_robertuito_s1_ppi.sin_calibrar.ece",
+      "modelos.M4_robertuito_s1_ppi.temperature.dev_fuera_de_particion.ece"
+    ],
+    "grafica": "diagrama de confiabilidad: confianza media contra acierto por intervalo, dos series (sin calibrar y con temperatura) y la diagonal de referencia; tamaño del punto proporcional al peso del intervalo",
+    "como_leerla": "En un modelo calibrado, confianza y acierto coinciden. Casi todo el peso está en el intervalo 0.9–1.0, donde la temperatura acerca la confianza al acierto; los intervalos bajos tienen pocos casos y son ruidosos."
+  },
+  "fig3_05_cobertura_riesgo": {
+    "numero": "3.5",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Cobertura y riesgo de RoBERTuito ajustado calibrado: error entre lo aceptado en el dev aleatorio (con IC 95 %) y en el dev dirigido.",
+    "source": [
+      "../analytics/calibration/selective_v0_metrics.json"
+    ],
+    "claves": [
+      "modelos.M4_robertuito_s1_ppi.por_cobertura",
+      "modelos.M4_robertuito_s1_ppi.dirigido.por_cobertura",
+      "volumen.textos_unicos_por_semana"
+    ],
+    "grafica": "curva de riesgo contra cobertura (de 0.8 a 1.0), banda del IC 95 % en el bloque aleatorio y segunda curva para el dirigido; marca vertical en el 90 % de cobertura",
+    "como_leerla": "Bajar la cobertura manda más textos a revisión y baja el error de lo aceptado. En el bloque aleatorio la curva se aplana después del 90 %; en el dirigido apenas baja."
+  },
+  "fig3_06_ancho_ppi": {
+    "numero": "3.6",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Ancho del IC 95 % con PPI frente al oro solo, por banco y en el corpus, para el texto NEG y las estrellas distintas del texto.",
+    "source": [
+      "../analytics/calibration/ppi_v0_gemini_metrics.json",
+      "../analytics/calibration/ppi_v0_m4_metrics.json"
+    ],
+    "claves": [
+      "objetivos.neg.corpus",
+      "objetivos.neg.por_banco.<banco>",
+      "objetivos.estrellas_difiere.corpus",
+      "objetivos.estrellas_difiere.por_banco.<banco>",
+      "ppi.ancho",
+      "solo_oro.ancho"
+    ],
+    "grafica": "barras horizontales agrupadas por banco (oro solo, PPI con Gemini, PPI con RoBERTuito), una faceta por medida, con la razón de anchos como etiqueta",
+    "como_leerla": "Un ancho menor es una estimación más precisa con las mismas 794 etiquetas humanas: en el corpus, de 2 a 4 veces más estrecho; por banco, de 1.5 a 5.7 veces."
+  },
+  "fig3_07_gap_banco": {
+    "numero": "3.7",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Gap en estrellas por banco (estrellas − puntaje del texto, con PPI y RoBERTuito calibrado), con el oro solo y la brecha neta ordinal como referencia.",
+    "source": [
+      "../analytics/calibration/tnss_score_v0_metrics.json",
+      "../analytics/calibration/ppi_v0_m4_metrics.json"
+    ],
+    "claves": [
+      "estimaciones.gap_clase.corpus",
+      "estimaciones.gap_clase.por_banco.<banco>.ppi",
+      "estimaciones.gap_clase.por_banco.<banco>.solo_oro",
+      "estimaciones.estrellas.por_banco",
+      "estimaciones.score_clase.por_banco",
+      "objetivos.brecha_neta.por_banco"
+    ],
+    "grafica": "barras horizontales con IC 95 % por banco (PPI), con el intervalo del oro solo como barra tenue detrás y una línea vertical en el valor del corpus",
+    "como_leerla": "Un gap positivo dice que las estrellas son más altas de lo que expresa el texto: de +0.10 (Banco Verde) a +0.26 (Banco Azul), +0.21 en el corpus. Solo el Banco Verde se separa de los demás."
+  },
+  "fig3_08_elegibilidad_banco": {
+    "numero": "3.8",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Elegibilidad por banco: cómo se resuelve el sentimiento de cada fila y qué parte entra a familias y tópicos.",
+    "source": [
+      "../analytics/eda/eligibility_v1_counts.json"
+    ],
+    "claves": [
+      "tnss_por_banco.<banco>.por_motivo",
+      "topicos_por_banco.<banco>.por_motivo.ELEGIBLE",
+      "tnss.por_motivo",
+      "topicos.por_motivo"
+    ],
+    "grafica": "barras horizontales apiladas al 100 % por banco (modelo, léxico, excluidas) y un punto aparte con la fracción elegible para familias y tópicos",
+    "como_leerla": "Las tres primeras categorías suman 100 % por banco; la fracción elegible para familias es la de negativas de dos palabras o más, que va del 15.7 % (Banco Verde) al 37.1 % (Banco Azul)."
+  },
+  "fig3_09_familias": {
+    "numero": "3.9",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Prevalencia de las familias de aspectos entre las negativas y κ autor–Gemini por familia.",
+    "source": [
+      "../analytics/eda/aspects_v2_1_metrics.json",
+      "../analytics/scale/model_monitor_v0_metrics.json",
+      "../analytics/incidents/backfill_aspects_v0_metrics.json"
+    ],
+    "claves": [
+      "poblacion_filas_neg.por_codigo",
+      "poblacion_filas_neg.actualizacion_u",
+      "poblacion_filas_neg.seguridad_s",
+      "validacion_autor.muestra.kappa_por_codigo",
+      "validacion_autor.muestra.kappa_u",
+      "validacion_autor.muestra.kappa_s",
+      "familias_gemini_muestra_v21.por_familia.<familia>.ic95",
+      "prevalencia_por_texto"
+    ],
+    "grafica": "barras horizontales de prevalencia con IC 95 % por familia y, en un panel alineado, puntos de κ con IC 95 % y una línea de referencia en κ = 0.60",
+    "como_leerla": "La prevalencia es la fracción de negativas que menciona la familia (una reseña puede tener varias). El κ con el autor va de 0.55 (falla general) a 0.86 (lentitud); la familia de último recurso tiene κ 0."
+  },
+  "fig3_10_topicos_semillas": {
+    "numero": "3.10",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Estabilidad de los tópicos entre tres semillas de UMAP en el piloto, por configuración de HDBSCAN.",
+    "source": [
+      "../analytics/topics/topics_pilot_v0_metrics.json"
+    ],
+    "claves": [
+      "grid.results[].emb",
+      "grid.results[].min_cluster_size",
+      "grid.results[].min_samples",
+      "grid.results[].topicos",
+      "grid.results[].ruido_semillas",
+      "grid.results[].ari_semillas"
+    ],
+    "grafica": "dispersión de ARI entre semillas contra número de tópicos (escala logarítmica), color por embeddings y forma según si la configuración colapsa",
+    "como_leerla": "Un ARI de 1 dice que las tres semillas dan la misma partición. Sin colapso, el ARI va de 0.40 a 0.975; en una configuración que colapsa llega a 0.113, y RoBERTuito base es estable solo porque da 2 a 5 grupos triviales."
+  },
+  "fig3_11_costos": {
+    "numero": "3.11",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Costos y benchmarks: velocidad de RoBERTuito ajustado en CPU y memoria pico, y corridas medidas de familias con Gemini y del histórico de sentimiento en GPU.",
+    "source": [
+      "../analytics/scale/benchmark_mac.json",
+      "../analytics/scale/benchmark_cloudrun-1cpu-2gi.json",
+      "../analytics/scale/benchmark_cloudrun-2cpu-4gi.json",
+      "../analytics/scale/aspects_cost_v0_metrics.json",
+      "../analytics/topics/topics_aspects_scale_v0_metrics.json",
+      "../analytics/incidents/backfill_aspects_v0_metrics.json",
+      "../analytics/scale/backfill_v0_metrics.json"
+    ],
+    "claves": [
+      "corridas[].hilos",
+      "corridas[].orden_por_longitud",
+      "corridas[].int8",
+      "corridas[].textos_por_segundo",
+      "corridas[].rss_pico_mb",
+      "costo_usd",
+      "costo_por_1000_textos_usd",
+      "costo_usd_total",
+      "log_kaggle"
+    ],
+    "grafica": "barras horizontales de textos por segundo en escala logarítmica, agrupadas por entorno y coloreadas por variante (fp32 u int8, ordenado o no); panel aparte de barras con el costo en USD de cada corrida de familias",
+    "como_leerla": "Más es más rápido; ordenar por longitud acelera unas cuatro veces en todos los entornos. Las familias cuestan lo mismo por texto en las tres corridas: el histórico de 659 416 textos costó $60.61."
+  },
+  "fig3_12_ventanas": {
+    "numero": "3.12",
+    "capitulo": "03_analisis/02_resultados.md",
+    "leyenda": "Recall de la señal de incidentes según la ventana, con tres presupuestos de días marcados, sobre 101 incidentes de una lista de medios.",
+    "source": [
+      "../analytics/incidents/signal_v0_metrics.json"
+    ],
+    "claves": [
+      "comparacion.<presupuesto>.<ventana>.recall",
+      "comparacion.<presupuesto>.<ventana>.detectados",
+      "comparacion.0.10.1.por_banco",
+      "sensibilidad_tolerancia.recall"
+    ],
+    "grafica": "líneas de recall contra largo de la ventana (escala logarítmica en días, con el mes calendario aparte), una línea por presupuesto de días marcados",
+    "como_leerla": "Con cualquier presupuesto, la ventana de un día detecta más incidentes de la lista que las largas. La lista solo mide el recall: una alerta fuera de ella puede ser un incidente que los medios no reportaron."
+  },
+  "fig4_01_extraccion": {
+    "numero": "4.1",
+    "capitulo": "04_despliegue/01_extraccion_y_sanitizacion.md",
+    "leyenda": "Extracción y sanitización: de Google Play a la tabla de reseñas sanitizadas.",
+    "source": [
+      "../operations/deployment.md",
+      "../contracts/ingestion_v2.md",
+      "../operations/full_backfill.md"
+    ],
+    "claves": [],
+    "grafica": "diagrama Mermaid (flowchart LR)",
+    "como_leerla": "La ingesta deja cada página en tres lugares (la captura en GCS, los mensajes en Pub/Sub y su estado) antes de avanzar; la sanitización lee de Pub/Sub cada día, o de las capturas en el histórico, y es la única que escribe en el TDS."
+  },
+  "fig4_02_flujo_diario": {
+    "numero": "4.2",
+    "capitulo": "04_despliegue/02_mlops_y_aiops.md",
+    "leyenda": "Flujo diario de inferencia y monitoreo semanal.",
+    "source": [
+      "../backlog/epic_6.md",
+      "../contracts/analytics_outputs_v3.md"
+    ],
+    "claves": [],
+    "grafica": "diagrama Mermaid (flowchart TB)",
+    "como_leerla": "El delta solo predice y escribe; las alertas las emite el monitor de los lunes, y los avisos salen por Pub/Sub sin texto hacia un correo."
+  },
+  "fig4_03_ciclo_de_vida": {
+    "numero": "4.3",
+    "capitulo": "04_despliegue/02_mlops_y_aiops.md",
+    "leyenda": "Ciclo de vida del modelo de sentimiento.",
+    "source": [
+      "../backlog/epic_6.md",
+      "../governance/model_card.md"
+    ],
+    "claves": [],
+    "grafica": "diagrama Mermaid (flowchart LR)",
+    "como_leerla": "La automatización llega como mucho a la regla de promoción; el paso de la candidata a las predicciones vigentes siempre pasa por una persona."
+  },
+  "fig4_04_hitl": {
+    "numero": "4.4",
+    "capitulo": "04_despliegue/02_mlops_y_aiops.md",
+    "leyenda": "Bucle de revisión humana: de dónde entran los casos y adónde van las revisiones.",
+    "source": [
+      "../contracts/analytics_outputs_v3.md",
+      "../backlog/epic_7.md"
+    ],
+    "claves": [],
+    "grafica": "diagrama Mermaid (flowchart TB)",
+    "como_leerla": "Las revisiones a ciegas miden (κ y oro nuevo) y las asistidas corrigen (reentrenamiento); las dos rutas no se mezclan."
+  }
+}
