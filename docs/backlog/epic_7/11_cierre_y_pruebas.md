@@ -1,6 +1,6 @@
 # Paso 11. Feature 7.12: Pruebas, *quality gates* y cierre del portal
 
-* **Estado (2026-10-25):** Pendiente.
+* **Estado (2026-11-28):** Pendiente. Las *quality gates* ya pasan en CI (último run de `main`, 2026-10-27); faltan la revisión de seguridad en dev, la tabla de costo, la documentación y la presentación.
 * **Nivel:** imprescindible.
 * **Depende de:** pasos 1 a 10 (los que hayan entrado en el alcance).
 * **Objetivo:** cerrar el portal funcional: las pruebas de cada paso ya existen; aquí se completan los huecos, se corre todo junto, se revisa la seguridad y el costo y se prepara la presentación. La tesis (paso 12) no es requisito de este cierre.

@@ -1,6 +1,6 @@
 # Paso 10. Feature 7.11: Data Card, Model Card y FMEA
 
-* **Estado (2026-10-25):** Pendiente.
+* **Estado (2026-11-28):** Pendiente y **urgente** (con la tesis, lo que falta para terminar). Los pasos 1 a 9 que describe ya están construidos.
 * **Nivel:** imprescindible (los documentos); la página del portal, deseable.
 * **Depende de:** pasos 1 a 8, porque los documentos describen lo que quedó construido. Como solo toca `docs/governance/`, puede correr en una sesión paralela cuando los pasos 1 a 8 estén terminados.
 * **Objetivo:** que los tres documentos de `docs/governance/` reflejen lo decidido en EPIC-5, lo desplegado en EPIC-6 y el portal de EPIC-7, sin texto de la especificación anterior (Delora como propuesta, entropía 0.65, 768 dimensiones, paridad dialectal sintética, "priorizar incidencias").

@@ -2,7 +2,7 @@
 
 * **Estado (2026-10-26):** **Cerrada.** 6.1 a 6.5 entregaron el código, la infraestructura y las pruebas; 6.6 cargó y validó todo en dev, y el delta y el monitor corrieron solos sin error. No depende de EPIC-7.
 * **Dependencias:** [EPIC-5](epic_5.md) cerrada, con el [registro de decisión](../analytics/decision_record.md) aprobado, y EPIC-1 a EPIC-4 cerradas ([estado](epics.md#cierre-de-las-épicas-1-a-4)).
-* **La consume:** [EPIC-7](epic_7.md), que lee las tablas y vistas, escribe en las de curaduría y HITL y lanza los Jobs con argumentos. Lo que EPIC-7 construye por su cuenta está en su [feature 7.0](epic_7/00_preparacion.md).
+* **La consume:** [EPIC-7](epic_7.md), que lee las tablas y vistas, escribe en las de curaduría y HITL y lanza los Jobs con argumentos. Lo que EPIC-7 construyó por su cuenta está resumido en [`epic_7.md`](epic_7.md).
 * **Directorios:**
   * `packages/voc-common/`: contratos v3 (modelos Pydantic, enums, `bq_schema`);
   * `packages/voc-nlp/`: lógica pura portada de EPIC-5 sin cambiar el criterio;

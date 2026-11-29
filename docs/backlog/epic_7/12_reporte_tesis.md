@@ -1,8 +1,7 @@
 # Paso 12. Feature 7.4: Reporte de la tesis
 
-* **Estado (2026-10-25):** Pendiente. **Prioridad mínima** (decisión del autor, 2026-10-25): va después de cerrar el portal funcional, para que los tokens se gasten primero en funcionalidad. Es lo primero que se recorta si el tiempo no alcanza.
-* **Nivel:** imprescindible en el mapa original del portal; por decisión del autor, último en el orden.
-* **Depende de:** paso 11 y los insumos del autor de la sección 1.
+* **Estado (2026-11-28):** Pendiente y **urgente**: el portal ya está cerrado, así que la tesis es lo que falta para terminar el proyecto (la prioridad mínima del 2026-10-25 solo la ponía detrás del portal). `docs/thesis/` todavía no existe.
+* **Depende de:** el aporte reformulado del autor (insumo 1) y su visto bueno al índice (insumo 3). No espera al paso 11.
 * **Objetivo:** la tesis redactada, publicada como sección del portal con un submenú por capítulo. Cuenta una historia en lenguaje humano y académico. **No es una copia de los reportes de `docs/analytics/`:** esos reportes son la evidencia de la experimentación, se conservan como histórico y la tesis los usa como fuente de cifras. Es una **foto versionada** (fecha y commit) que no cambia con la operación diaria.
 
 ## Decisiones del autor
@@ -34,7 +33,13 @@
 
 * **Redacción:** la sesión de ejecución redacta un borrador de cada capítulo a partir de los reportes y las métricas; el autor lo revisa y reescribe.
 * **Sin PDF:** la tesis vive solo en el portal.
-* **Prioridad mínima** (arriba).
+**Del cuestionario de diseño (2026-10-25 y 2026-10-26), que se retiró del backlog:**
+
+* **Seudónimos:** Banco Azul (BBVA), Verde (Azteca), Rojo (Santander), Morado (Nu) y Gris (Banorte).
+* **Patrocinio:** la introducción nombra a BBVA como patrocinador y se acepta que se puede inferir su seudónimo.
+* **Citas:** APA 7.
+* **Extensión:** sin requisito del programa; se apunta a 25 000–35 000 palabras.
+* **Resumen:** solo en español; los términos técnicos sin traducción establecida, en inglés y en cursiva la primera vez.
 
 ## 1. Insumos del autor antes de redactar
 
@@ -42,10 +47,7 @@
 | :-: | :--- | :--- |
 | 1 | El aporte reformulado (2 o 3 frases) y las preguntas de investigación | Introducción y conclusiones |
 | 2 | El título de la tesis, el nombre del programa, el autor, el asesor y el año | Portada |
-| 3 | Los seudónimos de los bancos (pregunta `D-03`) | Todas las gráficas |
-| 4 | Cómo se declara el patrocinio de BBVA sin romper la anonimización (pregunta `P-02`) | Introducción |
-| 5 | Estilo de citas (recomendado APA 7, pregunta `P-03`) | Referencias |
-| 6 | Aprobar el índice detallado de cada capítulo (sección 4, paso 1) | Cada capítulo |
+| 3 | Aprobar el índice detallado de cada capítulo (sección 4, paso 1) | Cada capítulo |
 
 ## 2. Dónde vive
 
@@ -118,7 +120,7 @@ Cada archivo lleva la fecha de corte y la consulta que lo produjo. Ningún archi
 | 3.1 Metodología | Reportes de EDA, [reglas de elegibilidad](../../analytics/eda/eligibility_rules.md), oro y plata (`labeling/`), [protocolo de modelos](../../analytics/sentiment/sentiment_models_protocol.md), diseño de calibración, de tópicos y de escala |
 | 3.2 Resultados | El [registro de decisión](../../analytics/decision_record.md) y los reportes de cada etapa, con sus JSON |
 | 3.3 Discusión y 3.4 Conclusiones | Límites de la Model Card, trabajo futuro (detección de incidentes) |
-| 4.1 Extracción y sanitización | [`epic_2.md`](../epic_2.md) a [`epic_4.md`](../epic_4.md), [contrato de ingesta](../../contracts/ingestion_v2.md), [despliegue](../../operations/deployment.md) |
+| 4.1 Extracción y sanitización | [cierre de EPIC-1 a EPIC-4](../epics.md#cierre-de-las-épicas-1-a-4) (el detalle, en el historial de git de `epic_2.md` a `epic_4.md`), [contrato de ingesta](../../contracts/ingestion_v2.md), [despliegue](../../operations/deployment.md) |
 | 4.2 MLOps y AIOps | [`epic_6.md`](../epic_6.md), [contrato v3](../../contracts/analytics_outputs_v3.md), esta épica y el portal |
 
 4. **Lenguaje común:** la tesis no cita códigos del backlog (`M4`, `P8-9`, `D12`); los describe ("RoBERTuito ajustado con la plata de Gemini").

@@ -259,7 +259,7 @@ Historia compacta. Las opciones y la evidencia de cada una están en el [registr
 | P8-9 | *Satisfaction Gap* | *Gap* en estrellas: promedio de estrellas menos el puntaje del texto (`NEG` = 1, `NEU` = 3, `POS` = 5), con PPI; +0.21 [0.17, 0.24] | 7.1, 7.4, 7.6 |
 | P8-10 | Estimaciones del portal | Crudas en las series diarias; PPI en los KPI por banco y periodo | 7.1, 7.4 |
 | P8-11 | Registro de las revisiones | Tablas `hitl_items`, `hitl_events` y `hitl_reviews`; se elimina `hitl_triage_audit_log` | 6.1, 6.2, 7.2 |
-| P8-12 | Alcance de EPIC-7 | Por niveles: imprescindible, importante y deseable ([mapa del portal](epic_7.md#mapa-del-portal)) | 7.1–7.12 |
+| P8-12 | Alcance de EPIC-7 | Por niveles: imprescindible, importante y deseable ([estado de EPIC-7](epic_7.md); el mapa original, en el historial de git) | 7.1–7.12 |
 
 ### Para 5.9
 

@@ -1,6 +1,7 @@
 # EPIC-8: Pendientes técnicos
 
-* **Estado (2026-10-25):** abierta como lista. Reúne deudas que no bloquean cerrar EPIC-6 ni empezar EPIC-7; se atienden al final del proyecto o cuando una de ellas empiece a costar.
+* **Estado (2026-11-28):** abierta como lista. Los pendientes 12 (etiquetar en Streamlit) y 13 (atender las alertas abiertas) son los urgentes.
+* **Antes:** Reúne deudas que no bloquean cerrar EPIC-6 ni empezar EPIC-7; se atienden al final del proyecto o cuando una de ellas empiece a costar.
 * **Regla:** una deuda entra aquí con su motivo y su efecto; si se decide no atenderla, se tacha con la fecha y el criterio.
 
 ---
@@ -20,9 +21,12 @@
 | 9 | **La ingesta no registra costo** (`ingestion_runs_log_v2`) | AIOps (7.9) muestra la duración derivada y el costo como "sin dato"; medirlo exigiría la exportación de Cloud Billing | Planificación de EPIC-7 (2026-10-25) |
 | 10 | **Días en hora de la Ciudad de México** en vez de UTC: `DATE(fecha, 'America/Mexico_City')` en `daily_topic_labels`, en las series diarias de la API y en todas las vistas y tablas que agrupan por día o por mes (`kpi_estimates`, `drift_metrics`), con la validación de temas diarios repetida contra los experimentos | Una reseña de las 20:00 de CDMX cuenta en el día siguiente, y eso mueve reseñas entre días en las series y en el top 5 diario. Decisión del autor (2026-10-25): no le encanta UTC, pero cambiarlo exige tocar todas las vistas que se consumen; mientras tanto el portal rotula el eje "día (UTC)" | Cuestionario de diseño de EPIC-7 (L-05) |
 | 11 | **Portal amigable en el teléfono** (ver la sección "Portal móvil") | La decisión `L-04` fijó escritorio primero: por debajo de 1 024 px solo la landing y las tarjetas se leen en una columna, y el HITL, el Explorador y la administración piden una pantalla más ancha | Revisión de la landing en dev (2026-10-26) |
-| 12 | **HITL sin espera** (la precarga del paso 4 de EPIC-7 corrigió una carrera con los guardados en camino el 2026-10-26; lo de fondo sigue abierto): sacar de BigQuery el estado de la cola y sus escrituras (ver la sección "HITL sin espera") | Con la memoria del paso 4 de EPIC-7 un caso sigue costando 2 a 4 s de escrituras en BigQuery, y buscar un texto en el TDS escanea 150 a 280 MB. Una revisión fluida pide menos de 300 ms | Revisión del autor del HITL en dev (2026-10-26) |
-| 13 | **Observar la primera alerta de deriva real de dev** (sin fecha: depende de que una serie pase su umbral al cerrar un mes) y comprobar que aparece en `/alertas` y en la landing, que llega el correo y el mensaje de Pub/Sub, y que su confirmación o descarte queda en `drift_alert_events` | La API y el portal de alertas se probaron con alertas sintéticas y con BigQuery real en un dataset desechable; lo único que no se ejerció es la emisión por el monitor (correo y Pub/Sub). No bloquea nada: si llega una alerta, se revisa; si no llega, no hay nada que corregir | Paso 7 de EPIC-7 (2026-10-26) |
+| 12 | **Etiquetar en Streamlit sobre la cola de BigQuery** (urgente; ver la sección "Etiquetado en Streamlit"). Reemplaza al antiguo "HITL sin espera" | El autor declaró la pantalla de revisión del portal inoperable para etiquetar (2026-11-28). Sin etiquetas no se calcula el κ trimestral del monitor: la muestra a ciegas del tercer trimestre lleva 22 de 300 revisiones | Decisión del autor (2026-11-28) |
+| 13 | **Atender las primeras alertas de deriva reales** (urgente): el monitor emitió 5 el 2026-11-02, todas de octubre y todas abiertas (Azteca: familias de atención y de dinero y cargos, y vocabulario fuera del léxico; BBVA: atención; Santander: diseño visual; z entre 4.4 y 7.7 con umbral 4). Revisarlas en `/alertas`, confirmarlas o descartarlas, y comprobar que llegó el correo: el canal de avisos manda a la cuenta de `alert_email` en Pulumi, que no es la cuenta de Gmail conectada a esta sesión, y en esa no hay ningún aviso | El autor creía que no había avisos porque no le llegó nada; el correo no se ha verificado y las alertas siguen sin dueño. Con ellas también se revisan los parámetros que la administración dejó nulos (tope semanal, subida y doble revisión) | Paso 7 de EPIC-7; revisión del 2026-11-28 |
 | 14 | **Cerrar MLOps en dev** (paso 8 de EPIC-7): aplicar la infraestructura (permisos de la API sobre los cuatro Jobs y sobre `ml_artifacts/`), desplegar la imagen, comprobar que el registro muestra `robertuito_sentiment_v1` promovido con sus métricas y, **con aprobación del autor**, lanzar "Re-ajustar tópicos" desde el botón (costo $0) y ver su corrida en `inference_runs` con quién y por qué | La API, `ml-inference` y el portal se probaron con datos de muestra, con lectores falsos y en local; lo que no se ejerció es el Job real lanzado por la cuenta de la API y las lecturas contra `model_versions` y `model_quality` de dev. El botón de re-ajuste de tópicos solo se habilita con `topic_refit_trigger = manual` | Paso 8 de EPIC-7 (2026-10-26) |
+| 15 | **Nombre del permiso de IAP por persona**: `voc-portal-iap-<10 hex>` sale del SHA-256 del correo sin sal y se puede adivinar por diccionario (aparece en el estado de Pulumi). Cambiarlo a un HMAC con clave propia o a un índice estable | Cambiar el nombre recrea el permiso de cada persona; conviene hacerlo antes de dar acceso a alguien más que el autor | Paso 1 de EPIC-7 |
+| 16 | **Corridas de entrenamiento colgadas y candidato sin decidir**: `inference_runs` tiene 3 corridas `training` del 2026-10-25 y 26 que se quedaron en `running`, y `model_versions` tiene `robertuito_sentiment_v2` como candidato (κ *dev* 0.937 contra 0.933 del vigente) sin promover ni descartar | MLOps muestra trabajos que no corren, y el candidato queda en el registro sin una decisión registrada | Revisión del 2026-11-28 |
+| 17 | **Paleta de las familias**: al apilarlas en el cockpit, las de tonos vecinos (falla general y lentitud, ambas verdes) se distinguen poco | Lectura de las gráficas; afecta el color de las once familias en la guía visual | Paso 3 de EPIC-7 |
 
 ---
 
@@ -45,27 +49,18 @@
 
 ---
 
-## HITL sin espera
+## Etiquetado en Streamlit
 
-* **Estado (2026-10-26):** pendiente, sin fecha. Pedido del autor: que la revisión sea fluida (*seamless*) y no espere a BigQuery entre un caso y el siguiente.
-* **Qué pasa hoy** (medido en dev, antes y después de las mejoras del paso 4 de EPIC-7):
-  * cada escritura es un `INSERT` de BigQuery (DML): 1 a 2 s, y un caso necesita tres (`in_review`, la revisión y `submitted`);
-  * tomar un caso relee su estado en BigQuery para confirmar que nadie más lo tomó (1.3 s): BigQuery no tiene transacciones, así que la exclusión se comprueba escribiendo y releyendo;
-  * el TDS está agrupado por banco y versión de la app, no por `id_resena`: buscar un texto escanea 150 a 280 MB y tarda 4 a 5 s; el paso 4 los trae en lotes de 20 y los guarda en memoria, pero cada lote cuesta lo mismo;
-  * la memoria del proceso (cola 15 s, textos 15 min) ayuda con una sola instancia; con varias de Cloud Run cada una tiene la suya.
-* **¿Pub/Sub?** Sirve para una parte y no para el corazón del problema:
-  * **No sirve para repartir los casos.** Una suscripción de Pub/Sub entrega cada mensaje a un consumidor y lo reentrega si no hay `ack`, que se parece al bloqueo de 15 minutos, pero: no hay prioridad (la cola se ordena por `priority` y `created_at`), el plazo de `ack` máximo es de 10 minutos, no existe "no se lo ofrezcas a este revisor durante 7 días" ni la segunda ronda para otro revisor, y el portal necesita *pedir* un caso y recibirlo en el momento, no escuchar.
-  * **Sí sirve para las escrituras de auditoría.** Publicar el evento o la revisión toma milisegundos, y una suscripción **BigQuery** (sin código) lo aterriza en `hitl_events` y `hitl_reviews`; las tablas siguen siendo solo inserción y la vista `hitl_queue` no cambia. El costo: la lectura en BigQuery llega con unos segundos de retraso, así que no puede ser la fuente del bloqueo.
-* **Propuesta (a validar con el autor):**
-  1. **Firestore (modo nativo) como estado vivo de la cola:** un documento por caso abierto con su bloqueo (`actor_hash`, `locked_until`), quienes lo saltaron y los revisores de cada ronda. Tomar un caso es una transacción (consulta por prioridad y escritura), con latencia de milisegundos y exclusión real entre instancias. El delta y el monitor siguen escribiendo `hitl_items` en BigQuery, y un paso al crear los casos (o un sincronizador) los copia a Firestore.
-  2. **Escrituras a BigQuery sin DML:** la API de escritura por *streaming* (`insert_rows_json` o Storage Write API), o Pub/Sub con suscripción a BigQuery, en vez de `INSERT … WHERE NOT EXISTS`; la idempotencia pasa a la clave del mensaje (`insertId`) o al documento de Firestore.
-  3. **Texto del caso con el caso:** guardar el texto sanitizado en el documento de Firestore al crear el caso (el delta y el monitor ya lo tienen a la mano) y quitar la lectura del TDS por `id_resena`; la edición de una reseña se detectaría al sincronizar. Tiene costo ético: es texto de reseñas en otro almacén, una fila nueva en la [matriz FMEA](../governance/ethical_fmea_matrix.md) y la misma CMEK.
-  4. **Precarga en el portal:** pedir el caso siguiente mientras se revisa el actual (con su propio bloqueo), para que "Guardar y seguir" sea inmediato.
-* **Alternativa más barata:** conservar solo BigQuery y agregar Memorystore (Redis) para el bloqueo y la cola. Cuesta una instancia siempre encendida y un conector de red sin servidor (VPC); Firestore no tiene instancia que mantener.
-* **Criterios de terminado:**
-  * del clic en "Guardar y seguir" al caso siguiente en pantalla, p95 menor de 500 ms en dev;
-  * dos instancias de la API nunca entregan el mismo caso al mismo tiempo (prueba de concurrencia);
-  * `hitl_events` y `hitl_reviews` conservan el mismo esquema y siguen siendo solo inserción, sin filas duplicadas ante reintentos;
-  * el κ del monitor y la tasa de corrección leen lo mismo que antes;
-  * el costo mensual estimado (Firestore, Pub/Sub y BigQuery) anotado.
-* **Antes de empezar:** decidir con el autor Firestore o Redis y si el texto viaja con el caso (punto 3); medir primero cuánto del tiempo restante es BigQuery y cuánto la red.
+* **Estado (2026-11-28):** pendiente y urgente. Decisión del autor: la pantalla de revisión del portal no sirve para etiquetar (lenta, incómoda); se etiqueta con la app de Streamlit de los experimentos (`experiments/analytics/src/voc_analytics/annotation/app.py`), que el autor ya usó para el oro. La propuesta anterior ("HITL sin espera", con Firestore o Redis) se descarta; queda en el historial de git.
+* **Qué hay hoy:** la app lee una cola local (`data/labels/gold_v0/queue.parquet`) y escribe un CSV local. La cola real vive en BigQuery (`hitl_items`, `hitl_events`, vista `hitl_queue`) y las revisiones van a `hitl_reviews`, que es lo que leen el monitor (κ trimestral, tasa de corrección) y el reentrenamiento.
+* **Lo que falta al 2026-11-28** (conteo en dev):
+  * **sentimiento a ciegas (`monitor_sample`, tercer trimestre): 281 pendientes** (280 en cola y 1 abierta) de 300; hechas 22. El κ del trimestre solo se calcula con las 300 revisadas. La del cuarto trimestre (otras 300) se crea al cerrar el 2026-12-31;
+  * **sentimiento asistido (`low_confidence`): 2 387 en cola**, sin ninguna revisada, y crecen unas 400 a 600 por semana. No bloquean el κ; alimentan la tasa de corrección y el reentrenamiento;
+  * **aspectos: 0** (no se ha creado ninguna muestra);
+  * **curaduría de tópicos: 0** (no hay versión de tópicos más nueva que `topics_v1`; el re-ajuste es manual).
+* **Alcance propuesto:**
+  1. un modo de la app que tome casos de `hitl_queue` (por motivo y prioridad) con el mismo bloqueo de 15 minutos, lea el texto sanitizado del TDS y escriba en `hitl_events` y `hitl_reviews` con el mismo esquema, el hash del revisor y la versión de la guía;
+  2. el modo ciego se respeta: `monitor_sample` nunca muestra la predicción; sin explicación en ningún caso;
+  3. el texto se queda en la máquina del autor solo en memoria (ni CSV ni parquet con texto), con la cuenta del autor y dentro de GCP;
+  4. primero `monitor_sample`, luego `low_confidence`.
+* **Terminado cuando:** las revisiones hechas en Streamlit aparecen en `hitl_reviews` y el monitor las cuenta igual que las del portal (prueba con un dataset desechable), y la fila de la [matriz FMEA](../governance/ethical_fmea_matrix.md) sobre texto en la laptop cubre este uso.
