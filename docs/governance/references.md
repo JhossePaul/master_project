@@ -245,3 +245,29 @@ La tesis del portal cita desde este documento y solo con entradas verificadas (d
 | MLOps y operación del modelo | Sculley et al. (2015), *Hidden technical debt in machine learning systems*; Kreuzberger, Kühl y Hirschl (2023), *MLOps: overview, definition, and architecture* |
 
 **Entradas del caso de uso sin resolver:** las secciones 8 y 9 (C5, C6 y las citas truncadas). Zuhir (2025) y Yang (2021) siguen siendo críticas si la introducción conserva las afirmaciones que sustentan.
+
+### 12.1 Verificación para la tesis (2026-11-28)
+
+Se verificaron 52 entradas en su página primaria (registro DOI o Crossref, arXiv, PMLR, NeurIPS, ACL Anthology, ICLR, OpenReview, el editor o un catálogo de biblioteca), comprobando los autores, el año, el título y la venue. Están en [`docs/thesis/references.json`](../thesis/references.json) con `verified: true`, la URL que se abrió y una nota de lo comprobado. La tesis cita solo esas entradas, y [`05_referencias.md`](../thesis/05_referencias.md) se genera de ese archivo con `tools/check_thesis.py --write-references`. La verificación confirma los metadatos, no el contenido: las marcas ◐ de las secciones 1 a 6 siguen valiendo para las cifras de cada artículo.
+
+**Candidatas de la tabla anterior: todas verificadas.** Chow (1970); Geifman y El-Yaniv (2017); Angelopoulos, Duchi y Zrnic, PPI++ (publicado en *The Annals of Applied Statistics* 20(3), 2026); el PPI original sí es *Science* 382(6671), 2023; Grootendorst (2022); McInnes, Healy y Melville (2018) y la versión de JOSS (McInnes, Healy, Saul y Großberger, 2018); Campello, Moulavi y Sander (2013); Reimers y Gurevych (2019); Wang et al. (2020); Leys, Ley, Klein, Bernard y Licata (2013); Yurdakul (2018), tesis doctoral de Western Michigan University; Cohen (1960); Efron y Tibshirani (1993); Li, Monroe y Jurafsky (2016); Zeiler y Fergus (2014); Sculley et al. (2015); Kreuzberger, Kühl y Hirschl (2023). Para el etiquetado con LLM, además de Gilardi et al. (2023): Törnberg (2023, preprint; publicado con otro título en *Social Science Computer Review*, 2025) y He et al. (2024, AnnoLLM). Para el anclaje en la anotación asistida: Fort y Sagot (2010) y Berzak et al. (2016). Para MLOps: Amershi et al. (2019) y Breck et al. (2017).
+
+**Correcciones a entradas de las secciones 1 a 6:**
+
+| Entrada | Corrección |
+| :--- | :--- |
+| Gantayat y Mohapatra (2017), *Fault in your stars* | Los autores son Aralikatte, Sridhara, Gantayat y Mani, y está publicado en CoDS-COMAD 2018 (ACM, DOI 10.1145/3152494.3152500) |
+| Abaliyan et al. (2026) | El primer autor es **Abaiyan**; publicado en MERCon 2026 (IEEE). Cierra la duda de ortografía de C1 |
+| *Beyond Stars* (2025) | Los autores son **Zuhir**, Salim, Premkumar y Farazi; publicado en AICCSA 2025 (IEEE). Es, con toda probabilidad, el "Zuhir et al. (2025)" de la sección 9 |
+| Pérez et al., `pysentimiento` | Siete autores; la versión vigente de arXiv es la v3 (2024). Su `LICENSE.md` limita el uso a fines no comerciales y de investigación |
+| Cañete et al. (2020), BETO | La página del taller lista 4 autores; arXiv y el repositorio oficial, 6. Se cita con los 6 |
+| Naeini, Cooper y Hauskrecht (2015) | El primer autor es Pakdaman Naeini, M. |
+| Raji et al. (2020) | Entrada completa (FAT* 2020, DOI en `references.json`) |
+| Tabassi (2023), NIST AI 100-1 | Confirmada (DOI 10.6028/NIST.AI.100-1) |
+| Gebru et al. (2021) | Confirmada (CACM 64(12), DOI 10.1145/3458723) |
+
+**Sin confirmar en la página del editor** (Springer y AAAI bloquearon el acceso automático): los volúmenes de LNCS de Campello et al. (7819) y de Zeiler y Fergus (8689), y las páginas de Pakdaman Naeini et al. (2015). Crossref registra a Chow como «C. Chow»; la inicial «K.» sale de la ficha del IEEE.
+
+**Siguen pendientes:** C5 y C6 (sección 8); Yang et al. (2021), Wührl et al. (2026), Youm (2020), GAO (2021), Shah y Dubaria (2019) y WBCOM (2023) (sección 9). La tesis no los cita: la introducción no conserva las afirmaciones del caso de uso que sustentaban.
+
+**Entradas que describían el diseño anterior:** la tesis las usa ya con lo implementado (Delora como resultado negativo, Guo et al. para el *temperature scaling* y el umbral por probabilidad máxima calibrada, la explicación por oclusión y las 11 familias de aspectos en lugar de `ABSATopic`). Las tablas de las secciones 1 a 5 se conservan como histórico de la revisión.

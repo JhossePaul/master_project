@@ -1,0 +1,26 @@
+# 3.4 Conclusiones
+
+## 3.4.1 Respuesta a las preguntas de investigación
+
+**P1. ¿Qué tan ruidosas son las estrellas como etiqueta del sentimiento del texto, y en qué dirección?** Lo bastante para que no sirvan como indicador del sentimiento del texto. En las cinco apps, el 12.5 % de las reseñas tiene estrellas distintas de su texto y el κ de las estrellas contra un oro humano es de 0.68 ([informe del oro de la segunda ronda, sección 2](../../analytics/labeling/gold_v1_report.md)). El ruido va casi siempre en la misma dirección: el texto es más negativo que las estrellas en el 10.5 % de las reseñas y más positivo en el 0.9 % ([registro de decisión, sección 5](../../analytics/decision_record.md)). El *Obligatory 5-Star* existe y es medible en la banca móvil mexicana.
+
+**P2. ¿Un modelo propio y barato, ajustado con etiquetas de un LLM, iguala al LLM frente a un oro humano? ¿Ayuda el aprendizaje robusto al ruido?** Sí lo iguala, dentro de lo que el oro puede medir: RoBERTuito ajustado con la plata de Gemini obtuvo un κ de 0.929 en el *test* contra 0.943 de Gemini, sin diferencia significativa y sin diferencia en las quejas ([competencia de modelos, sección 15](../../analytics/sentiment/sentiment_models_v0_report.md)). El aprendizaje robusto al ruido no ayudó: Delora quedó por debajo del ajuste simple, porque con una plata limpia el problema dejó de ser el ruido de las etiquetas de entrenamiento.
+
+**P3. ¿Cómo se estima la brecha entre estrellas y texto por banco, con intervalos válidos, con un oro de 1 730 etiquetas humanas?** Con *prediction-powered inference*: las predicciones del modelo sobre todo el corpus, corregidas con el oro, dan intervalos de 2 a 4 veces más estrechos que el oro solo en el corpus (de 1.5 a 5.7 veces por banco) y la misma estimación con dos modelos distintos ([calibración, sección 3](../../analytics/calibration/calibration_report.md)). En el corpus, las estrellas quedan 0.21 [0.17, 0.24] por encima del puntaje del texto, con un rango de 0.10 a 0.26 entre bancos ([métricas del puntaje del texto](../../analytics/calibration/tnss_score_v0_metrics.json)).
+
+**P4. ¿Qué hace falta para operarlo de forma sostenible, y por qué no alcanzó para detectar incidentes?** Hace falta un modelo con probabilidades calibradas, una revisión humana de lo menos seguro y una muestra revisada a ciegas que mida al modelo, un monitor de deriva con umbrales por banco, un registro de modelos que permita promover y regresar, una política de reentrenamiento con un umbral medido y documentación de los límites. Todo eso se construyó y opera en Google Cloud con un costo marginal casi nulo (capítulo 4). La detección de incidentes no se alcanzó porque necesita una verdad de referencia —un registro de incidentes con sus fechas— y una metodología de series de tiempo propia, que superan el alcance de este reporte.
+
+## 3.4.2 Aporte
+
+Este reporte muestra que las estrellas de Google Play son una etiqueta ruidosa y sesgada del sentimiento del texto en las reseñas de apps bancarias mexicanas, y ofrece una manera de medir ese sentimiento por separado con pocas etiquetas humanas: un oro anotado a ciegas que mide; una plata de un LLM que entrena un modelo propio; calibración y PPI, que convierten las predicciones en un indicador por banco con intervalo válido, el *Satisfaction Gap*. Y muestra que esa medición se puede operar día con día, con revisión humana, monitoreo y gobernanza, sin depender del LLM en producción.
+
+Los resultados negativos son parte del aporte. El método robusto al ruido que motivó el proyecto no superó a un ajuste simple; los tópicos automáticos no fueron estables entre semillas y quedaron como capa de detalle debajo de una taxonomía validada; la detección de incidentes necesita más que reseñas.
+
+## 3.4.3 Trabajo futuro
+
+1. **Detección de incidentes.** Construir un registro de incidentes con fechas de inicio y fin (del propio banco, de su mesa de servicio o de redes sociales) y, con él, una metodología de series de tiempo por banco, familia y versión: líneas base que controlen la quincena y el fin de semana, umbrales fijados por un presupuesto de días marcados y validados fuera de muestra. La comparación de ventanas de este reporte ([temas por día y versiones](../../analytics/incidents/incidents_report.md)) es el punto de partida.
+2. **Más anotadores.** Ampliar el segundo anotador a una muestra mayor, y medir el acuerdo por familia de aspectos, para que el oro deje de reflejar el criterio de una sola persona.
+3. **El κ humano trimestral.** Completar la muestra de monitoreo a ciegas, que el 28 de noviembre de 2026 llevaba 22 de 300 revisiones (sección 4.2.4), y calcular con ella el primer κ trimestral contra el umbral de reentrenamiento de 0.89 ([Model Card, sección 6](../../governance/model_card.md#6-monitoreo-y-ciclo-de-vida)).
+4. **Un modelo con licencia comercial.** Repetir el ajuste desde un punto de partida con licencia que permita el uso comercial y comprobar que el empate con Gemini se mantiene.
+5. **Tópicos por ventana.** Descubrir temas nuevos por ventana de tiempo, anclados a las familias, en lugar de un solo ajuste global.
+6. **Validez externa.** Aplicar el método a la App Store y a otros sectores con reseñas en español, para separar lo que es propio de la banca mexicana de lo que es propio de las tiendas de apps.
