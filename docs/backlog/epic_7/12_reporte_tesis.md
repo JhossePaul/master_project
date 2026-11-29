@@ -1,6 +1,6 @@
 # Paso 12. Feature 7.4: Reporte de la tesis
 
-* **Estado (2026-11-29):** **borrador en Markdown terminado**, en la rama `claude/tesis-redaccion-d26a4a`, para que el autor lo revise y lo reescriba. Están los capítulos 1 a 5, el resumen, el glosario, `references.json` (52 entradas verificadas) y `tools/check_thesis.py`, que pasa. El 2026-11-29 se llenó la portada y se hizo una revisión de lenguaje y consistencia (ver «Avance»). Falta: la revisión del autor, la sección `/reporte` del portal con D3 (sección 3) y el tag `tesis-v1`.
+* **Estado (2026-11-29):** **borrador en Markdown terminado** (integrado en `feature/cierre-tesis-gobernanza-hitl`), para que el autor lo revise y lo reescriba. Están los capítulos 1 a 5, el resumen, el glosario, `references.json` (52 entradas verificadas) y `tools/check_thesis.py`, que pasa. El 2026-11-29 se llenó la portada y se hizo una revisión de lenguaje y consistencia (ver «Avance»). Falta: la revisión del autor, la sección `/reporte` del portal con D3 (sección 3) y el tag `tesis-v1`.
 * **Depende de:** el aporte reformulado del autor (insumo 1) y su visto bueno al índice (insumo 3). No espera al paso 11.
 * **Objetivo:** la tesis redactada, publicada como sección del portal con un submenú por capítulo. Cuenta una historia en lenguaje humano y académico. **No es una copia de los reportes de `docs/analytics/`:** esos reportes son la evidencia de la experimentación, se conservan como histórico y la tesis los usa como fuente de cifras. Es una **foto versionada** (fecha y commit) que no cambia con la operación diaria.
 

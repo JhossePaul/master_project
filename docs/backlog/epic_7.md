@@ -1,6 +1,6 @@
 # EPIC-7: Portal de consumo, HITL y gobernanza (API y frontal web)
 
-* **Estado (2026-11-28):** **Portal funcional y desplegado en dev** desde el 2026-10-26 (`develop` mezclado en `main` con el PR #30). Quedan la gobernanza (7.11), el cierre (7.12) y la tesis (7.4), que pasan a ser lo urgente para terminar el proyecto.
+* **Estado (2026-11-29):** **Portal funcional y desplegado en dev** desde el 2026-10-26 (PR #30 a `main`). La gobernanza (7.11) quedó terminada y la tesis (7.4) tiene el borrador completo en Markdown, las dos en la rama `feature/cierre-tesis-gobernanza-hitl`. Quedan la revisión del autor a la tesis y el cierre (7.12).
 * **El HITL del portal no sirve para etiquetar** (decisión del autor, 2026-11-28): la pantalla es lenta e incómoda y el autor prefiere etiquetar en Streamlit. Las pantallas siguen desplegadas, pero el etiquetado pasa a Streamlit sobre la misma cola de BigQuery ([EPIC-8, pendiente 12](epic_8.md)).
 * **Recorte del 2026-11-28:** se quitaron del backlog los archivos de los pasos terminados (0 a 9), el anexo B y el cuestionario de diseño. Las decisiones de diseño viven en la [guía visual](../design/visual_guide.md) y el [stack](../design/frontend_stack.md); el detalle de cada paso, en el historial de git (último commit con ellos: `5fbff2c`).
 * **Dependencias:** [EPIC-6](epic_6.md) (tablas, políticas y Jobs, según el [esquema v3](../contracts/analytics_outputs_v3.md)) y el [registro de decisión](../analytics/decision_record.md).
@@ -28,9 +28,9 @@ Las verificaciones en dev que no se hicieron y no bloquean están en [EPIC-8](ep
 
 | Paso | Feature | Estado | Detalle |
 | :-: | :--- | :--- | :--- |
-| 10 | 7.11 Data Card, Model Card y FMEA | Pendiente; **urgente** | [`10_gobernanza.md`](epic_7/10_gobernanza.md) |
+| 10 | 7.11 Data Card, Model Card y FMEA | **Terminado** (2026-11-29): Model Card 0.2, Data Card 0.4, FMEA con F-26 y F-27. Falta la página `/gobernanza` (deseable) | [`10_gobernanza.md`](epic_7/10_gobernanza.md) |
 | 11 | 7.12 Pruebas, revisión de seguridad, costo y cierre | Pendiente (las *quality gates* pasan en CI; faltan la revisión de seguridad en dev, la tabla de costo y la documentación) | [`11_cierre_y_pruebas.md`](epic_7/11_cierre_y_pruebas.md) |
-| 12 | 7.4 Reporte de la tesis | Pendiente; **urgente** ahora que el portal está cerrado. Falta el aporte reformulado del autor (P-01) | [`12_reporte_tesis.md`](epic_7/12_reporte_tesis.md) |
+| 12 | 7.4 Reporte de la tesis | **Borrador terminado** (2026-11-29): capítulos 1 a 5 en `docs/thesis/` (~34 000 palabras, 52 referencias verificadas, `tools/check_thesis.py` en verde). Faltan la revisión del autor, el tag `tesis-v1` y, si da tiempo, la sección `/reporte` del portal | [`12_reporte_tesis.md`](epic_7/12_reporte_tesis.md) |
 
 ## 🧭 Principios que siguen valiendo
 
@@ -46,6 +46,6 @@ Las verificaciones en dev que no se hicieron y no bloquean están en [EPIC-8](ep
 * [x] HITL de sentimiento con la cola, la guía y el modo ciego; sin XAI en la revisión (7.7). El etiquetado real pasa a Streamlit.
 * [x] `risk_policy` y `drift_policy` versionadas y usadas por la siguiente corrida (7.10).
 * [x] Explorador, alertas de deriva, MLOps y AIOps, pestaña por versión y HITL de aspectos y tópicos (7.6 a 7.9).
-* [ ] Data Card, Model Card y FMEA actualizadas (7.11).
+* [x] Data Card, Model Card y FMEA actualizadas (7.11, 2026-11-29).
 * [ ] Revisión de seguridad, costo y documentación del cierre (7.12).
-* [ ] Reporte de la tesis versionado, con los bancos anonimizados (7.4).
+* [ ] Reporte de la tesis versionado, con los bancos anonimizados (7.4): borrador listo, falta la revisión del autor y el tag `tesis-v1`.

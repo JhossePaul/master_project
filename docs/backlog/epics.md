@@ -2,7 +2,7 @@
 
 El proyecto se divide en **8 épicas** para construir y desplegar en Google Cloud Platform (GCP) el motor analítico de NLP: medir el sentimiento real del texto separado de las estrellas (*Label Noise Bias*, sesgo de *Obligatory 5-Star*), detectar y priorizar incidencias, y exponerlo con revisión humana (HITL) bajo lineamientos de *Ethics by Design*.
 
-* **Estado (2026-11-28):** EPIC-1 a EPIC-6 cerradas; EPIC-7 funcional y desplegada desde el 2026-10-26, sin la gobernanza, el cierre ni la tesis; EPIC-8 es la lista de pendientes técnicos. **Para terminar el proyecto faltan:** la tesis y los documentos de gobernanza ([`epic_7.md`](epic_7.md)), etiquetar en Streamlit la cola de BigQuery y atender las alertas de deriva abiertas ([`epic_8.md`](epic_8.md), pendientes 12 y 13).
+* **Estado (2026-11-28):** EPIC-1 a EPIC-6 cerradas; EPIC-7 funcional y desplegada desde el 2026-10-26, sin la gobernanza, el cierre ni la tesis; EPIC-8 es la lista de pendientes técnicos. **Para terminar el proyecto faltan (2026-11-29):** la revisión del autor al borrador de la tesis y el cierre de EPIC-7 ([`epic_7.md`](epic_7.md)), etiquetar las 281 revisiones a ciegas en Streamlit **antes del 2026-12-31** y atender las alertas de deriva abiertas ([`epic_8.md`](epic_8.md), pendientes 12 y 13). La gobernanza quedó terminada el 2026-11-29.
 * **Operación en dev (revisada el 2026-11-28):**
   * la ingesta, la sanitización y el delta corren cada día sin intervención; el delta del 2026-11-19 falló y su reintento del mismo día lo cubrió (no quedó hueco de predicciones);
   * el monitor corre cada semana: el acuerdo de RoBERTuito con Gemini va de 0.970 a 0.982 (umbral 0.94) en las semanas 42 a 47, y la validación de familias, 0.553 (umbral 0.53). **El κ trimestral contra revisión humana no se ha calculado**, porque la muestra a ciegas lleva 22 de 300 revisiones;
@@ -22,7 +22,7 @@ El proyecto se divide en **8 épicas** para construir y desplegar en Google Clou
 | **EPIC-4** | Sanitización PII, persistencia idempotente y cobertura TDS | **Cerrada** | `services/sanitization-pipeline/` | [Cierre](#cierre-de-las-épicas-1-a-4) |
 | **EPIC-5** | Planteamiento analítico y experimentación del core NLP | **Cerrada** (2026-10-23) | `experiments/analytics/`, `docs/analytics/` | [`epic_5.md`](epic_5.md) |
 | **EPIC-6** | Despliegue del core analítico: contratos, infraestructura e inferencia | **Cerrada** (2026-10-26; 6.1 a 6.6) | `packages/voc-common/`, `packages/voc-nlp/`, `infra/`, `services/ml-inference/` | [`epic_6.md`](epic_6.md) |
-| **EPIC-7** | API (FastAPI), búsqueda vectorial, explicabilidad, portal web HITL y gobernanza | **Portal terminado** (2026-10-26); faltan gobernanza, cierre y tesis ([`epic_7/`](epic_7/README.md)) | `services/api-backend/`, `web/portal/`, `docs/design/`, `docs/governance/`, `docs/thesis/` | [`epic_7.md`](epic_7.md) |
+| **EPIC-7** | API (FastAPI), búsqueda vectorial, explicabilidad, portal web HITL y gobernanza | **Portal y gobernanza terminados**; tesis en borrador; falta el cierre ([`epic_7/`](epic_7/README.md)) | `services/api-backend/`, `web/portal/`, `docs/design/`, `docs/governance/`, `docs/thesis/` | [`epic_7.md`](epic_7.md) |
 | **EPIC-8** | Pendientes técnicos (respaldo en GCS de los insumos locales y otras deudas) | **Abierta** (lista) | — | [`epic_8.md`](epic_8.md) |
 
 Orden: cada épica usa los contratos y recursos de las anteriores. EPIC-6 empieza al aprobarse el registro de decisión de EPIC-5 (5.8), y EPIC-7 lee lo que despliega EPIC-6.
