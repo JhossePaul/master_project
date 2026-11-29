@@ -51,8 +51,15 @@
 
 ## Etiquetado en Streamlit
 
-* **Estado (2026-11-28):** pendiente y urgente. Decisión del autor: la pantalla de revisión del portal no sirve para etiquetar (lenta, incómoda); se etiqueta con la app de Streamlit de los experimentos (`experiments/analytics/src/voc_analytics/annotation/app.py`), que el autor ya usó para el oro. La propuesta anterior ("HITL sin espera", con Firestore o Redis) se descarta; queda en el historial de git.
-* **Qué hay hoy:** la app lee una cola local (`data/labels/gold_v0/queue.parquet`) y escribe un CSV local. La cola real vive en BigQuery (`hitl_items`, `hitl_events`, vista `hitl_queue`) y las revisiones van a `hitl_reviews`, que es lo que leen el monitor (κ trimestral, tasa de corrección) y el reentrenamiento.
+* **Estado (2026-11-29):** implementado y probado contra un dataset desechable; falta la primera sesión real sobre `bbva_voc_tds`, con la aprobación del autor. Uso, diseño y riesgos en [`hitl_streamlit.md`](../analytics/labeling/hitl_streamlit.md). Decisión del autor (2026-11-28): la pantalla de revisión del portal no sirve para etiquetar (lenta, incómoda); se etiqueta con la app de Streamlit de los experimentos (`experiments/analytics/src/voc_analytics/annotation/app.py`), que el autor ya usó para el oro. La propuesta anterior ("HITL sin espera", con Firestore o Redis) se descarta; queda en el historial de git.
+* **Decisiones del autor (2026-11-28):**
+  * `voc-common` entra como dependencia de ruta del proyecto de experimentos: las filas se validan con los mismos contratos que la API;
+  * sin comentario libre (`comment` nulo): no hace falta Cloud DLP en la laptop;
+  * el hash del revisor usa la misma sal que la API (`USER_HASH_SALT`), y la app muestra cuántas revisiones previas tiene ese hash;
+  * pantalla fluida: los casos se toman por lotes en segundo plano, cada respuesta va a una caché local sin texto y se sube con un botón o al terminar la sesión;
+  * el orden es el de la prioridad del portal (primero `monitor_sample`, después `low_confidence`);
+  * solo sentimiento; aspectos queda pendiente hasta que haya casos.
+* **Qué había:** la app leía una cola local (`data/labels/gold_v0/queue.parquet`) y escribía un CSV local. La cola real vive en BigQuery (`hitl_items`, `hitl_events`, vista `hitl_queue`) y las revisiones van a `hitl_reviews`, que es lo que leen el monitor (κ trimestral, tasa de corrección) y el reentrenamiento.
 * **Lo que falta al 2026-11-28** (conteo en dev):
   * **sentimiento a ciegas (`monitor_sample`, tercer trimestre): 281 pendientes** (280 en cola y 1 abierta) de 300; hechas 22. El κ del trimestre solo se calcula con las 300 revisadas. La del cuarto trimestre (otras 300) se crea al cerrar el 2026-12-31;
   * **sentimiento asistido (`low_confidence`): 2 387 en cola**, sin ninguna revisada, y crecen unas 400 a 600 por semana. No bloquean el κ; alimentan la tasa de corrección y el reentrenamiento;
@@ -63,4 +70,5 @@
   2. el modo ciego se respeta: `monitor_sample` nunca muestra la predicción; sin explicación en ningún caso;
   3. el texto se queda en la máquina del autor solo en memoria (ni CSV ni parquet con texto), con la cuenta del autor y dentro de GCP;
   4. primero `monitor_sample`, luego `low_confidence`.
+* **Hecho (2026-11-29):** en un dataset desechable con el esquema de `bbva_voc_tds`, las revisiones hechas en Streamlit quedaron en `hitl_reviews` y las mediciones del monitor las contaron (κ con la muestra completa y tasa de corrección). Falta la fila de la matriz FMEA (la agrega la sesión de gobernanza; los riesgos están en el documento de uso).
 * **Terminado cuando:** las revisiones hechas en Streamlit aparecen en `hitl_reviews` y el monitor las cuenta igual que las del portal (prueba con un dataset desechable), y la fila de la [matriz FMEA](../governance/ethical_fmea_matrix.md) sobre texto en la laptop cubre este uso.
