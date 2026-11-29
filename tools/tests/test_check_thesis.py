@@ -119,6 +119,26 @@ def test_codigos_del_backlog(tmp_path: Path) -> None:
     assert codes == ["M4", "P8-9", "D12", "F-01", "EPIC-6"]
 
 
+def test_lenguaje_del_proyecto(tmp_path: Path) -> None:
+    root = _thesis(
+        tmp_path,
+        "Ver [plan](../backlog/epic_6.md) y [otro](../operations/x.md).\n"
+        "La épica de despliegue y esta tesis.\n"
+        "Las tesis de otros autores y `backlog` en código no cuentan.\n",
+    )
+    (root / "figuras.json").write_text(
+        json.dumps({"f": {"source": ["../backlog/epic_7.md"]}}), "utf-8"
+    )
+    problems = ct.check_project_language(root)
+    assert [(p.path, p.line) for p in problems] == [
+        ("01_cap.md", 1),
+        ("01_cap.md", 2),
+        ("01_cap.md", 2),
+        ("figuras.json", 1),
+    ]
+    assert "backlog" in problems[0].message
+
+
 def test_referencias_desactualizadas(tmp_path: Path) -> None:
     root = _thesis(tmp_path, "x\n")
     (root / "05_referencias.md").write_text("viejo", "utf-8")

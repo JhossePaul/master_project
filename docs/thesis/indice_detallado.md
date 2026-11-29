@@ -57,7 +57,7 @@
 3.1.9 **Familias de aspectos y tópicos:** las 11 familias con Gemini, BERTopic por cláusulas y la estabilidad entre semillas.
 3.1.10 **Escala y monitoreo:** los *benchmarks*, la línea base de deriva (z ≥ 4, PSI ≥ 0.25) y los umbrales del modelo.
 
-* Tabla 3.1: particiones del oro. Tabla 3.2: modelos candidatos. Tabla 3.3: elegibilidad por tarea.
+* Tabla 3.1: elegibilidad por tarea. Tabla 3.2: particiones del oro. Tabla 3.3: modelos candidatos.
 * Fuentes: reportes de EDA, [reglas de elegibilidad](../analytics/eda/eligibility_rules.md), `labeling/`, [protocolo de modelos](../analytics/sentiment/sentiment_models_protocol.md), diseños de calibración, tópicos y escala.
 
 ### 3.2 Resultados [~7 000]

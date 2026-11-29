@@ -237,7 +237,8 @@
     "capitulo": "04_despliegue/02_mlops_y_aiops.md",
     "leyenda": "Flujo diario de inferencia y monitoreo semanal.",
     "source": [
-      "../backlog/epic_6.md",
+      "../../infra/modules/cloud_scheduler.py",
+      "../../services/ml-inference/src/ml_inference/delta.py",
       "../contracts/analytics_outputs_v3.md"
     ],
     "claves": [],
@@ -249,7 +250,7 @@
     "capitulo": "04_despliegue/02_mlops_y_aiops.md",
     "leyenda": "Ciclo de vida del modelo de sentimiento.",
     "source": [
-      "../backlog/epic_6.md",
+      "../../services/ml-inference/src/ml_inference/lifecycle.py",
       "../governance/model_card.md"
     ],
     "claves": [],
@@ -262,7 +263,7 @@
     "leyenda": "Bucle de revisión humana: de dónde entran los casos y adónde van las revisiones.",
     "source": [
       "../contracts/analytics_outputs_v3.md",
-      "../backlog/epic_7.md"
+      "../../packages/voc-common/src/voc_common/policies.py"
     ],
     "claves": [],
     "grafica": "diagrama Mermaid (flowchart TB)",

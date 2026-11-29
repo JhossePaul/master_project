@@ -3,7 +3,8 @@
 Comprobaciones:
 
 1. Ningún nombre real de banco fuera de la declaración de patrocinio, que va
-   entre `<!-- patrocinio -->` y `<!-- /patrocinio -->`.
+   entre `<!-- patrocinio -->` y `<!-- /patrocinio -->`, ni fuera de los
+   metadatos de `thesis.json` (el nombre oficial del programa).
 2. Ningún archivo de `data/` trae columnas o claves de reseña individual
    (`id_resena`, `texto*`, `text_key`).
 3. Cada cita (`05_referencias.md#<id>`) existe en `references.json` y está
@@ -12,7 +13,10 @@ Comprobaciones:
 5. Cada figura marcada con `<!-- figura: <id> -->` está en `figuras.json`, y
    cada fuente de `figuras.json` existe.
 6. Sin códigos del backlog (lenguaje común).
-7. `05_referencias.md` está al día con `references.json`.
+7. Ningún enlace ni fuente de figura apunta a `docs/backlog/`, ninguna
+   palabra de la gestión del proyecto («épica», «backlog») y el documento
+   se llama a sí mismo «reporte», no «tesis».
+8. `05_referencias.md` está al día con `references.json`.
 
     uv run python tools/check_thesis.py                       # verifica
     uv run python tools/check_thesis.py --write-references    # regenera
@@ -30,6 +34,7 @@ from typing import Any
 
 THESIS_DIR = Path(__file__).resolve().parent.parent / "docs" / "thesis"
 REFERENCES_MD = "05_referencias.md"
+METADATA = "thesis.json"
 
 BANK_NAMES = re.compile(
     r"\b(?:bbva|bancomer|azteca|santander|nubank|nu\s+m[eé]xico|banorte)\b"
@@ -52,6 +57,13 @@ FIGURE_MARK = re.compile(r"<!--\s*figura:\s*([A-Za-z0-9_.-]+)\s*-->")
 BACKLOG_CODE = re.compile(
     r"\bM\d\b|\bP\d+-\d+\b|\bD(?:[0-24-9]|\d{2,})\b|\bF-\d{2}\b|\bEPIC-\d\b"
 )
+
+BACKLOG_LINK = re.compile(r"(?:^|/)backlog/")
+PROJECT_WORDS = re.compile(
+    r"\b(?:[ée]picas?|backlog)\b|\b(?:esta|la)\s+tesis\b", re.IGNORECASE
+)
+# El índice detallado es el plan aprobado, no parte del reporte.
+NOT_REPORT = {"indice_detallado.md", REFERENCES_MD}
 
 
 @dataclass(frozen=True)
@@ -89,6 +101,9 @@ def _strip_code(line: str) -> str:
 def check_bank_names(root: Path) -> list[Problem]:
     problems: list[Problem] = []
     for path in _text_files(root):
+        # Los metadatos de la portada llevan el nombre oficial del programa.
+        if path.name == METADATA:
+            continue
         in_sponsor = False
         lines = path.read_text(encoding="utf-8").splitlines()
         for number, line in enumerate(lines, start=1):
@@ -236,7 +251,7 @@ def check_figures(root: Path) -> list[Problem]:
 def check_backlog_codes(root: Path) -> list[Problem]:
     problems: list[Problem] = []
     for path in _chapters(root):
-        if path.name in {"indice_detallado.md", REFERENCES_MD}:
+        if path.name in NOT_REPORT:
             continue
         lines = path.read_text(encoding="utf-8").splitlines()
         for number, line in enumerate(lines, start=1):
@@ -246,6 +261,39 @@ def check_backlog_codes(root: Path) -> list[Problem]:
                         _rel(path, root), number, f"código del backlog: {code}"
                     )
                 )
+    return problems
+
+
+def check_project_language(root: Path) -> list[Problem]:
+    problems: list[Problem] = []
+    for path in _chapters(root):
+        if path.name in NOT_REPORT:
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for number, line in enumerate(lines, start=1):
+            rel = _rel(path, root)
+            for target in LINK.findall(line):
+                if BACKLOG_LINK.search(target):
+                    problems.append(
+                        Problem(rel, number, f"enlace al backlog: {target}")
+                    )
+            for word in PROJECT_WORDS.findall(_strip_code(line)):
+                problems.append(
+                    Problem(rel, number, f"lenguaje del proyecto: {word!r}")
+                )
+    registry_path = root / "figuras.json"
+    if registry_path.is_file():
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        for fig_id, spec in registry.items():
+            for source in spec.get("source", []):
+                if BACKLOG_LINK.search(source):
+                    problems.append(
+                        Problem(
+                            "figuras.json",
+                            1,
+                            f"{fig_id}: fuente en el backlog {source}",
+                        )
+                    )
     return problems
 
 
@@ -295,6 +343,7 @@ def run_checks(root: Path) -> list[Problem]:
         *check_links(root),
         *check_figures(root),
         *check_backlog_codes(root),
+        *check_project_language(root),
         *check_references_file(root),
     ]
 
@@ -317,7 +366,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if problems:
         print(f"{len(problems)} problemas", file=sys.stderr)
         return 1
-    print("tesis sin problemas")
+    print("reporte sin problemas")
     return 0
 
 

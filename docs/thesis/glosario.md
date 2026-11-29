@@ -4,7 +4,9 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 
 | Término | Definición |
 | :--- | :--- |
-| **Anclaje** | Efecto por el que una persona que ve una etiqueta propuesta tiende a aceptarla. Aquí, ver la propuesta de Gemini subió el acuerdo en 7 puntos; por eso se anota y se revisa a ciegas. |
+| **AIOps** | Aquí, en un sentido acotado: las señales automáticas que vigilan la calidad del modelo y de los datos y avisan a una persona. |
+| **Anclaje** | Efecto por el que una persona que ve una etiqueta propuesta tiende a aceptarla. Aquí, ver la propuesta de Gemini subió el acuerdo en 7 puntos; por eso el oro se anota a ciegas y la muestra que mide al modelo en operación se revisa a ciegas. |
+| **AURC** (*area under the risk-coverage curve*) | Área bajo la curva de cobertura y riesgo: el error medio entre lo aceptado a lo largo de todas las coberturas. Menor es mejor. |
 | ***Backfill*** | Predicción de todo el histórico de reseñas de una sola vez, al desplegar o al promover un modelo nuevo. Se distingue del *delta*. |
 | **Banco Azul, Verde, Rojo, Morado y Gris** | Seudónimos fijos de los cinco bancos del corpus. Cada uno conserva el color de su marca. |
 | ***Bootstrap*** | Remuestreo con reemplazo para estimar la variabilidad de una métrica. Aquí se usa estratificado y pareado (los dos modelos sobre las mismas réplicas) para comparar modelos. |
@@ -14,6 +16,7 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | **Clasificación selectiva** | Clasificación con opción de abstenerse: el modelo solo decide cuando su confianza supera un umbral, y lo demás va a una persona. |
 | **Cláusula** | Fragmento de una reseña que expresa una sola idea. Es la unidad de los tópicos. |
 | **Cloud Run Job** | Tarea de GCP que corre un contenedor hasta terminar, sin servir peticiones. La ingesta, la sanitización y el *delta* son Jobs. |
+| ***Cockpit*** | El tablero de agregados del portal: vistas diaria, de evolución, de tópicos, del *gap* en estrellas y por versión de la app. |
 | ***Confident learning*** | Familia de métodos que estima qué etiquetas observadas son erróneas a partir de las probabilidades de un modelo. |
 | **Corrección *forward* y *backward*** | Corrección de la pérdida con una matriz de transición entre la etiqueta verdadera y la observada: hacia adelante, se multiplican las probabilidades del modelo por la matriz; hacia atrás, se corrige la pérdida con su inversa. |
 | ***Coverage*** (cobertura) | Fracción de las predicciones que se aceptan sin revisión humana. Con una cobertura del 90 %, la persona revisa el 10 % menos seguro. |
@@ -22,6 +25,7 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | **Curva de cobertura y riesgo** | El error entre las predicciones aceptadas (riesgo) para cada cobertura posible. Sirve para fijar el umbral de la revisión humana. |
 | ***Dead-letter queue*** | Cola donde terminan los mensajes que fallaron varias veces, para revisarlos sin bloquear a los demás. |
 | **κ de Cohen** | Acuerdo entre dos clasificaciones, corregido por el acuerdo esperado al azar. Vale 1 con acuerdo perfecto y 0 con acuerdo de azar. |
+| **Delora** | Método de aprendizaje con etiquetas ruidosas que separa las muestras limpias de las ruidosas con dos adaptadores LoRA y después entrena con las limpias. Motivó el proyecto y se descartó. |
 | ***Delta*** | La predicción diaria de las reseñas nuevas. |
 | **Destilación** | Entrenar un modelo pequeño (el alumno) con las salidas de uno más grande (el maestro). Aquí, RoBERTuito aprende de las etiquetas de Gemini. |
 | ***Dev*** **aleatorio y** ***dev*** **dirigido** | Las dos particiones de desarrollo del oro: la aleatoria, que representa al corpus y sirve para comparar modelos y fijar umbrales, y la dirigida, que sobrerrepresenta casos difíciles y nunca se usa para cifras poblacionales. |
@@ -32,7 +36,6 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | ***Fail-closed*** | Comportamiento que, ante un error, niega en lugar de permitir (por ejemplo, un permiso que no se puede comprobar). |
 | **Familia de aspectos** | Una de las 11 categorías de problema con las que se codifican las reseñas negativas (por ejemplo, acceso, transferencias o atención). Las asigna Gemini con una guía validada. |
 | ***Free tier*** | La cuota gratuita de los servicios de GCP, dentro de la cual se diseñó el sistema. |
-| ***Gold labels*** (oro) | Etiquetas humanas, anotadas a ciegas con una guía, que se usan para medir. Nunca se usan para entrenar. |
 | **HITL** (*human in the loop*) | Revisión humana dentro del flujo: la persona revisa las predicciones menos seguras y sus decisiones vuelven al sistema. |
 | **IAP** (*Identity-Aware Proxy*) | Servicio de GCP que exige identidad y rol antes de dejar pasar a una aplicación. |
 | **Incongruencia en los extremos** | Una reseña de 1 o 2 estrellas cuyo texto es positivo, o una de 4 o 5 estrellas cuyo texto es negativo. |
@@ -45,16 +48,19 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | **LLM** (*large language model*) | Modelo de lenguaje grande. Aquí, Gemini Flash en Vertex AI. |
 | **LoRA** (*low-rank adaptation*) | Ajuste de un modelo preentrenado que aprende solo matrices de rango bajo sobre los pesos congelados. |
 | **Marca `u` y marca `s`** | Marcas ortogonales a las familias: `u` dice que la queja se refiere a una actualización de la app y `s`, a la seguridad o la privacidad. |
+| **MLOps** | La práctica de operar modelos de aprendizaje automático en producción: inferencia, monitoreo, ciclo de vida y documentación. |
 | **Modo ciego** | Revisión humana en la que no se muestra la predicción del modelo ni su explicación, para no anclar al revisor. |
 | **NPMI** | Información mutua puntual normalizada entre las palabras de un tópico: una medida de su coherencia. |
 | ***Obligatory 5-Star*** | Reseña con calificación alta y texto que contiene una queja concreta. |
 | **Oclusión** | Explicación de una predicción que quita cada palabra del texto y mide cuánto cambia la probabilidad de la clase. |
+| **Oro** (*gold labels*) | Etiquetas humanas, anotadas a ciegas con una guía, que se usan para medir. Nunca se usan para entrenar. |
 | **Plata** (*silver labels*) | Etiquetas de Gemini sobre una muestra grande del corpus, que se usan para entrenar. |
 | **PPI** (*prediction-powered inference*) | Inferencia que combina muchas predicciones de un modelo con pocas etiquetas humanas, y corrige el sesgo del modelo con la diferencia medida en las etiquetas humanas. Da intervalos de confianza válidos. PPI++ ajusta con los datos un peso λ sobre las predicciones, para no perder precisión cuando el modelo es malo ([diseño de calibración](../analytics/calibration/calibration_design.md)). |
 | **Presupuesto de días marcados** | En la señal de incidentes, la fracción máxima de días en que se permite alertar; fija el umbral de cada banco. |
 | **Probabilidad de inclusión** (π) | La probabilidad que tenía una reseña de entrar a la muestra. Las estimaciones poblacionales ponderan cada reseña por 1/π. |
 | **PSI** (*population stability index*) | Medida de cuánto cambió una distribución discretizada entre dos periodos. |
 | ***Quality gates*** | Comprobaciones automáticas que debe pasar el código antes de integrarse (estilo, tipos, seguridad y pruebas). |
+| **RCE** (*reversed cross-entropy*) | Entropía cruzada invertida: una pérdida robusta al ruido. Delora la usa para las reseñas que su detector marca como ruidosas, re-etiquetadas con la plata. |
 | **Rectificador** | En PPI, el término que corrige el sesgo del modelo con la diferencia entre la etiqueta humana y la predicción en el oro. |
 | ***Replay*** | Volver a procesar datos ya guardados (por ejemplo, desde GCS) sin volver a extraerlos de la fuente. |
 | ***Representation erasure*** | Explicar una predicción borrando partes de la entrada y midiendo cuánto cambia la salida. La oclusión es un caso. |
