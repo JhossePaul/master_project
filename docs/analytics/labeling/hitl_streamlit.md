@@ -9,12 +9,10 @@ Existe porque la pantalla de revisión del portal resultó lenta para etiquetar 
 Desde `experiments/analytics`:
 
 ```bash
-export HITL_REVIEWER_EMAIL="tu-correo@dominio"
-export USER_HASH_SALT="$(cd ../../infra && pulumi config get user_hash_salt)"
-uv run streamlit run src/voc_analytics/annotation/app.py -- --hitl
+./hitl.sh
 ```
 
-`pulumi config get` lee el stack `dev` seleccionado y pide la frase de paso si no está en el entorno. Sin `-- --hitl` la app sigue anotando la cola local del oro, como antes.
+El lanzador lee el correo de `experiments/analytics/.env.hitl` (fuera de git; una línea `HITL_REVIEWER_EMAIL=...`, que debe ser el correo con el que entras al portal) y la sal de Pulumi (`user_hash_salt` del stack `dev`), la misma que usa la API. **No uses la sal del `.env` de la raíz:** es otra, y con ella el sistema te contaría como otro revisor. Esto se comprobó el 2026-11-29: las revisiones del portal coinciden con el correo del autor y la sal de Pulumi, no con la del `.env`. Sin `-- --hitl` la app sigue anotando la cola local del oro, como antes.
 
 | Variable | Para qué | Por omisión |
 | :--- | :--- | :--- |
