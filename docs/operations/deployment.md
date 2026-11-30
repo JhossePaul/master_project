@@ -327,9 +327,19 @@ gcloud iam service-accounts add-iam-policy-binding "$SA" \
   --member="principalSet://iam.googleapis.com/projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/github/attribute.repository/${REPO}"
 ```
 
-`roles/storage.admin` cubre el bucket de staging `<proyecto>_cloudbuild` que
-`gcloud builds submit` crea en el primer uso; tras crearlo puede reducirse a
-`roles/storage.objectAdmin` sobre ese bucket. La condición del proveedor limita
+`roles/storage.admin` cubre el bucket de staging `<proyecto>_cloudbuild`, que
+`gcloud builds submit` crea en el primer uso. Como es un permiso de todo el
+proyecto, también permite quitar la retención del [bucket protegido](#bucket-protegido).
+Después del primer build se reduce así:
+
+1. El workflow ya indica `--gcs-source-staging-dir`. Sin esa opción, gcloud lista
+   los buckets del proyecto y el permiso limitado no alcanza.
+2. Dar `roles/storage.objectAdmin` y `roles/storage.legacyBucketReader`
+   (`storage.buckets.get`) **solo sobre ese bucket** y comprobar un build.
+3. Quitar `roles/storage.admin` del proyecto y **comprobar otro build**. Si
+   falla, un propietario devuelve el rol.
+
+La condición del proveedor limita
 los tokens a `main` del repositorio.
 
 En GitHub, crear el environment `dev` (con reglas de protección si se desea) y
@@ -783,8 +793,22 @@ Contiene:
 * `manifiestos/` y `LEEME.md`: las huellas, los esquemas, el SQL de las vistas y
   los pasos para restaurar.
 
-La copia es una foto: **no incluye lo que se etiquete después**. Cada copia nueva
-va en otra carpeta y se verifica antes. Lo que se sube queda un año, así que no
+La copia es una foto: **no incluye lo que se etiquete después**. Al terminar cada
+sesión, primero se sube lo pendiente en Streamlit y después se respaldan las 17
+tablas con trabajo humano y configuración. Sin `--apply` solo se ve el plan:
+
+```bash
+uv run --package ml-inference python tools/backup_human_tables.py --project <proyecto>
+```
+
+```bash
+uv run --package ml-inference python tools/backup_human_tables.py --project <proyecto> --apply
+```
+
+Cada copia va en `bigquery/human/<fecha y hora>/`. La herramienta restaura cada
+tabla en un dataset temporal y compara su contenido; si todo coincide, escribe
+`manifest.json`. **Una carpeta sin manifiesto es una copia incompleta** y no se
+usa para restaurar, aunque tampoco se puede borrar durante un año. Lo que se sube queda un año, así que no
 se usa para pruebas. Para borrar un dato personal antes, hay que quitar la
 retención. El objeto borrado se puede recuperar durante 30 días más, salvo que
 antes se desactive el *soft delete*; aun así, los ya borrados conservan su plazo.
