@@ -9,7 +9,7 @@ Los análisis se corren desde `experiments/analytics`, un proyecto de Python 3.1
 
 | Afirmación o figura | Sección | Artefacto | Claves o funciones |
 | :--- | :--- | :--- | :--- |
-| *Gap* en estrellas por banco, de +0.10 a +0.26 (la introducción ya no da la cifra; la conserva el resumen) | Resumen; antes, sección 1.4 de la introducción | [resultados del puntaje del texto](../../analytics/calibration/tnss_score_v0_metrics.json) | `estimaciones.estrellas`, `estimaciones.score_clase`, `estimaciones.gap_clase` (`ppi`, por banco y corpus) |
+| *Gap* en estrellas por banco, de +0.10 a +0.26 | Resumen | [resultados del puntaje del texto](../../analytics/calibration/tnss_score_v0_metrics.json) | `estimaciones.estrellas`, `estimaciones.score_clase`, `estimaciones.gap_clase` (`ppi`, por banco y corpus) |
 
 ## Sección 3.1. Metodología
 

@@ -12,7 +12,7 @@ La lección fue que un error de configuración en un banco no debe propagarse a 
 
 Ese mismo día, los históricos de los cinco bancos terminaron con un error de protocolo. La última página de cada recorrido llega sin bloque de paginación, y el *parser* exigía ese bloque en toda respuesta.
 
-Se aprendió que el protocolo no tiene una señal explícita de fin y que el final solo se reconoce por la forma de la respuesta. El *parser* acepta ahora una página sin cursor, pero solo si trae filas; una página vacía y sin cursor sigue tratándose como evidencia ambigua. Por eso la exhaustividad del corpus se declara como una inferencia (sección 4.1.2).
+Se aprendió que el protocolo no tiene una señal explícita de fin y que el final solo se reconoce por la forma de la respuesta. El *parser* acepta ahora una página sin cursor, pero solo si contiene filas; una página vacía y sin cursor sigue tratándose como evidencia ambigua. Por eso la exhaustividad del corpus se declara como una inferencia (sección 4.1.2).
 
 ## A.3 Imágenes que comparten código
 

@@ -24,7 +24,6 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | **Cuantización int8** | Representar los pesos del modelo con enteros de 8 bits en lugar de números de 32 bits, para inferir más rápido en CPU. |
 | **Curva de cobertura y riesgo** | El error entre las predicciones aceptadas (riesgo) para cada cobertura posible. Sirve para fijar el umbral de la revisión humana. |
 | ***Dead-letter queue*** | Cola donde terminan los mensajes que fallaron varias veces, para revisarlos sin bloquear a los demás. |
-| **κ de Cohen** | Acuerdo entre dos clasificaciones, corregido por el acuerdo esperado al azar. Vale 1 con acuerdo perfecto y 0 con acuerdo de azar. |
 | **Delora** | Método de aprendizaje con etiquetas ruidosas que separa las muestras limpias de las ruidosas con dos adaptadores LoRA y después entrena con las limpias. Motivó el proyecto y se descartó. |
 | ***Delta*** | La predicción diaria de las reseñas nuevas. |
 | **Destilación** | Entrenar un modelo pequeño (el alumno) con las salidas de uno más grande (el maestro). Aquí, RoBERTuito aprende de las etiquetas de Gemini. |
@@ -40,6 +39,7 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | **IAP** (*Identity-Aware Proxy*) | Servicio de GCP que exige identidad y rol antes de dejar pasar a una aplicación. |
 | **Incongruencia en los extremos** | Una reseña de 1 o 2 estrellas cuyo texto es positivo, o una de 4 o 5 estrellas cuyo texto es negativo. |
 | **Índice de Rand ajustado** (ARI) | Acuerdo entre dos particiones de los mismos elementos, corregido por el azar. Vale 1 si son idénticas y cerca de 0 si coinciden como al azar. Aquí mide la estabilidad de los tópicos entre semillas. |
+| **κ de Cohen** | Acuerdo entre dos clasificaciones, corregido por el acuerdo esperado al azar. Vale 1 con acuerdo perfecto y 0 con acuerdo de azar. |
 | ***Label Noise Bias*** | El sesgo que se introduce al tomar las estrellas como etiqueta del sentimiento del texto. Es el término paraguas del reporte; sus casos se nombran con la taxonomía de Abaiyan et al. (*Polite Inflator*, *Obligatory 5-Star*). |
 | ***Label smoothing*** | Técnica de entrenamiento que reparte una pequeña parte de la probabilidad de la etiqueta entre las demás clases. |
 | ***Lease*** | Reserva temporal de un trabajo por una sola ejecución; vence si la ejecución muere, para que otra pueda retomarlo. |
@@ -54,8 +54,8 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | ***Obligatory 5-Star*** | En la taxonomía de Abaiyan et al., reseña con 4 o 5 estrellas y texto neutro. En este corpus es poco frecuente, porque el texto neutro es cerca del 3 % de las reseñas. |
 | **Oclusión** | Explicación de una predicción que quita cada palabra del texto y mide cuánto cambia la probabilidad de la clase. |
 | **Oro** (*gold labels*) | Etiquetas humanas, anotadas a ciegas con una guía, que se usan para medir. Nunca se usan para entrenar. |
-| ***Polite Inflator*** | En la taxonomía de Abaiyan et al., reseña con estrellas altas y texto negativo: la queja va acompañada de una calificación generosa. Es uno de los casos de la dirección dominante del ruido en este corpus, en la que el texto es más negativo que las estrellas. |
 | **Plata** (*silver labels*) | Etiquetas de Gemini sobre una muestra grande del corpus, que se usan para entrenar. |
+| ***Polite Inflator*** | En la taxonomía de Abaiyan et al., reseña con estrellas altas y texto negativo: la queja va acompañada de una calificación generosa. Es uno de los casos de la dirección dominante del ruido en este corpus, en la que el texto es más negativo que las estrellas. |
 | **PPI** (*prediction-powered inference*) | Inferencia que combina muchas predicciones de un modelo con pocas etiquetas humanas, y corrige el sesgo del modelo con la diferencia medida en las etiquetas humanas. Da intervalos de confianza válidos. PPI++ ajusta con los datos un peso λ sobre las predicciones, para no perder precisión cuando el modelo es malo (sección 3.1.8). |
 | **Presupuesto de días marcados** | En la señal de incidentes, la fracción máxima de días en que se permite alertar; fija el umbral de cada banco. |
 | **Probabilidad de inclusión** (π) | La probabilidad que tenía una reseña de entrar a la muestra. Las estimaciones poblacionales ponderan cada reseña por 1/π. |
@@ -74,7 +74,7 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | ***Temperature scaling*** | Calibración que divide los *logits* del modelo entre una temperatura T aprendida en datos de validación. No cambia la clase predicha. |
 | ***Test*** **de una sola evaluación** | La partición del oro que se reservó y se evaluó una sola vez, con la regla de decisión fijada antes de mirarla. |
 | **Tópico** | Grupo de cláusulas parecidas que encuentra BERTopic. Es la capa de detalle, curada, debajo de las familias. |
-| ***Vector scaling*** | Calibración que, además de la temperatura, aprende un sesgo por clase sobre los *logits*, de modo que puede cambiar la clase predicha. |
+| ***Vector scaling*** | En Guo et al., calibración que aprende un factor de escala y un sesgo por clase sobre los *logits* ($w_k z_k + b_k$). Aquí se usó una variante restringida, con una sola temperatura más un sesgo por clase; a diferencia del *temperature scaling*, puede cambiar la clase predicha. |
 | ***Voice of the customer*** | La opinión de los clientes en sus propias palabras, como fuente de información para la organización. |
 | **Workload Identity Federation** | Mecanismo que permite a la CI autenticarse en GCP sin llaves de larga duración. |
 | **z robusto** | Puntaje z calculado con la mediana y la desviación absoluta de la mediana (MAD) en lugar de la media y la desviación estándar, para que los picos pasados no inflen la referencia. |
