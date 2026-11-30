@@ -225,4 +225,12 @@ Cada archivo lleva la fecha de corte y la consulta que lo produjo. Ningún archi
     * los anclajes y los nombres de archivo con "m4" siguen en las URL del apéndice B, porque renombrarlos toca fuera de `docs/thesis/`;
     * no se renumeraron "Diagrama 3.1" ni las figuras 4.x;
     * la extensión queda algo por encima del tope.
+* **Tercera ronda (2026-11-29), siete puntos del revisor:**
+  * 1.7 acota que el texto solo sale de Google Cloud al *dataset* privado de Kaggle del entrenamiento y del *re-scoring*;
+  * se limpió una nota de edición del apéndice B;
+  * *vector scaling* se describe como variante restringida de Guo et al. (una T más un sesgo por clase, comprobado en `calibrate.py`);
+  * las fórmulas de 3.2.4 y 3.2.7 pasan a LaTeX y la ecuación (3.4) usa $N_U$;
+  * se reordenó el glosario;
+  * 4.2.5 remite a 3.2.6 en lugar de repetir las cifras de la revisión humana;
+  * se quitaron cinco "trae/traiga" y dos "el autor" sueltos.
 * **Falta:** la revisión y reescritura del autor; la sección `/reporte` del portal (MDX, D3, `<Cite>`, `<Figure>`) con los agregados de BigQuery; el tag `tesis-v1` con su commit en `thesis.json`; que la Model Card y la Data Card enlacen los capítulos (paso 10).

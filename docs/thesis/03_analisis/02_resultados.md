@@ -85,7 +85,7 @@ El clasificador resultante fue peor que el ajuste simple en las tres semillas, p
 
 Al implementarlo se verificaron dos errores en el artículo ([informe de la competencia de modelos, sección 12](../../analytics/sentiment/sentiment_models_v0_report.md#errores-del-paper-en-las-eq-5-y-6)):
 
-* En la ecuación 5, la probabilidad de muestra limpia se escribe σ(CE_c − CE_n), que da más probabilidad de limpia cuanto peor ajusta el adaptador limpio, en contra de la ecuación 3 y del propio texto. Se implementó σ(CE_n − CE_c); con ese signo el detector alcanza una precisión de 0.93 contra la plata, y con el del artículo quedaría bajo el azar.
+* En la ecuación 5, la probabilidad de muestra limpia se escribe $\sigma(\mathrm{CE}_c - \mathrm{CE}_n)$, que da más probabilidad de limpia cuanto peor ajusta el adaptador limpio, en contra de la ecuación 3 y del propio texto. Se implementó $\sigma(\mathrm{CE}_n - \mathrm{CE}_c)$; con ese signo el detector alcanza una precisión de 0.93 contra la plata, y con el del artículo quedaría bajo el azar.
 * La pérdida del detector de la ecuación 6 arrastra ese signo, aplica una verosimilitud multiclase a una probabilidad escalar y no dice que el segundo término usa la etiqueta volteada; así escrita, es degenerada. Se implementó una entropía cruzada binaria entre los pares observados y los pares con la etiqueta volteada al azar.
 
 Suavizar las etiquetas de la plata con *label smoothing* ([Szegedy et al., 2016](../05_referencias.md#szegedy2016); [Müller et al., 2019](../05_referencias.md#muller2019)), con ε de 0.1 y 0.2, empató en clasificación, pero calibró peor porque volvió al modelo subconfiado. El ECE en la muestra, sin ponderar, pasó de 0.035 a 0.052 y 0.103 ([informe de la competencia de modelos, sección 14](../../analytics/sentiment/sentiment_models_v0_report.md)). Como son las probabilidades las que deciden qué revisa una persona, el resultado es una pérdida neta.
@@ -230,8 +230,8 @@ Por banco, el *gap* va de +0.10 en el Banco Verde a +0.26 en el Banco Azul, y el
 
 Antes de fijar el indicador se probaron otras tres formas de calcularlo, y cada una se descartó por una razón distinta ([informe de calibración, sección 3.5](../../analytics/calibration/calibration_report.md)):
 
-* Con las probabilidades (1·p(`NEG`) + 3·p(`NEU`) + 5·p(`POS`)), el agregado es el mismo (*gap* de +0.209 [0.180, 0.238]), pero por reseña es peor, porque el error absoluto medio contra el oro sube de 0.075 con la clase a 0.107. Con esta variante el Banco Azul daría +0.27 en lugar de +0.26.
-* Con 1 + 4·p(`POS`), la propuesta original, lo neutro cuenta como queja y el *gap* sube a +0.28 [0.23, 0.32].
+* Con las probabilidades, $1\,p(\texttt{NEG}) + 3\,p(\texttt{NEU}) + 5\,p(\texttt{POS})$, el agregado es el mismo (*gap* de +0.209 [0.180, 0.238]), pero por reseña es peor, porque el error absoluto medio contra el oro sube de 0.075 con la clase a 0.107. Con esta variante el Banco Azul daría +0.27 en lugar de +0.26.
+* Con $1 + 4\,p(\texttt{POS})$, la propuesta original, lo neutro cuenta como queja y el *gap* sube a +0.28 [0.23, 0.32].
 * Con el factor α de la propuesta original, el *gap* solo se escala por (1 − α), y α no se puede estimar sin una calificación verdadera de 1 a 5.
 
 La escala de clases tiene, además, un artefacto conocido. Del *gap* puntual del predictor sin corregir con el oro (+0.19), las reseñas discordantes aportan +0.23 y las concordantes restan 0.04, porque cada reseña de 4★ con texto positivo, el 6.6 % del corpus, cuenta como una estrella de diferencia aunque estrellas y texto digan lo mismo. La brecha neta ordinal no tiene ese artefacto, y por eso se publica al lado del *gap*.
