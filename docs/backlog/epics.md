@@ -1,6 +1,6 @@
 # Mapa de Épicas del Proyecto (App Store Label Noise & Incident Analyzer)
 
-El proyecto se divide en **8 épicas** para construir y desplegar en Google Cloud Platform (GCP) el motor analítico de NLP: medir el sentimiento real del texto separado de las estrellas (*Label Noise Bias*, sesgo de *Obligatory 5-Star*), detectar y priorizar incidencias, y exponerlo con revisión humana (HITL) bajo lineamientos de *Ethics by Design*.
+El proyecto se divide en **8 épicas** para construir y desplegar en Google Cloud Platform (GCP) el motor analítico de NLP: medir el sentimiento real del texto separado de las estrellas (*Label Noise Bias*; en la taxonomía de Abaiyan et al., el texto negativo con estrellas altas es *Polite Inflator* y el neutro con 4 o 5 estrellas, *Obligatory 5-Star*), describir los temas de queja por día y priorizarlos por volumen (la detección de incidentes no se alcanzó), y exponerlo con revisión humana (HITL) bajo lineamientos de *Ethics by Design*.
 
 * **Estado (2026-11-28):** EPIC-1 a EPIC-6 cerradas; EPIC-7 funcional y desplegada desde el 2026-10-26, sin la gobernanza, el cierre ni la tesis; EPIC-8 es la lista de pendientes técnicos. **Para terminar el proyecto faltan (2026-11-29):** la revisión del autor al borrador de la tesis y el cierre de EPIC-7 ([`epic_7.md`](epic_7.md)), etiquetar las 281 revisiones a ciegas en Streamlit **antes del 2026-12-31** y atender las alertas de deriva abiertas ([`epic_8.md`](epic_8.md), pendientes 12 y 13). La gobernanza quedó terminada el 2026-11-29.
 * **Operación en dev (revisada el 2026-11-28):**
