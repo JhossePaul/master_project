@@ -2,11 +2,11 @@
 
 El proyecto se divide en **8 épicas** para construir y desplegar en Google Cloud Platform (GCP) el motor analítico de NLP: medir el sentimiento real del texto separado de las estrellas (*Label Noise Bias*; en la taxonomía de Abaiyan et al., el texto negativo con estrellas altas es *Polite Inflator* y el neutro con 4 o 5 estrellas, *Obligatory 5-Star*), describir los temas de queja por día y priorizarlos por volumen (la detección de incidentes no se alcanzó), y exponerlo con revisión humana (HITL) bajo lineamientos de *Ethics by Design*.
 
-* **Estado (2026-11-30):** EPIC-1 a EPIC-6 cerradas; de EPIC-7 quedan el cierre (7.12) y publicar la versión 1 del reporte ([`epic_7.md`](epic_7.md)); EPIC-8 es la lista de pendientes técnicos. Lo urgente es atender las cinco alertas de deriva y volver a fijar el correo de avisos ([`epic_8.md`](epic_8.md), pendiente 13).
+* **Estado (2026-11-30):** EPIC-1 a EPIC-6 cerradas; de EPIC-7 quedan el cierre (7.12) y publicar la versión 1 del reporte ([`epic_7.md`](epic_7.md)); EPIC-8 es la lista de pendientes técnicos. El PACD se envió el 2026-11-30. Después del PR #32 siguen el despliegue, el correo de avisos, el precio de Gemini y el respaldo ([`epic_8.md`](epic_8.md)).
 * **Operación en dev (revisada el 2026-11-30):**
   * la ingesta, la sanitización y el delta corren cada día sin intervención; el delta del 2026-11-19 falló y su reintento del mismo día lo cubrió;
   * el monitor corre cada semana: el acuerdo de RoBERTuito con Gemini va de 0.970 a 0.982 (umbral 0.94) en las semanas 42 a 48. El primer κ trimestral contra revisión humana fue de 0.894 [0.841, 0.942] (n = 299, umbral 0.89), así que no pide reentrenar. La tasa de corrección dio un aviso, con 65.6 % (umbral 28 %) y solo 32 revisiones;
-  * las 5 alertas de deriva de octubre siguen abiertas.
+  * las 5 alertas de deriva de octubre siguen abiertas y no requieren acción (decisión del autor, 2026-11-30).
 * **Recorte (2026-11-28):** se quitaron los archivos de lo implementado (`epic_1.md` a `epic_4.md` y los pasos 0 a 9 de `epic_7/`); su resumen está aquí y el texto completo, en el historial de git.
 * **Reorganización (2026-10-22):** se agregó EPIC-6 (despliegue del core analítico), que absorbe la antigua fase 3 de EPIC-5 (`epic_5_deployment.md`) y los cambios a los contratos de EPIC-1 y a la infraestructura de EPIC-2. El portal pasó de EPIC-6 a EPIC-7 (features 6.x → 7.x). El cierre de EPIC-1 a EPIC-4, que estaba en `closure_epics_1_4.md`, quedó en la sección [Cierre de las épicas 1 a 4](#cierre-de-las-épicas-1-a-4).
 

@@ -136,8 +136,8 @@ Un Job corre cada lunes.
 | Aviso de corrección | Tasa de corrección de la cola en 4 semanas **> 28 %**; no dispara nada solo | **Aviso:** 65.6 % [49.2, 82.1] con solo 32 revisiones. La cola muestra primero los casos prioritarios, así que no la representan |
 | Aviso de acuerdo con Gemini | Acuerdo en 4 semanas **< 94 %**, con 500 textos por semana; no dispara nada solo | 0.970 a 0.982 por semana |
 | Validación de las familias | Acuerdo exacto ≥ 53 % en 300 reseñas anotadas por el autor, al cambiar el modelo o el prompt de Gemini | 0.553 |
-| Deriva de entrada y de predicción | Por banco, con su política: z ≥ 4 contra los 12 meses previos (incluidas las 11 familias y la marca de actualización) y PSI ≥ 0.25 en la longitud | 5 alertas del 2026-11-02, sobre octubre, siguen abiertas |
+| Deriva de entrada y de predicción | Por banco, con su política: z ≥ 4 contra los 12 meses previos (incluidas las 11 familias y la marca de actualización) y PSI ≥ 0.25 en la longitud | 5 alertas del 2026-11-02, sobre octubre, siguen abiertas; el autor decidió que no requieren acción |
 
 * **El κ trimestral solo se calcula con las 300 reseñas revisadas, y el monitor solo mira el último trimestre cerrado.** La muestra del tercer trimestre se completó a tiempo. La del cuarto debe terminarse antes de que cierre el primer trimestre de 2027, o el monitor ya no la calculará.
-* **No se ha comprobado que los avisos lleguen:** salían a una cuenta que el autor no revisa. El cambio de correo del 2026-11-29 parece haberse revertido en el despliegue siguiente; falta fijarlo otra vez y confirmar que llega un aviso (FMEA: avisos que nadie recibe).
+* **No se ha comprobado que los avisos lleguen:** salían a una cuenta que el autor no revisa. El correo se fijó otra vez el 2026-11-30 y se aplica con el siguiente despliegue; falta confirmar que llega un aviso (FMEA: avisos que nadie recibe).
 * Al promover un modelo se re-predice todo el histórico (sección 6).
