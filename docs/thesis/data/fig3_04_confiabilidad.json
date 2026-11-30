@@ -1,0 +1,133 @@
+{
+ "figura": "fig3_04_confiabilidad",
+ "fuentes": [
+  "docs/analytics/calibration/calibration_v0_metrics.json"
+ ],
+ "datos": {
+  "series": [
+   {
+    "serie": "Sin calibrar",
+    "ece": 0.0256,
+    "intervalos": [
+     {
+      "bin": [
+       0.5,
+       0.6
+      ],
+      "n": 5,
+      "peso": 0.003,
+      "confianza": 0.5546,
+      "acierto": 0.05
+     },
+     {
+      "bin": [
+       0.6,
+       0.7
+      ],
+      "n": 2,
+      "peso": 0.002,
+      "confianza": 0.6756,
+      "acierto": 1.0
+     },
+     {
+      "bin": [
+       0.7,
+       0.8
+      ],
+      "n": 2,
+      "peso": 0.001,
+      "confianza": 0.7433,
+      "acierto": 1.0
+     },
+     {
+      "bin": [
+       0.8,
+       0.9
+      ],
+      "n": 10,
+      "peso": 0.0075,
+      "confianza": 0.8582,
+      "acierto": 0.4783
+     },
+     {
+      "bin": [
+       0.9,
+       1.0
+      ],
+      "n": 775,
+      "peso": 0.9866,
+      "confianza": 0.9984,
+      "acierto": 0.9778
+     }
+    ]
+   },
+   {
+    "serie": "Con temperatura",
+    "temperatura": 1.6811,
+    "ece": 0.0109,
+    "intervalos": [
+     {
+      "bin": [
+       0.4,
+       0.5
+      ],
+      "n": 2,
+      "peso": 0.0013,
+      "confianza": 0.4743,
+      "acierto": 0.1145
+     },
+     {
+      "bin": [
+       0.5,
+       0.6
+      ],
+      "n": 6,
+      "peso": 0.0045,
+      "confianza": 0.5581,
+      "acierto": 0.6282
+     },
+     {
+      "bin": [
+       0.6,
+       0.7
+      ],
+      "n": 4,
+      "peso": 0.0026,
+      "confianza": 0.6731,
+      "acierto": 0.7287
+     },
+     {
+      "bin": [
+       0.7,
+       0.8
+      ],
+      "n": 11,
+      "peso": 0.0076,
+      "confianza": 0.7458,
+      "acierto": 0.3955
+     },
+     {
+      "bin": [
+       0.8,
+       0.9
+      ],
+      "n": 20,
+      "peso": 0.0191,
+      "confianza": 0.8626,
+      "acierto": 0.5294
+     },
+     {
+      "bin": [
+       0.9,
+       1.0
+      ],
+      "n": 751,
+      "peso": 0.965,
+      "confianza": 0.987,
+      "acierto": 0.9881
+     }
+    ]
+   }
+  ]
+ }
+}

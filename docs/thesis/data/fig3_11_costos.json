@@ -1,0 +1,203 @@
+{
+ "figura": "fig3_11_costos",
+ "fuentes": [
+  "docs/analytics/scale/benchmark_mac.json",
+  "docs/analytics/scale/benchmark_cloudrun-1cpu-2gi.json",
+  "docs/analytics/scale/benchmark_cloudrun-2cpu-4gi.json",
+  "docs/analytics/scale/aspects_cost_v0_metrics.json",
+  "docs/analytics/topics/topics_aspects_scale_v0_metrics.json",
+  "docs/analytics/incidents/backfill_aspects_v0_metrics.json"
+ ],
+ "datos": {
+  "benchmarks": [
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 1,
+    "variante": "fp32 sin ordenar",
+    "por_segundo": 37.8,
+    "rss_pico_mb": 1386.7
+   },
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 1,
+    "variante": "fp32 ordenado",
+    "por_segundo": 147.6,
+    "rss_pico_mb": 1535.6
+   },
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 1,
+    "variante": "int8 sin ordenar",
+    "por_segundo": 5.5,
+    "rss_pico_mb": 1330.8
+   },
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 1,
+    "variante": "int8 ordenado",
+    "por_segundo": 22.2,
+    "rss_pico_mb": 1218.5
+   },
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 2,
+    "variante": "fp32 sin ordenar",
+    "por_segundo": 47.9,
+    "rss_pico_mb": 1995.8
+   },
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 2,
+    "variante": "fp32 ordenado",
+    "por_segundo": 184.8,
+    "rss_pico_mb": 1821.9
+   },
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 2,
+    "variante": "int8 sin ordenar",
+    "por_segundo": 10.6,
+    "rss_pico_mb": 2045.9
+   },
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 2,
+    "variante": "int8 ordenado",
+    "por_segundo": 42.3,
+    "rss_pico_mb": 1472.1
+   },
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 4,
+    "variante": "fp32 sin ordenar",
+    "por_segundo": 51.0,
+    "rss_pico_mb": 1688.9
+   },
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 4,
+    "variante": "fp32 ordenado",
+    "por_segundo": 199.4,
+    "rss_pico_mb": 1491.9
+   },
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 4,
+    "variante": "int8 sin ordenar",
+    "por_segundo": 19.3,
+    "rss_pico_mb": 1541.9
+   },
+   {
+    "entorno": "Apple Silicon",
+    "hilos": 4,
+    "variante": "int8 ordenado",
+    "por_segundo": 79.7,
+    "rss_pico_mb": 1588.2
+   },
+   {
+    "entorno": "Cloud Run, 1 vCPU, 2 GiB",
+    "hilos": 1,
+    "variante": "fp32 sin ordenar",
+    "por_segundo": 5.5,
+    "rss_pico_mb": 1283.2
+   },
+   {
+    "entorno": "Cloud Run, 1 vCPU, 2 GiB",
+    "hilos": 1,
+    "variante": "fp32 ordenado",
+    "por_segundo": 22.6,
+    "rss_pico_mb": 1227.7
+   },
+   {
+    "entorno": "Cloud Run, 1 vCPU, 2 GiB",
+    "hilos": 1,
+    "variante": "int8 sin ordenar",
+    "por_segundo": 6.3,
+    "rss_pico_mb": 1381.7
+   },
+   {
+    "entorno": "Cloud Run, 1 vCPU, 2 GiB",
+    "hilos": 1,
+    "variante": "int8 ordenado",
+    "por_segundo": 27.2,
+    "rss_pico_mb": 1381.9
+   },
+   {
+    "entorno": "Cloud Run, 2 vCPU, 4 GiB",
+    "hilos": 1,
+    "variante": "fp32 sin ordenar",
+    "por_segundo": 6.5,
+    "rss_pico_mb": 1280.8
+   },
+   {
+    "entorno": "Cloud Run, 2 vCPU, 4 GiB",
+    "hilos": 1,
+    "variante": "fp32 ordenado",
+    "por_segundo": 27.0,
+    "rss_pico_mb": 1204.1
+   },
+   {
+    "entorno": "Cloud Run, 2 vCPU, 4 GiB",
+    "hilos": 1,
+    "variante": "int8 sin ordenar",
+    "por_segundo": 12.9,
+    "rss_pico_mb": 1372.0
+   },
+   {
+    "entorno": "Cloud Run, 2 vCPU, 4 GiB",
+    "hilos": 1,
+    "variante": "int8 ordenado",
+    "por_segundo": 55.0,
+    "rss_pico_mb": 1369.2
+   },
+   {
+    "entorno": "Cloud Run, 2 vCPU, 4 GiB",
+    "hilos": 2,
+    "variante": "fp32 sin ordenar",
+    "por_segundo": 11.2,
+    "rss_pico_mb": 1254.9
+   },
+   {
+    "entorno": "Cloud Run, 2 vCPU, 4 GiB",
+    "hilos": 2,
+    "variante": "fp32 ordenado",
+    "por_segundo": 46.0,
+    "rss_pico_mb": 1236.8
+   },
+   {
+    "entorno": "Cloud Run, 2 vCPU, 4 GiB",
+    "hilos": 2,
+    "variante": "int8 sin ordenar",
+    "por_segundo": 20.9,
+    "rss_pico_mb": 1388.5
+   },
+   {
+    "entorno": "Cloud Run, 2 vCPU, 4 GiB",
+    "hilos": 2,
+    "variante": "int8 ordenado",
+    "por_segundo": 88.4,
+    "rss_pico_mb": 1372.1
+   }
+  ],
+  "costos": [
+   {
+    "corrida": "Familias, negativas de la plata",
+    "n": 40382,
+    "costo_usd": 3.64,
+    "por_mil_usd": 0.09
+   },
+   {
+    "corrida": "Familias, negativas de la muestra de PPI",
+    "n": 39635,
+    "costo_usd": 3.6,
+    "por_mil_usd": 0.091
+   },
+   {
+    "corrida": "Familias, histórico completo",
+    "n": 659416,
+    "costo_usd": 60.61,
+    "por_mil_usd": 0.092
+   }
+  ]
+ }
+}

@@ -18,6 +18,8 @@ web/portal/node_modules/
 web/portal/dist/
 experiments/
 docs/*
+# El reporte que el portal compila en /reporte.
+!docs/thesis/
 # Guías de revisión que la imagen de api-backend copia a /app/guidelines.
 !docs/analytics/
 docs/analytics/*

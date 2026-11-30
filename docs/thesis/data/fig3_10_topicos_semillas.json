@@ -1,0 +1,227 @@
+{
+ "figura": "fig3_10_topicos_semillas",
+ "fuentes": [
+  "docs/analytics/topics/topics_pilot_v0_metrics.json"
+ ],
+ "datos": {
+  "configuraciones": [
+   {
+    "embeddings": "MiniLM",
+    "min_cluster_size": 25,
+    "min_samples": 5,
+    "topicos": 117,
+    "ruido_semillas": [
+     0.3982,
+     0.4133,
+     0.3942
+    ],
+    "ari": 0.839
+   },
+   {
+    "embeddings": "MiniLM",
+    "min_cluster_size": 25,
+    "min_samples": 10,
+    "topicos": 91,
+    "ruido_semillas": [
+     0.3978,
+     0.4357,
+     0.4246
+    ],
+    "ari": 0.431
+   },
+   {
+    "embeddings": "MiniLM",
+    "min_cluster_size": 25,
+    "min_samples": null,
+    "topicos": 73,
+    "ruido_semillas": [
+     0.3815,
+     0.4639,
+     0.4593
+    ],
+    "ari": 0.615
+   },
+   {
+    "embeddings": "MiniLM",
+    "min_cluster_size": 50,
+    "min_samples": 5,
+    "topicos": 65,
+    "ruido_semillas": [
+     0.3579,
+     0.4304,
+     0.3632
+    ],
+    "ari": 0.4
+   },
+   {
+    "embeddings": "MiniLM",
+    "min_cluster_size": 50,
+    "min_samples": 10,
+    "topicos": 55,
+    "ruido_semillas": [
+     0.3692,
+     0.4361,
+     0.3577
+    ],
+    "ari": 0.713
+   },
+   {
+    "embeddings": "MiniLM",
+    "min_cluster_size": 50,
+    "min_samples": null,
+    "topicos": 5,
+    "ruido_semillas": [
+     0.0,
+     0.1139,
+     0.0
+    ],
+    "ari": 0.546
+   },
+   {
+    "embeddings": "MiniLM",
+    "min_cluster_size": 100,
+    "min_samples": 5,
+    "topicos": 27,
+    "ruido_semillas": [
+     0.2753,
+     0.2886,
+     0.2633
+    ],
+    "ari": 0.975
+   },
+   {
+    "embeddings": "MiniLM",
+    "min_cluster_size": 100,
+    "min_samples": 10,
+    "topicos": 8,
+    "ruido_semillas": [
+     0.0151,
+     0.2796,
+     0.2401
+    ],
+    "ari": 0.113
+   },
+   {
+    "embeddings": "MiniLM",
+    "min_cluster_size": 100,
+    "min_samples": null,
+    "topicos": 5,
+    "ruido_semillas": [
+     0.0052,
+     0.0058,
+     0.0028
+    ],
+    "ari": 0.992
+   },
+   {
+    "embeddings": "RoBERTuito base",
+    "min_cluster_size": 25,
+    "min_samples": 5,
+    "topicos": 5,
+    "ruido_semillas": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ari": 0.997
+   },
+   {
+    "embeddings": "RoBERTuito base",
+    "min_cluster_size": 25,
+    "min_samples": 10,
+    "topicos": 5,
+    "ruido_semillas": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ari": 0.959
+   },
+   {
+    "embeddings": "RoBERTuito base",
+    "min_cluster_size": 25,
+    "min_samples": null,
+    "topicos": 4,
+    "ruido_semillas": [
+     0.0,
+     0.0001,
+     0.0
+    ],
+    "ari": 0.982
+   },
+   {
+    "embeddings": "RoBERTuito base",
+    "min_cluster_size": 50,
+    "min_samples": 5,
+    "topicos": 4,
+    "ruido_semillas": [
+     0.0059,
+     0.0059,
+     0.0113
+    ],
+    "ari": 0.959
+   },
+   {
+    "embeddings": "RoBERTuito base",
+    "min_cluster_size": 50,
+    "min_samples": 10,
+    "topicos": 4,
+    "ruido_semillas": [
+     0.0059,
+     0.0059,
+     0.0059
+    ],
+    "ari": 0.958
+   },
+   {
+    "embeddings": "RoBERTuito base",
+    "min_cluster_size": 50,
+    "min_samples": null,
+    "topicos": 3,
+    "ruido_semillas": [
+     0.0059,
+     0.0059,
+     0.0059
+    ],
+    "ari": 0.998
+   },
+   {
+    "embeddings": "RoBERTuito base",
+    "min_cluster_size": 100,
+    "min_samples": 5,
+    "topicos": 2,
+    "ruido_semillas": [
+     0.0065,
+     0.0065,
+     0.0065
+    ],
+    "ari": 0.999
+   },
+   {
+    "embeddings": "RoBERTuito base",
+    "min_cluster_size": 100,
+    "min_samples": 10,
+    "topicos": 2,
+    "ruido_semillas": [
+     0.0065,
+     0.0065,
+     0.007
+    ],
+    "ari": 0.955
+   },
+   {
+    "embeddings": "RoBERTuito base",
+    "min_cluster_size": 100,
+    "min_samples": null,
+    "topicos": 2,
+    "ruido_semillas": [
+     0.0065,
+     0.0065,
+     0.0065
+    ],
+    "ari": 0.999
+   }
+  ],
+  "umbral_colapso_topicos": 10
+ }
+}

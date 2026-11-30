@@ -20,7 +20,8 @@
       "node"
     ],
     "baseUrl": ".",
-    "paths": { "@/*": ["src/*"] }
+    "paths": { "@/*": ["src/*"], "@thesis/*": ["../../docs/thesis/*"] },
+    "resolveJsonModule": true
   },
   "include": ["src"]
 }

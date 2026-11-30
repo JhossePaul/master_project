@@ -57,7 +57,12 @@ export const routes: RouteObject[] = [
           Component: (await import("@/sections/landing/Landing")).default,
         }),
       },
-      { path: "reporte/*", element: guarded("lector", "Reporte de la tesis") },
+      {
+        path: "reporte/*",
+        lazy: async () => ({
+          Component: (await import("@/sections/report/ReportView")).default,
+        }),
+      },
       {
         path: "cockpit",
         lazy: async () => ({

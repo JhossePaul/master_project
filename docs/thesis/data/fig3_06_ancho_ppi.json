@@ -1,0 +1,93 @@
+{
+ "figura": "fig3_06_ancho_ppi",
+ "fuentes": [
+  "docs/analytics/calibration/ppi_v0_gemini_metrics.json",
+  "docs/analytics/calibration/ppi_v0_m4_metrics.json"
+ ],
+ "datos": {
+  "medidas": [
+   {
+    "medida": "Texto NEG",
+    "filas": [
+     {
+      "ambito": "Banco Azul",
+      "oro_solo": 0.1533,
+      "ppi_gemini": 0.0349,
+      "ppi_robertuito": 0.0448
+     },
+     {
+      "ambito": "Banco Rojo",
+      "oro_solo": 0.1247,
+      "ppi_gemini": 0.0338,
+      "ppi_robertuito": 0.0314
+     },
+     {
+      "ambito": "Banco Verde",
+      "oro_solo": 0.1049,
+      "ppi_gemini": 0.0329,
+      "ppi_robertuito": 0.0299
+     },
+     {
+      "ambito": "Banco Gris",
+      "oro_solo": 0.1335,
+      "ppi_gemini": 0.0234,
+      "ppi_robertuito": 0.0338
+     },
+     {
+      "ambito": "Banco Morado",
+      "oro_solo": 0.1172,
+      "ppi_gemini": 0.0442,
+      "ppi_robertuito": 0.0477
+     },
+     {
+      "ambito": "Corpus",
+      "oro_solo": 0.0653,
+      "ppi_gemini": 0.0158,
+      "ppi_robertuito": 0.0182
+     }
+    ]
+   },
+   {
+    "medida": "Estrellas distintas del texto",
+    "filas": [
+     {
+      "ambito": "Banco Azul",
+      "oro_solo": 0.1107,
+      "ppi_gemini": 0.0628,
+      "ppi_robertuito": 0.0642
+     },
+     {
+      "ambito": "Banco Rojo",
+      "oro_solo": 0.0853,
+      "ppi_gemini": 0.0305,
+      "ppi_robertuito": 0.0257
+     },
+     {
+      "ambito": "Banco Verde",
+      "oro_solo": 0.0841,
+      "ppi_gemini": 0.0188,
+      "ppi_robertuito": 0.0352
+     },
+     {
+      "ambito": "Banco Gris",
+      "oro_solo": 0.1082,
+      "ppi_gemini": 0.023,
+      "ppi_robertuito": 0.026
+     },
+     {
+      "ambito": "Banco Morado",
+      "oro_solo": 0.104,
+      "ppi_gemini": 0.0481,
+      "ppi_robertuito": 0.0686
+     },
+     {
+      "ambito": "Corpus",
+      "oro_solo": 0.0484,
+      "ppi_gemini": 0.0211,
+      "ppi_robertuito": 0.0226
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,204 @@
+{
+ "figura": "fig3_09_familias",
+ "fuentes": [
+  "docs/analytics/eda/aspects_v2_1_metrics.json",
+  "docs/analytics/scale/model_monitor_v0_metrics.json",
+  "docs/analytics/incidents/backfill_aspects_v0_metrics.json"
+ ],
+ "datos": {
+  "familias": [
+   {
+    "familia": "Falla general de la app",
+    "codigo": "FA",
+    "prevalencia": 0.2953,
+    "prevalencia_ic": [
+     0.2727,
+     0.3193
+    ],
+    "prevalencia_historico": 0.2739,
+    "kappa": 0.549,
+    "kappa_ic": [
+     0.439,
+     0.655
+    ]
+   },
+   {
+    "familia": "Acceso y autenticación",
+    "codigo": "AC",
+    "prevalencia": 0.244,
+    "prevalencia_ic": [
+     0.2233,
+     0.266
+    ],
+    "prevalencia_historico": 0.2804,
+    "kappa": 0.701,
+    "kappa_ic": [
+     0.598,
+     0.795
+    ]
+   },
+   {
+    "familia": "Transferencias y pagos",
+    "codigo": "TR",
+    "prevalencia": 0.1373,
+    "prevalencia_ic": [
+     0.1213,
+     0.1553
+    ],
+    "prevalencia_historico": 0.1441,
+    "kappa": 0.683,
+    "kappa_ic": [
+     0.544,
+     0.798
+    ]
+   },
+   {
+    "familia": "Productos y cuentas",
+    "codigo": "PR",
+    "prevalencia": 0.1147,
+    "prevalencia_ic": [
+     0.0987,
+     0.1313
+    ],
+    "prevalencia_historico": 0.1299,
+    "kappa": 0.617,
+    "kappa_ic": [
+     0.471,
+     0.742
+    ]
+   },
+   {
+    "familia": "Lentitud general",
+    "codigo": "LE",
+    "prevalencia": 0.106,
+    "prevalencia_ic": [
+     0.0907,
+     0.1213
+    ],
+    "prevalencia_historico": 0.0968,
+    "kappa": 0.864,
+    "kappa_ic": [
+     0.741,
+     0.951
+    ]
+   },
+   {
+    "familia": "Usabilidad y recorrido",
+    "codigo": "UX",
+    "prevalencia": 0.0827,
+    "prevalencia_ic": [
+     0.0687,
+     0.0973
+    ],
+    "prevalencia_historico": 0.0921,
+    "kappa": 0.74,
+    "kappa_ic": [
+     0.621,
+     0.843
+    ]
+   },
+   {
+    "familia": "Atención",
+    "codigo": "AT",
+    "prevalencia": 0.0807,
+    "prevalencia_ic": [
+     0.0673,
+     0.0947
+    ],
+    "prevalencia_historico": 0.09,
+    "kappa": 0.679,
+    "kappa_ic": [
+     0.484,
+     0.832
+    ]
+   },
+   {
+    "familia": "Compatibilidad, instalación y actualización",
+    "codigo": "CO",
+    "prevalencia": 0.0793,
+    "prevalencia_ic": [
+     0.066,
+     0.0933
+    ],
+    "prevalencia_historico": 0.0904,
+    "kappa": 0.766,
+    "kappa_ic": [
+     0.638,
+     0.872
+    ]
+   },
+   {
+    "familia": "Dinero y cargos",
+    "codigo": "DI",
+    "prevalencia": 0.0267,
+    "prevalencia_ic": [
+     0.0187,
+     0.0353
+    ],
+    "prevalencia_historico": 0.0288,
+    "kappa": 0.615,
+    "kappa_ic": [
+     0.24,
+     0.872
+    ]
+   },
+   {
+    "familia": "Diseño visual",
+    "codigo": "DV",
+    "prevalencia": 0.018,
+    "prevalencia_ic": [
+     0.012,
+     0.0247
+    ],
+    "prevalencia_historico": 0.0149,
+    "kappa": 0.737,
+    "kappa_ic": [
+     0.517,
+     0.893
+    ]
+   },
+   {
+    "familia": "Otro problema (último recurso)",
+    "codigo": "OT",
+    "prevalencia": 0.006,
+    "prevalencia_ic": [
+     0.0027,
+     0.0107
+    ],
+    "prevalencia_historico": 0.0109,
+    "kappa": 0.0,
+    "kappa_ic": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "marcas": [
+   {
+    "familia": "Marca de actualización (u)",
+    "codigo": "u",
+    "prevalencia": 0.1633,
+    "prevalencia_ic": [
+     0.144,
+     0.182
+    ],
+    "prevalencia_historico": 0.1774,
+    "kappa": 0.7,
+    "kappa_ic": null
+   },
+   {
+    "familia": "Marca de seguridad (s)",
+    "codigo": "s",
+    "prevalencia": 0.0207,
+    "prevalencia_ic": [
+     0.014,
+     0.028
+    ],
+    "prevalencia_historico": 0.0266,
+    "kappa": 0.561,
+    "kappa_ic": null
+   }
+  ],
+  "kappa_referencia": 0.6
+ }
+}

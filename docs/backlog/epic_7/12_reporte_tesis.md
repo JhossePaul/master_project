@@ -150,7 +150,7 @@ Cada archivo lleva la fecha de corte y la consulta que lo produjo. Ningún archi
 ## Terminado cuando
 
 * [ ] Los cinco capítulos están publicados en el portal con su versión (fecha y commit).
-* [ ] Cada cifra y gráfica sale de su JSON; no aparece ningún banco por su nombre ni ningún texto de reseña.
+* [x] Cada cifra y gráfica sale de su JSON; no aparece ningún banco por su nombre ni ningún texto de reseña (2026-11-29, `/reporte`).
 * [ ] Cada referencia citada está verificada en `references.md` y en `references.json`.
 * [ ] La Model Card y la Data Card enlazan los capítulos de la tesis (paso 10).
 
@@ -233,4 +233,18 @@ Cada archivo lleva la fecha de corte y la consulta que lo produjo. Ningún archi
   * se reordenó el glosario;
   * 4.2.5 remite a 3.2.6 en lugar de repetir las cifras de la revisión humana;
   * se quitaron cinco "trae/traiga" y dos "el autor" sueltos.
-* **Falta:** la revisión y reescritura del autor; la sección `/reporte` del portal (MDX, D3, `<Cite>`, `<Figure>`) con los agregados de BigQuery; el tag `tesis-v1` con su commit en `thesis.json`; que la Model Card y la Data Card enlacen los capítulos (paso 10).
+* **Falta (al cerrar la ronda):** la revisión y reescritura del autor; la sección `/reporte` del portal (MDX, D3, `<Cite>`, `<Figure>`) con los agregados de BigQuery; el tag `tesis-v1` con su commit en `thesis.json`; que la Model Card y la Data Card enlacen los capítulos (paso 10).
+
+**2026-11-29: sección `/reporte` del portal (16 figuras).**
+
+* **Decisión del autor:** las 16 figuras se dibujan en D3 antes de desplegar (no solo texto, ni texto primero).
+* **Cómo quedó, distinto del plan de la sección 3:**
+  * el texto se lee como Markdown (`.md`) con `react-markdown`, no como MDX: la tesis ya estaba en `.md` legible en GitHub y no hace falta `<Cite>` ni `<Term>`, porque las citas son enlaces a `05_referencias.md`;
+  * fórmulas con KaTeX (`remark-math`, `rehype-katex`) y diagramas con Mermaid, cargado solo en los capítulos que lo usan; títulos con ancla (`rehype-slug`); versiones fijadas con al menos dos semanas de publicadas (`mermaid@12.3.0`, `katex@0.19.1`);
+  * cada bloque `<!-- figura: … -->` … `*Fuente:*` se dibuja como figura: número y leyenda, la gráfica, «Cómo leerla» abierto, la tabla del texto detrás de «Ver datos» y la fuente. Si una gráfica falla, la figura muestra la tabla;
+  * los datos de las 12 gráficas salen de los JSON de `docs/analytics/` con `tools/build_thesis_figures.py`, que escribe solo lo que dibuja cada figura en `docs/thesis/data/` (56 KB en vez de 1.4 MB) con los bancos ya con seudónimo; `--check` falla si están desactualizados. Las figuras 4.1 a 4.4 son los diagramas Mermaid del texto;
+  * los enlaces a otros capítulos navegan dentro del portal; los enlaces a informes y código abren en GitHub (el repositorio es público), fijados al `commit` de `thesis.json` o a `main` mientras sea borrador;
+  * los agregados de BigQuery (sección 3.2) no se exportaron: ninguna figura los necesita;
+  * la imagen de la API copia `docs/thesis/` en la etapa del portal (`Dockerfile`, `.dockerignore`, `.gcloudignore`).
+* **Pruebas:** 19 en el portal (todas las marcas de figura están en el registro y tienen gráfica; cada gráfica dibuja sin `NaN` ni nombres reales con un ancho simulado; enlaces; la ruta, el índice y axe en un capítulo) y 19 en `tools/tests/test_build_thesis_figures.py` (datos al día, sin nombres reales ni columnas de reseña, y cifras de las figuras 3.1, 3.5, 3.6, 3.7 y 3.12 iguales a las tablas del texto). `npm run check`, `npm test` (249), `npm run build`, `ruff`, `pyrefly` y las pruebas de `tools/` e `infra/` pasan. Revisado en el navegador a 1 400 px y a 375 px.
+* **Pendiente:** desplegar la imagen y ver `/reporte` detrás de IAP; poner el tag `tesis-v1` y llenar `version` y `commit` en `thesis.json` al publicar.

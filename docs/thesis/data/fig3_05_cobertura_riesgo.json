@@ -1,0 +1,86 @@
+{
+ "figura": "fig3_05_cobertura_riesgo",
+ "fuentes": [
+  "docs/analytics/calibration/selective_v0_metrics.json"
+ ],
+ "datos": {
+  "filas": [
+   {
+    "objetivo": 1.0,
+    "cobertura": 1.0,
+    "riesgo": 0.0286,
+    "riesgo_ic": null,
+    "umbral": 0.4394,
+    "errores_a_revision": 0.0,
+    "riesgo_dirigido": 0.229,
+    "revisiones_semana": 0
+   },
+   {
+    "objetivo": 0.98,
+    "cobertura": 0.9805,
+    "riesgo": 0.0201,
+    "riesgo_ic": [
+     0.0093,
+     0.0325
+    ],
+    "umbral": 0.8524,
+    "errores_a_revision": 0.3107,
+    "riesgo_dirigido": 0.2226,
+    "revisiones_semana": 70
+   },
+   {
+    "objetivo": 0.95,
+    "cobertura": 0.95,
+    "riesgo": 0.0053,
+    "riesgo_ic": [
+     0.0011,
+     0.0162
+    ],
+    "umbral": 0.936,
+    "errores_a_revision": 0.825,
+    "riesgo_dirigido": 0.2049,
+    "revisiones_semana": 175
+   },
+   {
+    "objetivo": 0.9,
+    "cobertura": 0.9005,
+    "riesgo": 0.0042,
+    "riesgo_ic": [
+     0.0003,
+     0.0106
+    ],
+    "umbral": 0.974,
+    "errores_a_revision": 0.8661,
+    "riesgo_dirigido": 0.1828,
+    "revisiones_semana": 349
+   },
+   {
+    "objetivo": 0.85,
+    "cobertura": 0.8513,
+    "riesgo": 0.0045,
+    "riesgo_ic": [
+     0.0003,
+     0.0112
+    ],
+    "umbral": 0.9829,
+    "errores_a_revision": 0.8661,
+    "riesgo_dirigido": 0.1818,
+    "revisiones_semana": 524
+   },
+   {
+    "objetivo": 0.8,
+    "cobertura": 0.8007,
+    "riesgo": 0.004,
+    "riesgo_ic": [
+     0.0,
+     0.0109
+    ],
+    "umbral": 0.9853,
+    "errores_a_revision": 0.8876,
+    "riesgo_dirigido": 0.1723,
+    "revisiones_semana": 699
+   }
+  ],
+  "cobertura_elegida": 0.9
+ }
+}

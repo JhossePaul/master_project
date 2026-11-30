@@ -1,0 +1,224 @@
+{
+ "figura": "fig3_12_ventanas",
+ "fuentes": [
+  "docs/analytics/incidents/signal_v0_metrics.json"
+ ],
+ "datos": {
+  "series": [
+   {
+    "presupuesto": 0.05,
+    "puntos": [
+     {
+      "ventana": "1",
+      "dias": 1,
+      "recall": 0.406,
+      "detectados": 41
+     },
+     {
+      "ventana": "2",
+      "dias": 2,
+      "recall": 0.366,
+      "detectados": 37
+     },
+     {
+      "ventana": "3",
+      "dias": 3,
+      "recall": 0.327,
+      "detectados": 33
+     },
+     {
+      "ventana": "4",
+      "dias": 4,
+      "recall": 0.297,
+      "detectados": 30
+     },
+     {
+      "ventana": "5",
+      "dias": 5,
+      "recall": 0.198,
+      "detectados": 20
+     },
+     {
+      "ventana": "7",
+      "dias": 7,
+      "recall": 0.168,
+      "detectados": 17
+     },
+     {
+      "ventana": "10",
+      "dias": 10,
+      "recall": 0.149,
+      "detectados": 15
+     },
+     {
+      "ventana": "14",
+      "dias": 14,
+      "recall": 0.109,
+      "detectados": 11
+     },
+     {
+      "ventana": "21",
+      "dias": 21,
+      "recall": 0.109,
+      "detectados": 11
+     },
+     {
+      "ventana": "30",
+      "dias": 30,
+      "recall": 0.069,
+      "detectados": 7
+     },
+     {
+      "ventana": "mes",
+      "dias": null,
+      "recall": 0.069,
+      "detectados": 7
+     }
+    ]
+   },
+   {
+    "presupuesto": 0.1,
+    "puntos": [
+     {
+      "ventana": "1",
+      "dias": 1,
+      "recall": 0.545,
+      "detectados": 55
+     },
+     {
+      "ventana": "2",
+      "dias": 2,
+      "recall": 0.485,
+      "detectados": 49
+     },
+     {
+      "ventana": "3",
+      "dias": 3,
+      "recall": 0.426,
+      "detectados": 43
+     },
+     {
+      "ventana": "4",
+      "dias": 4,
+      "recall": 0.366,
+      "detectados": 37
+     },
+     {
+      "ventana": "5",
+      "dias": 5,
+      "recall": 0.396,
+      "detectados": 40
+     },
+     {
+      "ventana": "7",
+      "dias": 7,
+      "recall": 0.307,
+      "detectados": 31
+     },
+     {
+      "ventana": "10",
+      "dias": 10,
+      "recall": 0.267,
+      "detectados": 27
+     },
+     {
+      "ventana": "14",
+      "dias": 14,
+      "recall": 0.198,
+      "detectados": 20
+     },
+     {
+      "ventana": "21",
+      "dias": 21,
+      "recall": 0.198,
+      "detectados": 20
+     },
+     {
+      "ventana": "30",
+      "dias": 30,
+      "recall": 0.149,
+      "detectados": 15
+     },
+     {
+      "ventana": "mes",
+      "dias": null,
+      "recall": 0.158,
+      "detectados": 16
+     }
+    ]
+   },
+   {
+    "presupuesto": 0.2,
+    "puntos": [
+     {
+      "ventana": "1",
+      "dias": 1,
+      "recall": 0.653,
+      "detectados": 66
+     },
+     {
+      "ventana": "2",
+      "dias": 2,
+      "recall": 0.574,
+      "detectados": 58
+     },
+     {
+      "ventana": "3",
+      "dias": 3,
+      "recall": 0.545,
+      "detectados": 55
+     },
+     {
+      "ventana": "4",
+      "dias": 4,
+      "recall": 0.525,
+      "detectados": 53
+     },
+     {
+      "ventana": "5",
+      "dias": 5,
+      "recall": 0.495,
+      "detectados": 50
+     },
+     {
+      "ventana": "7",
+      "dias": 7,
+      "recall": 0.416,
+      "detectados": 42
+     },
+     {
+      "ventana": "10",
+      "dias": 10,
+      "recall": 0.396,
+      "detectados": 40
+     },
+     {
+      "ventana": "14",
+      "dias": 14,
+      "recall": 0.337,
+      "detectados": 34
+     },
+     {
+      "ventana": "21",
+      "dias": 21,
+      "recall": 0.337,
+      "detectados": 34
+     },
+     {
+      "ventana": "30",
+      "dias": 30,
+      "recall": 0.297,
+      "detectados": 30
+     },
+     {
+      "ventana": "mes",
+      "dias": null,
+      "recall": 0.277,
+      "detectados": 28
+     }
+    ]
+   }
+  ],
+  "incidentes": 101
+ }
+}
