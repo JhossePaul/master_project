@@ -97,6 +97,7 @@ def test_watermark_storage_lifecycle_iam_and_consumers(
                     expected.gcs_raw_staging_prefix + "/",
                     "temp_beam/",
                     "backfill/",
+                    "rescore/",
                 ],
             },
         }

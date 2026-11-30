@@ -1,6 +1,6 @@
 # Competencia de sentimiento: candidatos y protocolo (EPIC-5, feature 5.4)
 
-> **Estado (2026-10-19): vigente.** Es el protocolo con el que se evalúan todos los modelos. Estaba en [`epic_5.md`](../../backlog/epic_5.md), feature 5.4, y se movió aquí sin cambios de fondo; las particiones del punto 4 ya incluyen `gold_v1`. Desde 2026-10-19 salen del entrenamiento las reseñas de **todas** las colas del oro, no solo las 430 de `gold_v0` que menciona el punto 3. Resultados: [primera ronda](sentiment_models_v0_report.md) y [comparación con `gold_v1`](../labeling/gold_v1_report.md), sección 6. Índice: [`README.md`](../README.md).
+> **Estado (2026-10-19): vigente.** Es el protocolo con el que se evalúan todos los modelos. Estaba en [`epic_5.md`](../../history/epic_5.md), feature 5.4, y se movió aquí sin cambios de fondo; las particiones del punto 4 ya incluyen `gold_v1`. Desde 2026-10-19 salen del entrenamiento las reseñas de **todas** las colas del oro, no solo las 430 de `gold_v0` que menciona el punto 3. Resultados: [primera ronda](sentiment_models_v0_report.md) y [comparación con `gold_v1`](../labeling/gold_v1_report.md), sección 6. Índice: [`README.md`](../README.md).
 
 **Objetivo:** elegir el modelo de Q1 por evidencia, con el mismo protocolo para todos.
 

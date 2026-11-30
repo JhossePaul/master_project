@@ -1,6 +1,6 @@
 # Registro de decisión de EPIC-5 (5.8)
 
-> **Estado (2026-10-22): aprobado; 5.8 cerrada.** Junta, por tema, lo que decidió el autor en 5.1–5.8 y la evidencia de cada punto. Las doce decisiones P8 están tomadas, el oro *test* se evaluó una sola vez, las reglas `eligibility_rules_v1` están publicadas, los límites están en la [Model Card](../governance/model_card.md) y la [FMEA](../governance/ethical_fmea_matrix.md), y las incompatibilidades están resueltas. Sigue detallar [EPIC-6](../backlog/epic_6.md) a partir de este registro y, en paralelo, 5.9, que el autor acotó a lo descriptivo el 2026-10-22: la detección de incidentes pasa a trabajo futuro. El seguimiento de cada decisión está en el [registro de decisiones de `epic_5.md`](../backlog/epic_5.md#decisiones-pendientes). Índice: [`README.md`](README.md).
+> **Estado (2026-10-22): aprobado; 5.8 cerrada.** Junta, por tema, lo que decidió el autor en 5.1–5.8 y la evidencia de cada punto. Las doce decisiones P8 están tomadas, el oro *test* se evaluó una sola vez, las reglas `eligibility_rules_v1` están publicadas, los límites están en la [Model Card](../governance/model_card.md) y la [FMEA](../governance/ethical_fmea_matrix.md), y las incompatibilidades están resueltas. Sigue detallar [EPIC-6](../history/epic_6.md) a partir de este registro y, en paralelo, 5.9, que el autor acotó a lo descriptivo el 2026-10-22: la detección de incidentes pasa a trabajo futuro. El seguimiento de cada decisión está en el [registro de decisiones de `epic_5.md`](../history/epic_5.md#decisiones-pendientes). Índice: [`README.md`](README.md).
 
 ## Resumen
 
@@ -48,7 +48,7 @@
 
 ## 3. Tópicos, familias e incidentes (5.5, P8-7, P9-1 a P9-4)
 
-* **Decidido (5.5):** híbrido: las 11 familias `aspects_v2_1` y las marcas `u` y `s` como núcleo de medición (al acotar 5.9 el monitor guardó primero las familias y `u` como contexto, con umbral nulo; el 2026-10-25 les puso z ≥ 4, D35 de [EPIC-6](../backlog/epic_6.md#-decisiones-de-diseño-de-epic-6-autor-2026-10-23)); los tópicos (BERTopic por cláusulas, MiniLM, HDBSCAN) como capa de detalle curada.
+* **Decidido (5.5):** híbrido: las 11 familias `aspects_v2_1` y las marcas `u` y `s` como núcleo de medición (al acotar 5.9 el monitor guardó primero las familias y `u` como contexto, con umbral nulo; el 2026-10-25 les puso z ≥ 4, D35 de [EPIC-6](../history/epic_6.md#-decisiones-de-diseño-de-epic-6-autor-2026-10-23)); los tópicos (BERTopic por cláusulas, MiniLM, HDBSCAN) como capa de detalle curada.
 * **Decidido (P8-7):** las familias se etiquetan con Gemini dentro de GCP. Costo medido: $0.091 por 1 000 textos; llenado histórico de ~788 000 negativas únicas, **~$72**.
 * **Incidentes, fuera del alcance (decisión del autor, 2026-10-22, P9-1):** la detección de incidentes (series de tiempo, anomalías, umbrales y su validación, y el cruce con redes sociales) tiene metodología propia y supera el alcance de la tesis; queda como trabajo futuro. La comparación de ventanas de 5.9 queda como hallazgo exploratorio: la ventana de 1 día capta más incidentes de la lista de medios del autor ([reporte de 5.9, §1](incidents/incidents_report.md#1-ventana-de-la-señal-de-incidentes-p9-1)).
 * **5.9, descriptiva:** backfill de familias y tópicos de todas las negativas (P9-3, con el modelo de tópicos de 5.5 congelado), etiquetas de temas por día para el cockpit (P9-4) y, si alcanza el tiempo, una vista por versión (P9-2).
@@ -72,7 +72,7 @@
   | Texto más positivo que las estrellas | 0.9 % [0.7, 1.1] | 0.8 % [0.5, 1.1] |
   | Brecha neta ordinal (−2 a +2) | −0.142 [−0.158, −0.126] | −0.138 [−0.154, −0.122] |
 
-  **Puntaje continuo de 1 a 5, medido en 5.8** ([reporte de 5.6, §3.5](calibration/calibration_report.md#35-puntaje-continuo-de-1-a-5-tnss-original-p8-9-58-2026-10-22)): estrellas 4.09 y puntaje del texto 3.88, con un *gap* de +0.21 [0.17, 0.24] en el corpus. Por banco va de +0.10 (AZTECA) a +0.27 (BBVA). La versión con probabilidades (1·p(`NEG`) + 3·p(`NEU`) + 5·p(`POS`)) da el mismo agregado que la de clases y es peor por reseña (error medio 0.107 contra 0.075). 1 + 4·p(`POS`) cuenta `NEU` como queja e infla el *gap* a +0.28. El α de la propuesta original solo escala el *gap* y no se puede estimar sin una calificación verdadera de 1 a 5. La escala 1/3/5 agrega un artefacto de −0.04 por las reseñas concordantes (4★ con `POS` cuentan −1).
+  **Puntaje continuo de 1 a 5, medido en 5.8** ([reporte de 5.6, §3.5](calibration/calibration_report.md#35-puntaje-continuo-de-1-a-5-tnss-original-p8-9-58-2026-10-22)): estrellas 4.09 y puntaje del texto 3.88, con un *gap* de +0.21 [0.17, 0.24] en el corpus. Por banco va de +0.10 (AZTECA) a +0.26 (BBVA). La versión con probabilidades (1·p(`NEG`) + 3·p(`NEU`) + 5·p(`POS`)) da el mismo agregado que la de clases y es peor por reseña (error medio 0.107 contra 0.075). 1 + 4·p(`POS`) cuenta `NEU` como queja e infla el *gap* a +0.28. El α de la propuesta original solo escala el *gap* y no se puede estimar sin una calificación verdadera de 1 a 5. La escala 1/3/5 agrega un artefacto de −0.04 por las reseñas concordantes (4★ con `POS` cuentan −1).
 * Evidencia: [reporte de 5.6, §3.3](calibration/calibration_report.md#33-satisfaction-gap-simétrico-p8-9-2026-10-22).
 
 ## 6. Esquema de salida, HITL y migración (P8-5, P8-11)
@@ -110,11 +110,11 @@
 
 ## 10. Alcance de EPIC-7 para la presentación (P8-12)
 
-* **Decidido por el autor (2026-10-22):** el frontal de [EPIC-7](../backlog/epic_7.md), reescrito con las secciones que definió el autor, y el alcance por niveles:
+* **Decidido por el autor (2026-10-22):** el frontal de [EPIC-7](../history/epic_7.md), reescrito con las secciones que definió el autor, y el alcance por niveles:
   * **Imprescindible:** API y seguridad con tres roles (IAP), landing, reporte de hallazgos versionado, cockpit diario, HITL de sentimiento con modo ciego, administración de `risk_policy` y `drift_policy`, documentos de gobernanza y pruebas.
   * **Importante:** Explorador de reseñas (tabla con *crossfilter*, búsqueda semántica y ficha con XAI), alertas de deriva (antes "alertas e incidentes"; acotadas al acotar 5.9, 2026-10-22), MLOps y AIOps, y la pestaña por versión de la app (subida desde deseable por el autor el 2026-10-22, con la vista descriptiva de 5.9).
   * **Deseable:** HITL de aspectos y tópicos y página de gobernanza.
-* **Esquema:** revisado pantalla por pantalla ([sección 6](../contracts/analytics_outputs_v3.md#6-cobertura-del-frontal-de-epic-7)); con los agregados de esa revisión, la condición de P8-5 queda cumplida.
+* **Esquema:** revisado pantalla por pantalla ([sección 6](../contracts/analytics_outputs_v3.md#6-cobertura-del-portal)); con los agregados de esa revisión, la condición de P8-5 queda cumplida.
 
 ## 11. Límites y riesgos para la Model Card y la FMEA
 
@@ -135,6 +135,6 @@
 2. ~~Decidir P8-9 y P8-12~~: *gap* en estrellas y alcance por niveles (2026-10-22).
 3. ~~Comprobar que el esquema cubre el frontal de EPIC-7~~: hecho (2026-10-22).
 4. ~~Publicar `eligibility_rules_v1` y redactar la sección 11 en la Model Card y la FMEA~~: hecho (2026-10-22).
-5. ~~Resolver o aceptar las [incompatibilidades](../backlog/epic_5.md#incompatibilidades-entre-el-diseño-de-epic-6-y-epic-7-y-la-evidencia)~~: resueltas (2026-10-22). La señal de incidentes pasó a 5.9 y después quedó fuera del alcance (P9-1).
+5. ~~Resolver o aceptar las [incompatibilidades](../history/epic_5.md#incompatibilidades-entre-el-diseño-de-epic-6-y-epic-7-y-la-evidencia)~~: resueltas (2026-10-22). La señal de incidentes pasó a 5.9 y después quedó fuera del alcance (P9-1).
 
 **Registro aprobado y 5.8 cerrada (2026-10-22).**

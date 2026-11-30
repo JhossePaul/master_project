@@ -71,7 +71,7 @@ def test_complete_infrastructure_matrix(
     tables = {n for n, s in states.items() if "schema" in s}
     assert tables == BQ_TABLES
     for name in tables:
-        assert states[name]["deletionProtection"] == (environment != "dev")
+        assert states[name]["deletionProtection"] is True
         columns = {f["name"] for f in json.loads(states[name]["schema"])}
         assert (
             not {"usuario", "imagen_usuario", "texto", "texto_respuesta"}
@@ -84,7 +84,7 @@ def test_complete_infrastructure_matrix(
     assert {f["name"] for f in schema} == set(audit.model_dump())
     bucket = states["voc-datalake"]
     assert bool(bucket.get("encryption")) == cmek
-    assert bucket["forceDestroy"] == (environment == "dev")
+    assert bucket["forceDestroy"] is False
     assert bucket["lifecycleRules"] == [
         {
             "action": {"type": "Delete"},
@@ -94,6 +94,7 @@ def test_complete_infrastructure_matrix(
                     "raw_staging/",
                     "temp_beam/",
                     "backfill/",
+                    "rescore/",
                 ],
             },
         }

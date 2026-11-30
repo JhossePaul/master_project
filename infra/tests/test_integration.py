@@ -61,6 +61,9 @@ def test_integration_contracts_and_cmek(
         "voc-incident-alerts-sub",
         "voc-model-quality-sub",
     }
+    # Ninguna caduca por inactividad.
+    for name, sub in subs.items():
+        assert sub.state["expirationPolicy"] == {"ttl": ""}, name
     raw = subs["voc-raw-reviews-sub"].state
     dlq = subs["voc-raw-reviews-dlq-sub"].state
     alerts = subs["voc-incident-alerts-sub"].state
@@ -125,14 +128,19 @@ def test_integration_contracts_and_cmek(
     )
     assert bucket.state["uniformBucketLevelAccess"] is True
     assert bucket.state["softDeletePolicy"]["retentionDurationSeconds"] == 0
-    assert bucket.state["forceDestroy"] is (environment == "dev")
-    assert dataset.state["deleteContentsOnDestroy"] is (environment == "dev")
+    assert bucket.state["forceDestroy"] is False
+    assert dataset.state["deleteContentsOnDestroy"] is False
     assert bucket.state["lifecycleRules"] == [
         {
             "action": {"type": "Delete"},
             "condition": {
                 "age": 7,
-                "matchesPrefixes": ["raw_staging/", "temp_beam/", "backfill/"],
+                "matchesPrefixes": [
+                    "raw_staging/",
+                    "temp_beam/",
+                    "backfill/",
+                    "rescore/",
+                ],
             },
         }
     ]
@@ -152,7 +160,7 @@ def test_integration_contracts_and_cmek(
         state = table.state
         assert state["tableId"] == name
         assert state["datasetId"] == "bbva_voc_tds"
-        assert state["deletionProtection"] is (environment != "dev")
+        assert state["deletionProtection"] is True
         schema = {field["name"]: field for field in json.loads(state["schema"])}
         assert (
             not {"usuario", "imagen_usuario", "texto", "texto_respuesta"}

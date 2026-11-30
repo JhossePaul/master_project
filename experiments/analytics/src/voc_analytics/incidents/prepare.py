@@ -1,6 +1,6 @@
 """Preparación de 5.9: filas del snapshot con el sentimiento de producción.
 
-Tarea 0 de 5.9 (`docs/backlog/epic_5.md`). Une el snapshot del TDS con el
+Tarea 0 de 5.9 (`docs/history/epic_5.md`). Une el snapshot del TDS con el
 backfill de M4 (`M4_robertuito_s1_ppi`, 5.8), aplica `eligibility_rules_v1`
 y arma las series por banco y mes que usan las tareas 1 y 2.
 

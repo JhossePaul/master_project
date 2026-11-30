@@ -109,10 +109,12 @@ jobs:
           # Los tags son inmutables: un re-run reutiliza la imagen publicada.
           if ! gcloud artifacts docker images describe \
               "$image:$GITHUB_SHA" --quiet >/dev/null 2>&1; then
+            # Con el bucket explícito, gcloud no necesita listar los del proyecto.
             gcloud builds submit . \
               --project="$PROJECT_ID" \
               --region="$REGION" \
               --config=cloudbuild.yaml \
+              --gcs-source-staging-dir="gs://${PROJECT_ID}_cloudbuild/source" \
               --service-account="projects/$PROJECT_ID/serviceAccounts/$BUILD_SA" \
               --substitutions="_SERVICE=$SERVICE,_TAG=$GITHUB_SHA,_REGION=$REGION,_REPOSITORY=$REPOSITORY"
           fi

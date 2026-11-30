@@ -1,6 +1,6 @@
 # Reporte de 5.7: escala, ciclo de vida y monitoreo
 
-> **Estado (2026-10-22): cerrado.** Decididos por el autor: P7-9 (umbrales de deriva por banco en `drift_policy`; política HITL global en `risk_policy`, sección 7) y P7-10 y P7-11 (reentrenamiento de M4 y revalidación de las familias, sección 8). Feature 5.7 de [`epic_5.md`](../../backlog/epic_5.md); plan en [`scale_design.md`](scale_design.md). Hecho: benchmark en el Mac y en Cloud Run (E1, E2), línea base histórica de deriva (E3), costo real de las familias con Gemini (P8-7), costo de la explicabilidad (P8-8), búsqueda vectorial en BigQuery (P8-6) y Vertex Model Registry (P7-3). Todos los recursos temporales en GCP se borraron. Después del cierre, en 5.8, se corrió el primer backfill de M4 en Kaggle (sección 9). Solo agregados. Índice: [`README.md`](../README.md).
+> **Estado (2026-10-22): cerrado.** Decididos por el autor: P7-9 (umbrales de deriva por banco en `drift_policy`; política HITL global en `risk_policy`, sección 7) y P7-10 y P7-11 (reentrenamiento de M4 y revalidación de las familias, sección 8). Feature 5.7 de [`epic_5.md`](../../history/epic_5.md); plan en [`scale_design.md`](scale_design.md). Hecho: benchmark en el Mac y en Cloud Run (E1, E2), línea base histórica de deriva (E3), costo real de las familias con Gemini (P8-7), costo de la explicabilidad (P8-8), búsqueda vectorial en BigQuery (P8-6) y Vertex Model Registry (P7-3). Todos los recursos temporales en GCP se borraron. Después del cierre, en 5.8, se corrió el primer backfill de M4 en Kaggle (sección 9). Solo agregados. Índice: [`README.md`](../README.md).
 
 ## 1. Benchmark de inferencia de M4 (P7-1, P7-2)
 
@@ -167,7 +167,7 @@ Con las decisiones del autor del 2026-10-22, esto es lo que EPIC-6 (6.2 a 6.4) i
 
 1. **Candidato:** se ajusta en Kaggle (lote como `m4_ppi`) y guarda pesos fp16, tokenizador y predicciones del oro *dev*.
 2. **Registro:** se sube a Vertex Model Registry como versión nueva, con alias `candidato`, la T de calibración, la curva HITL y las métricas en el oro *dev* como metadatos (`model_versions`).
-3. **Promoción:** con la regla de 5.4 (diferencia pareada en el oro *dev* que excluye el 0, o empate a menor costo). Se mueve el alias `produccion` y se re-predice todo el histórico en Kaggle (P7-4), con `model_version` en cada predicción; las predicciones anteriores se conservan. *Corregido después (2026-10-24, [EPIC-6](../../backlog/epic_6.md)):* el orden es el inverso. El candidato se re-predice primero y después se promueve, porque la vista de producción solo muestra la versión promovida y la regla necesita las predicciones del candidato en el oro *dev*.
+3. **Promoción:** con la regla de 5.4 (diferencia pareada en el oro *dev* que excluye el 0, o empate a menor costo). Se mueve el alias `produccion` y se re-predice todo el histórico en Kaggle (P7-4), con `model_version` en cada predicción; las predicciones anteriores se conservan. *Corregido después (2026-10-24, [EPIC-6](../../history/epic_6.md)):* el orden es el inverso. El candidato se re-predice primero y después se promueve, porque la vista de producción solo muestra la versión promovida y la regla necesita las predicciones del candidato en el oro *dev*.
 4. **Rollback:** se mueve el alias a la versión anterior; sus predicciones siguen en la tabla, así que no hace falta re-predecir.
 5. **Política HITL:** al promover, se recalcula la curva de cobertura y riesgo y se propone el umbral equivalente a la cobertura vigente, como versión nueva de `risk_policy`.
 
@@ -178,7 +178,7 @@ Con las decisiones del autor del 2026-10-22, esto es lo que EPIC-6 (6.2 a 6.4) i
 | Entrada | Palabras medias, textos de una palabra, de más de 60, no predecibles, vocabulario fuera del entrenamiento | z ≥ 4 contra los 12 meses previos | 2.3–6.9 % de los meses |
 | Entrada | Distribución de longitud | PSI ≥ 0.25 | 2.0 % |
 | Predicción | Proporción de `NEG` por banco | z ≥ 4 | 6.6 % |
-| Familias y marca `u` | Proporción por banco y mes | La fija 5.9 (P9-1), en la `drift_policy` de cada banco. *Corregido después:* 5.9 no la fijó, porque su señal de incidentes quedó fuera del alcance el 2026-10-22. Las familias y la marca `u` se guardan como contexto, sin umbral; se decide si llevan uno con las tasas del primer monitor en producción ([EPIC-6](../../backlog/epic_6.md), 2026-10-24) | — |
+| Familias y marca `u` | Proporción por banco y mes | La fija 5.9 (P9-1), en la `drift_policy` de cada banco. *Corregido después:* 5.9 no la fijó, porque su señal de incidentes quedó fuera del alcance el 2026-10-22. Las familias y la marca `u` se guardan como contexto, sin umbral; se decide si llevan uno con las tasas del primer monitor en producción ([EPIC-6](../../history/epic_6.md), 2026-10-24) | — |
 | Concepto | Muestra humana periódica (P7-7) | Parámetro de la política | — |
 | Tópicos | Re-ajuste trimestral con emparejamiento por centroides (P7-8) | Parámetro de la política | — |
 

@@ -56,13 +56,13 @@ config:
     secure: v1:sauUU8V0d1xIRh2x:QcVsWX4sG6pUOE6CsSwsK3BxKmdXFAVAaFHp7hSt1UDHqfKAzp7evn4LShB8ddTFP51b3wisUYWv8qrjuZ4KUsul0Dvcn82AkfGdmzvxflQ=
   gcp:userProjectOverride: "true"
   gcp:billingProject: project-7bafd424-a385-4c05-b5b
-  bbva-voc-infra:ingestion_worker_image: us-central1-docker.pkg.dev/project-7bafd424-a385-4c05-b5b/voc-containers-repo/ingestion-worker:06d758e8ee6210a722835b0e3cd4d81104f03d0c@sha256:46ad491c6f9e46dd480eca6c5df968387d0e1ec7fd7560c9458b0745350ffd52
-  bbva-voc-infra:sanitization_job_image: us-central1-docker.pkg.dev/project-7bafd424-a385-4c05-b5b/voc-containers-repo/sanitization-pipeline:06d758e8ee6210a722835b0e3cd4d81104f03d0c@sha256:0e460a41d0c1ddd0efdb6982bccbaf2e67a902a33811660f86e4a2de4994b20b
+  bbva-voc-infra:ingestion_worker_image: us-central1-docker.pkg.dev/project-7bafd424-a385-4c05-b5b/voc-containers-repo/ingestion-worker:606cfcee71a216e8ccaadf37b00ba681be0965eb@sha256:5d5543a391aea86e0bd093c6ad53703bb34a355de3f75b0a7be6295cf6df9b89
+  bbva-voc-infra:sanitization_job_image: us-central1-docker.pkg.dev/project-7bafd424-a385-4c05-b5b/voc-containers-repo/sanitization-pipeline:606cfcee71a216e8ccaadf37b00ba681be0965eb@sha256:e9b03893365557f5f2ae129202265f781d7e6c88d46649feb2206d7b3fb60e1d
   bbva-voc-infra:alert_email:
     secure: v1:+5aaItYjudzcAiio:X3ipoUGZi6Z3qHkrKX9aY4aSeH7JC4XhuOE4yCU1HThwJHbleHLSyw==
-  bbva-voc-infra:ml_inference_image: us-central1-docker.pkg.dev/project-7bafd424-a385-4c05-b5b/voc-containers-repo/ml-inference:06d758e8ee6210a722835b0e3cd4d81104f03d0c@sha256:d569aab0e102a90305170afbf08a0468958e89bba2f9d233a3fbf9285d7a8f3f
+  bbva-voc-infra:ml_inference_image: us-central1-docker.pkg.dev/project-7bafd424-a385-4c05-b5b/voc-containers-repo/ml-inference:606cfcee71a216e8ccaadf37b00ba681be0965eb@sha256:2f2958266cb57c607cf1601ad3731fb78692778dc9f10ed5a49dac957df9ce32
   bbva-voc-infra:portal_users:
     secure: v1:dzOaR3z10SDsCXpc:X6Wjv4vQNt2rMzOQswLSI0I9fCg4+EyTaXtCwvB6pT0y5JJ5iJN5zgMryAMkmS2IufdsKc1nK5ZoBmmq0p3/U3mDIM3N8W97Rsy/H+MjMiCp/cY1sIhuwcxIyPsjzHQEVTW9znU+O+9lO4LGMdKi3QRz8X1q+GQNNmd21dJNRNQao2KywdsXgSQ1
-  bbva-voc-infra:api_backend_image: us-central1-docker.pkg.dev/project-7bafd424-a385-4c05-b5b/voc-containers-repo/api-backend:06d758e8ee6210a722835b0e3cd4d81104f03d0c@sha256:a56f05113cfe1440a69eaba7ac790831e45250d2f34e9754a1ce0c33137cd1d1
+  bbva-voc-infra:api_backend_image: us-central1-docker.pkg.dev/project-7bafd424-a385-4c05-b5b/voc-containers-repo/api-backend:606cfcee71a216e8ccaadf37b00ba681be0965eb@sha256:5edb8008f3bd113a414ac48c1c65b163ffd911d20c12e665f22bf57424489d75
 secretsprovider: gcpkms://projects/project-7bafd424-a385-4c05-b5b/locations/global/keyRings/pulumi-secrets/cryptoKeys/dev
 encryptedkey: CiQAg6WsPOSYbGWtlWQ3YAqpZZCtRoz3PtldQ3YM1MOURzogxJYSSQBjVU6/8KcNdQLGE4U4PpyFiZNnCvUCJMnQ0l/ZkgCJtRSMZivwRh5zQhR2QYJhNb8m8sMPnfktybfFiGFUNxGTe4R54tfC7kI=

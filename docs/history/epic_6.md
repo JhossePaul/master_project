@@ -8,7 +8,7 @@
   * `packages/voc-nlp/`: lógica pura portada de EPIC-5 sin cambiar el criterio;
   * `services/ml-inference/`: la imagen de inferencia, monitoreo, ciclo de vida, reentrenamiento y backfills;
   * `infra/`: tablas, vistas, Jobs, IAM y avisos.
-* **Pendientes que no bloquean:** la dependencia de archivos locales de la carga y otras deudas quedan en [EPIC-8](epic_8.md).
+* **Pendientes que no bloquean:** la dependencia de archivos locales de la carga y otras deudas quedan en [EPIC-8](../backlog/README.md).
 
 ---
 

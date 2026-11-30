@@ -1,6 +1,6 @@
 # Reglas deterministas de elegibilidad para el backfill
 
-> **Estado (2026-10-22): aprobada como `eligibility_rules_v1`** (P8-3 y P8-4 del [registro de decisiones](../../backlog/epic_5.md#decisiones-pendientes)). Índice: [`README.md`](../README.md).
+> **Estado (2026-10-22): aprobada como `eligibility_rules_v1`** (P8-3 y P8-4 del [registro de decisiones](../../history/epic_5.md#decisiones-pendientes)). Índice: [`README.md`](../README.md).
 > * **Cambios frente a `v0.1`:** `TNSS_SINGLE_WORD` resuelta con el léxico determinista (P8-3), `TOPIC_TOO_SHORT` con k = 1 (5.5) y conteos por banco × periodo × motivo ([`eligibility_v1_counts.json`](eligibility_v1_counts.json)).
 > * **Código:** `labeling.eligibility.with_tnss_rule_v1` (reglas) y `eda.eligibility_counts` (conteos). `with_tnss_rule` sigue siendo `v0.1`, porque con ella se construyeron las muestras de EPIC-5 y sus consumidores deben reproducirlas.
 > * **Evidencia de las decisiones:**
@@ -8,7 +8,7 @@
 >   * `TOPIC_TOO_SHORT` con k = 1: las negativas cortas casi nunca son multi-aspecto (0–4 %), pero sí nombran problemas concretos: el 4 % [1, 18] de las de una palabra, el 46 % [33, 60] de las de 2 y el 77 % [70, 83] de las de 3 a 5 ([`topics_report.md`](../topics/topics_report.md#43-topic_too_short-k--1-se-confirma-con-v21-y-los-5-bancos), sección 4.3).
 
 * **Versión:** `eligibility_rules_v1` (aprobada en 5.8, 2026-10-22).
-* **Fuente:** [`epic_5.md`](../../backlog/epic_5.md), feature 5.1. Los parámetros salen del [EDA](eda_report.md) y los conteos se calcularon sobre el snapshot `tds_20261016T054714Z` (2 649 047 filas).
+* **Fuente:** [`epic_5.md`](../../history/epic_5.md), feature 5.1. Los parámetros salen del [EDA](eda_report.md) y los conteos se calcularon sobre el snapshot `tds_20261016T054714Z` (2 649 047 filas).
 * **Gobierno:** el proyecto es un trabajo académico independiente de los bancos; no hay un dueño de negocio que valide los parámetros. Cada parámetro es una **decisión metodológica del autor**, documentada con su criterio y con un análisis de sensibilidad cuando la alternativa razonable cambia los conteos.
 * **Contrato:**
   * Se evalúan antes de la inferencia, por fila, sin modelos ni aleatoriedad.

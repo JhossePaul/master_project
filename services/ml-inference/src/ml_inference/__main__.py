@@ -7,7 +7,9 @@
   corregirla sin repetir el backfill (autor).
 * ``register`` y ``promote``: ciclo de vida del modelo de sentimiento.
   ``promote`` evalúa la regla de promoción, recalcula la curva y propone la
-  ``risk_policy`` del modelo nuevo; el candidato ya debe estar re-predicho.
+  ``risk_policy`` del modelo nuevo; el candidato ya debe tener su
+  *re-scoring* completo y verificado (como en el botón del portal), y
+  ``--force`` no lo salta.
 * ``curve``: recalcula la curva de cobertura y riesgo de una versión.
 * ``risk-policy``: nueva versión de la ``risk_policy`` con otra cobertura.
 * ``topics-refit``: re-ajuste trimestral del modelo de tópicos (Job
@@ -99,7 +101,10 @@ def parser() -> argparse.ArgumentParser:
     pro.add_argument(
         "--force",
         action="store_true",
-        help="promueve aunque el candidato sea significativamente peor",
+        help=(
+            "promueve aunque el candidato sea significativamente peor "
+            "(no salta el re-scoring verificado)"
+        ),
     )
     sub.add_parser("drift-rates", help="tasas de alerta contra la línea base")
     top = sub.add_parser("topics-refit", help="re-ajuste de tópicos")

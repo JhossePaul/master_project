@@ -1,6 +1,6 @@
 # Reporte de 5.9: temas por día y versiones (descriptivo)
 
-* **Estado (2026-10-22):** acotada a lo descriptivo por decisión del autor (§3). Hechos: la preparación (§0) y la comparación de ventanas como hallazgo exploratorio (§1). Hecho también el backfill de familias y tópicos (§2). Hechos también el top 5 diario de temas (§4) y los embeddings por texto para EPIC-6 (§2.3). Hecha también la vista por versión (§5) y la validación única de la cola HITL (§6). **5.9 cerrada (2026-10-23).** Plan en [`epic_5.md`, feature 5.9](../../backlog/epic_5.md#feature-59-temas-por-día-y-versiones-descriptivo).
+* **Estado (2026-10-22):** acotada a lo descriptivo por decisión del autor (§3). Hechos: la preparación (§0) y la comparación de ventanas como hallazgo exploratorio (§1). Hecho también el backfill de familias y tópicos (§2). Hechos también el top 5 diario de temas (§4) y los embeddings por texto para EPIC-6 (§2.3). Hecha también la vista por versión (§5) y la validación única de la cola HITL (§6). **5.9 cerrada (2026-10-23).** Plan en [`epic_5.md`, feature 5.9](../../history/epic_5.md#feature-59-temas-por-día-y-versiones-descriptivo).
 * **Código:** [`voc_analytics.incidents`](../../../experiments/analytics/src/voc_analytics/incidents/). Las filas y las series quedan en `data/incidents/`, fuera de git; aquí solo van agregados.
 * **Estrategia usada:** sentimiento con `M4_robertuito_s1_ppi` (P8-1), del backfill de 5.8; familias `aspects_v2_1` de Gemini (P8-7); reglas `eligibility_rules_v1`.
 

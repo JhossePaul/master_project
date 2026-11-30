@@ -39,9 +39,14 @@ Pasos (``run_rescore``):
    el oro *dev*) queda guardada para la pantalla de promoción; ``promote``
    la vuelve a calcular. Si no se puede calcular (sin versión promovida o
    sin oro en común), se avisa en el log y la corrida sigue.
-7. ``cleanup``: solo después de una carga verificada, borra el dataset de
-   Kaggle y los textos exportados a GCS. Si la verificación falla, el
-   dataset se queda y la corrida no termina (se borra a mano).
+7. ``cleanup``: borra el dataset de Kaggle y los textos exportados a GCS,
+   con éxito o sin él, salvo cuando el kernel puede seguir corriendo (ver
+   ``unsafe_reason``). La limpieza nunca oculta el error original ni
+   convierte en fallida una corrida ya cargada y verificada, y un recurso
+   que ya no existe cuenta como borrado. Como la corrida repite el
+   *export*, el dataset y el kernel desde cero, borrar tras una falla
+   permite volver a lanzarla con el mismo ``--run`` (un dataset que se
+   queda choca con el nombre al crearlo).
 """
 
 import json
@@ -55,6 +60,7 @@ from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
+from enum import StrEnum
 from pathlib import Path
 from string import Template
 from typing import Any, Final, Protocol
@@ -110,8 +116,40 @@ class KernelFailed(RescoreError):
     pass
 
 
+class KernelTimeout(KernelFailed):
+    """Se agotó la espera: el kernel puede seguir corriendo en Kaggle."""
+
+
 class VerificationFailed(RescoreError):
     pass
+
+
+class ResourceNotFound(Exception):
+    """El recurso por borrar ya no existe: el borrado es idempotente."""
+
+
+class KernelState(StrEnum):
+    """Lo que la corrida sabe del kernel, para decidir si borra el dataset."""
+
+    NOT_PUSHED = "not_pushed"
+    # Se empujó y no se vio terminar: puede seguir leyendo el dataset.
+    UNKNOWN = "unknown"
+    # Terminó (bien o mal): ya no lee el dataset.
+    ENDED = "ended"
+
+
+def unsafe_reason(
+    created: bool, attempted: bool, kernel: KernelState
+) -> str | None:
+    """Por qué NO se debe borrar el dataset, o ``None`` si es seguro."""
+    if kernel == KernelState.UNKNOWN:
+        return "el kernel puede seguir corriendo y lee el dataset"
+    if attempted and not created:
+        return (
+            "no se confirmó que esta ejecución lo creara; puede ser de una "
+            "corrida anterior cuyo kernel siga vivo"
+        )
+    return None
 
 
 class KaggleClient(Protocol):
@@ -124,7 +162,9 @@ class KaggleClient(Protocol):
     def push_kernel(self, folder: Path) -> None: ...
     def kernel_status(self, ref: str) -> str: ...
     def kernel_output(self, ref: str, dest: Path) -> None: ...
-    def delete_dataset(self, ref: str) -> None: ...
+    def delete_dataset(self, ref: str) -> None:
+        """Borra el dataset; ``ResourceNotFound`` si ya no existe."""
+        ...
 
 
 def raise_on_error(result: Any, action: str) -> None:
@@ -185,8 +225,16 @@ class KaggleApiClient:  # pragma: no cover - red real
         self.api.kernels_output(ref, str(dest), force=True, quiet=True)
 
     def delete_dataset(self, ref: str) -> None:
+        from requests.exceptions import HTTPError
+
         owner, slug = ref.split("/", 1)
-        self.api.dataset_delete(owner, slug, no_confirm=True)
+        try:
+            self.api.dataset_delete(owner, slug, no_confirm=True)
+        except HTTPError as error:
+            response = error.response
+            if response is not None and response.status_code == 404:
+                raise ResourceNotFound(ref) from None
+            raise
 
 
 # -- SQL ---------------------------------------------------------------------
@@ -340,10 +388,13 @@ def wait_for(
         current = status()
         if DONE in current or current == "ready":
             return
-        if any(word in current for word in FAILED):
+        # Con la cancelación pedida el kernel todavía puede estar corriendo;
+        # termina cuando Kaggle la confirma.
+        stopping = "cancel" in current and "request" in current
+        if not stopping and any(word in current for word in FAILED):
             raise KernelFailed(f"Kaggle {what} ended with {current}")
         if clock() - start > timeout_sec:
-            raise KernelFailed(f"Kaggle {what} timed out ({current})")
+            raise KernelTimeout(f"Kaggle {what} timed out ({current})")
         sleep(POLL_SECONDS)
 
 
@@ -387,6 +438,11 @@ class Rescoring:
     # Quién la lanzó y por qué (MLOps o la CLI); nulos en el modo auto.
     actor_hash: str | None = None
     reason: str | None = None
+    # Qué hizo esta ejecución en Kaggle, para limpiar sin riesgo.
+    dataset_attempted: bool = False
+    dataset_created: bool = False
+    kernel_state: KernelState = KernelState.NOT_PUSHED
+    cleaned: bool = False
 
     def __post_init__(self) -> None:
         check_slug(self.dataset_slug)
@@ -514,7 +570,9 @@ class Rescoring:
         (self.dataset_dir / "dataset-metadata.json").write_text(
             json.dumps(meta, indent=2)
         )
+        self.dataset_attempted = True
         self.kaggle.create_dataset(self.dataset_dir)
+        self.dataset_created = True
         self._wait(
             lambda: self.kaggle.dataset_status(self.dataset_ref),
             DATASET_TIMEOUT_SEC,
@@ -543,14 +601,28 @@ class Rescoring:
             "dataset_sources": [self.dataset_ref],
         }
         (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
-        self.kaggle.push_kernel(folder)
+        # Un fallo ambiguo (red) puede haberlo empujado; solo el error que
+        # Kaggle devuelve (``RescoreError``) prueba que no arrancó.
+        self.kernel_state = KernelState.UNKNOWN
+        try:
+            self.kaggle.push_kernel(folder)
+        except RescoreError:
+            self.kernel_state = KernelState.NOT_PUSHED
+            raise
 
     def wait_kernel(self, timeout_sec: float) -> None:
-        self._wait(
-            lambda: self.kaggle.kernel_status(self.kernel_ref),
-            timeout_sec,
-            "kernel",
-        )
+        try:
+            self._wait(
+                lambda: self.kaggle.kernel_status(self.kernel_ref),
+                timeout_sec,
+                "kernel",
+            )
+        except KernelTimeout:
+            raise
+        except KernelFailed:
+            self.kernel_state = KernelState.ENDED
+            raise
+        self.kernel_state = KernelState.ENDED
 
     def _wait(
         self,
@@ -575,6 +647,9 @@ class Rescoring:
         if not log_file.exists() or not self.preds_path.exists():
             raise KernelFailed("the kernel output is incomplete")
         if json.loads(log_file.read_text())["run"] != self.run:
+            # El estado era de la versión anterior: el kernel de esta corrida
+            # puede seguir vivo.
+            self.kernel_state = KernelState.UNKNOWN
             raise KernelFailed("the kernel output belongs to another run")
         self.storage.bucket(self.bucket).blob(
             f"{self.prefix}preds.parquet"
@@ -658,12 +733,87 @@ class Rescoring:
     # 6. Limpieza -------------------------------------------------------------
 
     def cleanup(self) -> None:
-        self.kaggle.delete_dataset(self.dataset_ref)
-        for blob in self.storage.list_blobs(
-            self.bucket, prefix=f"{self.prefix}texts/"
-        ):
-            blob.delete()
-        log.info("rescore: dataset %s borrado", self.dataset_ref)
+        """Borra el dataset y los textos exportados; nunca lanza.
+
+        Se llama al terminar, con éxito o sin él. Si no es seguro borrar el
+        dataset, lo deja y dice cómo; un fallo al borrar se registra con el
+        nombre del recurso, sin tapar el error de la corrida.
+        """
+        if self.cleaned:
+            return
+        self.cleaned = True
+        why = unsafe_reason(
+            self.dataset_created, self.dataset_attempted, self.kernel_state
+        )
+        if self.dataset_attempted and why is not None:
+            log.error(
+                "rescore %s: NO se borra el dataset %s (%s). Cuando el kernel "
+                "%s termine o lo canceles, bórralo con "
+                "`kaggle datasets delete %s`; los textos de gs://%s/%stexts/ "
+                "se quedan hasta entonces (los borra la regla de 7 días).",
+                self.run,
+                self.dataset_ref,
+                why,
+                KERNEL_SLUG,
+                self.dataset_ref,
+                self.bucket,
+                self.prefix,
+            )
+        elif self.dataset_attempted:
+            self._delete_dataset()
+        if self.kernel_state != KernelState.UNKNOWN:
+            self._delete_texts()
+
+    def _delete_dataset(self) -> None:
+        try:
+            self.kaggle.delete_dataset(self.dataset_ref)
+        except ResourceNotFound:
+            log.info("rescore: dataset %s ya no existe", self.dataset_ref)
+        except Exception as exc:
+            log.error(
+                "rescore %s: no se pudo borrar el dataset %s (%s): "
+                "bórralo con `kaggle datasets delete %s`",
+                self.run,
+                self.dataset_ref,
+                type(exc).__name__,
+                self.dataset_ref,
+            )
+        else:
+            log.info("rescore: dataset %s borrado", self.dataset_ref)
+
+    def _delete_texts(self) -> None:
+        from google.api_core.exceptions import NotFound
+
+        prefix = f"{self.prefix}texts/"
+        try:
+            blobs = list(self.storage.list_blobs(self.bucket, prefix=prefix))
+        except Exception as exc:
+            log.error(
+                "rescore %s: no se pudieron listar gs://%s/%s (%s): borra la "
+                "carpeta a mano",
+                self.run,
+                self.bucket,
+                prefix,
+                type(exc).__name__,
+            )
+            return
+        failed = 0
+        for blob in blobs:
+            try:
+                blob.delete()
+            except NotFound:
+                continue
+            except Exception:
+                failed += 1
+        if failed:
+            log.error(
+                "rescore %s: %d archivos de gs://%s/%s no se pudieron borrar: "
+                "borra la carpeta a mano",
+                self.run,
+                failed,
+                self.bucket,
+                prefix,
+            )
 
     # 6. Regla de promoción ------------------------------------------------
 
@@ -738,11 +888,11 @@ def run_rescore(
         job.pull()
         reviews = job.load(started)
         job.record_promotion_check(writer, now())
-        job.cleanup()
         status = RunStatus.SUCCEEDED
     except RescoreError as exc:
         log.error("rescore %s: %s (dataset %s)", job.run, exc, job.dataset_ref)
     finally:
+        job.cleanup()
         row = InferenceRun(
             run_id=job.run_id,
             actor_hash=job.actor_hash,

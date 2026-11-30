@@ -1,6 +1,6 @@
 # EPIC-7: Portal de consumo, HITL y gobernanza (API y frontal web)
 
-* **Estado (2026-11-30):** **Portal funcional y desplegado en dev** desde el 2026-10-26. El reporte, la gobernanza y el etiquetado en Streamlit están terminados. Faltan el cierre (7.12) y publicar la versión 1 del reporte (7.4).
+* **Estado (2026-11-30):** **Portal funcional y desplegado en dev** desde el 2026-10-26. El reporte, la gobernanza y el etiquetado en Streamlit están terminados. Lo que falta está en el [backlog](../backlog/README.md).
 * **El HITL del portal no sirve para etiquetar** (decisión del autor, 2026-11-28): la pantalla es lenta e incómoda y el autor prefiere etiquetar en Streamlit. Las pantallas siguen desplegadas, pero se etiqueta en Streamlit sobre la misma cola de BigQuery ([guía](../analytics/labeling/hitl_streamlit.md)).
 * **Recorte del 2026-11-28:** se quitaron del backlog los archivos de los pasos terminados (0 a 9), el anexo B y el cuestionario de diseño. Las decisiones de diseño viven en la [guía visual](../design/visual_guide.md) y el [stack](../design/frontend_stack.md); el detalle de cada paso, en el historial de git (último commit con ellos: `5fbff2c`).
 * **Dependencias:** [EPIC-6](epic_6.md) (tablas, políticas y Jobs, según el [esquema v3](../contracts/analytics_outputs_v3.md)) y el [registro de decisión](../analytics/decision_record.md).
@@ -21,18 +21,11 @@
 | 7.8 Alertas de deriva | Bandeja, detalle y transiciones auditadas |
 | 7.9 MLOps y AIOps | Señales de calidad, registro de modelos y acciones (reentrenar, *re-scoring*, promover, *rollback*, re-ajustar tópicos) |
 | 7.11 Gobernanza | Model Card 0.3, Data Card 0.4 y FMEA al día (2026-11-30), con las filas del etiquetado en Streamlit y de los avisos que nadie recibe |
-| 7.4 Reporte | Capítulos, 16 figuras y 19 ecuaciones en `/reporte`; tesina en LaTeX y PDF generada del mismo texto ([`docs/tesina/`](../tesina/README.md)). El 2026-11-30 se separaron antecedentes, metodología y resultados y se hizo la revisión final de consistencia. Las decisiones de redacción y su historia están en el historial de git (`12_reporte_tesis.md`, último commit con él: `029f204`). **Falta publicar la versión 1** (ver abajo) |
+| 7.4 Reporte | Capítulos, 16 figuras y 19 ecuaciones en `/reporte`; tesina en LaTeX y PDF generada del mismo texto ([`docs/tesina/`](../tesina/README.md)). El 2026-11-30 se separaron antecedentes, metodología y resultados y se hizo la revisión final de consistencia. Las decisiones de redacción y su historia están en el historial de git (`12_reporte_tesis.md`, último commit con él: `029f204`). La versión 1 se publica desde el backlog |
 | Página `/gobernanza` | Model Card, Data Card y matriz de riesgos en el portal |
 | 7.10 Administración | `risk_policy` y `drift_policy` versionadas, historial y oro desde el HITL |
 
-Las verificaciones en dev que no bloquean están en [EPIC-8](epic_8.md) (pendientes 13 a 15).
-
-## ⏳ Lo que falta
-
-| Paso | Feature | Estado | Detalle |
-| :-: | :--- | :--- | :--- |
-| 11 | 7.12 Pruebas, revisión de seguridad, costo y cierre | Pendiente (las *quality gates* pasan en CI; faltan la revisión de seguridad en dev, la tabla de costo y la documentación) | [`11_cierre_y_pruebas.md`](epic_7/11_cierre_y_pruebas.md) |
-| — | 7.4 Publicar la versión 1 del reporte | Enlaces de la tesina revisados el 2026-11-30 (151 al repositorio, 43 DOI y 9 más). Falta lectura final, tag `tesis-v1` y `version`, `commit` y `estado` en `thesis.json` (los enlaces al repositorio quedan fijos a ese commit). | — |
+Lo que falta del cierre, la versión 1 del reporte y las verificaciones en dev está en el [backlog](../backlog/README.md).
 
 ## 🧭 Principios que siguen valiendo
 

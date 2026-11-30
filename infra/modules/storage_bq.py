@@ -72,10 +72,12 @@ _INGESTION_RUNS = (
     ("reviews_discarded", "INTEGER", "NULLABLE"),
     ("recovery_requests", "INTEGER", "NULLABLE"),
 )
-# Prefijos del bucket con borrado a 7 días: staging crudo, Beam y las
-# exportaciones del backfill en Kaggle (``backfill/<corrida>/``, D5 de EPIC-6).
-# ``ml_artifacts/`` (pesos de M4 y modelo de tópicos) no caduca.
+# Prefijos del bucket con borrado a 7 días: staging crudo, Beam, las
+# exportaciones del backfill en Kaggle (``backfill/<corrida>/``) y los textos
+# y predicciones temporales del re-scoring (``rescore/<corrida>/``).
+# ``ml_artifacts/`` (pesos del modelo y modelo de tópicos) no caduca.
 BACKFILL_PREFIX = "backfill"
+RESCORE_PREFIX = "rescore"
 ML_ARTIFACTS_PREFIX = "ml_artifacts"
 
 
@@ -86,7 +88,6 @@ def bq_table(
     dataset: gcp.bigquery.Dataset,
     fields: tuple[tuple[str, str, str], ...],
     kms_key_id: pulumi.Input[str] | None,
-    is_dev: bool,
     deps: list[pulumi.Resource],
     clustering: list[str] | None = None,
     partition_field: str | None = None,
@@ -99,7 +100,7 @@ def bq_table(
         dataset_id=dataset.dataset_id,
         table_id=name,
         schema=_schema(fields),
-        deletion_protection=not is_dev,
+        deletion_protection=True,
         time_partitioning=(
             {"type": partition_type, "field": partition_field}
             if partition_field
@@ -127,7 +128,6 @@ def create_storage_and_bq_resources(
     Las tablas analíticas v3 las crea ``analytics_bq`` (EPIC-6, 6.2).
     """
     layout = storage_layout or IngestionStorageLayout()
-    is_dev = environment.strip().lower() == "dev"
     bucket_deps = list(api_deps)
     bq_deps = list(api_deps)
     if kms_key_id is not None:
@@ -156,8 +156,10 @@ def create_storage_and_bq_resources(
         project=project_id,
         location=region,
         uniform_bucket_level_access=True,
+        # Sin soft delete ni versiones: prolongarían la vida de las reseñas
+        # crudas de raw_staging, que deben borrarse a los 7 días.
         soft_delete_policy={"retention_duration_seconds": 0},
-        force_destroy=is_dev,
+        force_destroy=False,
         encryption=(
             {"default_kms_key_name": kms_key_id}
             if kms_key_id is not None
@@ -172,22 +174,23 @@ def create_storage_and_bq_resources(
                         layout.gcs_raw_staging_prefix + "/",
                         "temp_beam/",
                         BACKFILL_PREFIX + "/",
+                        RESCORE_PREFIX + "/",
                     ],
                 },
             }
         ],
-        opts=pulumi.ResourceOptions(depends_on=bucket_deps),
+        opts=pulumi.ResourceOptions(depends_on=bucket_deps, protect=True),
     )
     dataset = gcp.bigquery.Dataset(
         "bbva-voc-tds",
         project=project_id,
         dataset_id="bbva_voc_tds",
         location=region,
-        delete_contents_on_destroy=is_dev,
+        delete_contents_on_destroy=False,
         default_encryption_configuration=(
             {"kms_key_name": kms_key_id} if kms_key_id is not None else None
         ),
-        opts=pulumi.ResourceOptions(depends_on=bq_deps),
+        opts=pulumi.ResourceOptions(depends_on=bq_deps, protect=True),
     )
 
     def table(
@@ -202,7 +205,6 @@ def create_storage_and_bq_resources(
             dataset=dataset,
             fields=fields,
             kms_key_id=kms_key_id,
-            is_dev=is_dev,
             deps=bq_deps,
             clustering=clustering,
             partition_field=partition_field,

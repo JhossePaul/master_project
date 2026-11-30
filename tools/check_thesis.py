@@ -13,7 +13,8 @@ Comprobaciones:
 5. Cada figura marcada con `<!-- figura: <id> -->` está en `figuras.json`, y
    cada fuente de `figuras.json` existe.
 6. Sin códigos del backlog (lenguaje común).
-7. Ningún enlace ni fuente de figura apunta a `docs/backlog/`, ninguna
+7. Ningún enlace ni fuente de figura apunta a `docs/backlog/` ni a
+   `docs/history/`, ninguna
    palabra de la gestión del proyecto («épica», «backlog») y el documento
    se llama a sí mismo «reporte», no «tesis».
 8. Los enlaces a artefactos (JSON, código, configuración) solo van en el
@@ -60,7 +61,7 @@ BACKLOG_CODE = re.compile(
     r"\bM\d\b|\bP\d+-\d+\b|\bD(?:[0-24-9]|\d{2,})\b|\bF-\d{2}\b|\bEPIC-\d\b"
 )
 
-BACKLOG_LINK = re.compile(r"(?:^|/)backlog/")
+BACKLOG_LINK = re.compile(r"(?:^|/)(?:backlog|history)/")
 PROJECT_WORDS = re.compile(
     r"\b(?:[ée]picas?|backlog)\b|\b(?:esta|la)\s+tesis\b", re.IGNORECASE
 )

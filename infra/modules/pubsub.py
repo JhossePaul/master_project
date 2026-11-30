@@ -5,6 +5,11 @@ from dataclasses import dataclass
 import pulumi
 import pulumi_gcp as gcp
 
+# Sin esta política, Pub/Sub borra una suscripción tras 31 días sin actividad,
+# y las de mensajes fallidos y avisos solo se leen cuando hace falta. El plazo
+# vacío es la forma de pedir que no caduque.
+NEVER_EXPIRES = gcp.pubsub.SubscriptionExpirationPolicyArgs(ttl="")
+
 
 @dataclass
 class PubSubResources:
@@ -66,6 +71,7 @@ def create_pubsub_resources(
         name="voc-raw-reviews-dlq-sub",
         project=project,
         topic=dlq_topic.id,
+        expiration_policy=NEVER_EXPIRES,
         message_retention_duration="604800s",
         opts=opts,
     )
@@ -75,6 +81,7 @@ def create_pubsub_resources(
         name="voc-raw-reviews-sub",
         project=project,
         topic=raw_topic.id,
+        expiration_policy=NEVER_EXPIRES,
         ack_deadline_seconds=600,
         message_retention_duration="604800s",
         dead_letter_policy={
@@ -105,6 +112,7 @@ def create_pubsub_resources(
         name="voc-incident-alerts-sub",
         project=project,
         topic=alerts_topic.id,
+        expiration_policy=NEVER_EXPIRES,
         ack_deadline_seconds=60,
         opts=opts,
     )
@@ -115,6 +123,7 @@ def create_pubsub_resources(
         name="voc-model-quality-sub",
         project=project,
         topic=quality_topic.id,
+        expiration_policy=NEVER_EXPIRES,
         ack_deadline_seconds=60,
         message_retention_duration="604800s",
         opts=opts,

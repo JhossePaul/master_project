@@ -21,7 +21,7 @@
 > * **Sigue vigente:** la decisión de limpieza y ponderación (sección 2), la lectura por longitud (sección 3), las cifras de costo (secciones 6, 10 y 12) y la conclusión de la escalera de ruido.
 > * **Escalera completa:** M0–M9 evaluados. Un sesgo de `NEU` sobre M4, elegido con la plata, tampoco mejora en el oro (sección 14). La experimentación de 5.4 se cierra con M4 RoBERTuito; la elección entre M4 y M9 queda para 5.8.
 > * **Oro *test* (5.8, 2026-10-22, sección 15):** evaluado una sola vez. M4 κ 0.929 (3 semillas, 0.925–0.932) contra M9 0.943; M9 − M4 entre +0.010 y +0.017, con todos los IC conteniendo el 0, y sin diferencia en `NEG`. **P8-1: M4 RoBERTuito.**
-> * **Después (5.6, 2026-10-22):** M4 RoBERTuito se reentrenó con las semillas 1 a 3 guardando los pesos (`M4_robertuito_s*_ppi`); reproduce estas cifras (κ 0.912–0.923 sin ponderar). Ver el [reporte de 5.6](../calibration/calibration_report.md). La elección M4/M9 y la licencia son P8-1 y P8-2 del [registro de decisiones](../../backlog/epic_5.md#decisiones-pendientes).
+> * **Después (5.6, 2026-10-22):** M4 RoBERTuito se reentrenó con las semillas 1 a 3 guardando los pesos (`M4_robertuito_s*_ppi`); reproduce estas cifras (κ 0.912–0.923 sin ponderar). Ver el [reporte de 5.6](../calibration/calibration_report.md). La elección M4/M9 y la licencia son P8-1 y P8-2 del [registro de decisiones](../../history/epic_5.md#decisiones-pendientes).
 
 * **Qué es:** la fase A del [plan de 5.4](sentiment_models_protocol.md): líneas base y encoders sin ajuste, todo en el Mac y sin gasto.
   * M0: estrellas.

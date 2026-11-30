@@ -37,7 +37,13 @@ Pasos (``run_training``):
    ``ml_artifacts/sentiment/<versión>/``, verificados.
 8. ``register``: candidato en el registro y en ``model_versions`` con
    ``training_data_hash``, y su curva.
-9. ``cleanup``: borra el dataset de Kaggle tras la subida verificada.
+9. ``cleanup``: borra el dataset de Kaggle al terminar, con éxito o sin él,
+   salvo que el kernel pueda seguir corriendo o no se sepa si el dataset es
+   de esta ejecución (``unsafe_reason``); entonces lo deja y dice en el log
+   cómo borrarlo. Un fallo al borrar no oculta el error de la corrida ni
+   vuelve fallida una corrida ya registrada, y un dataset que ya no existe
+   cuenta como borrado. Sin dataset no hay nada que impida repetir la
+   corrida con el mismo ``--run``.
 
 En ``auto`` termina lanzando ``voc-ml-rescoring`` del candidato; nunca
 promueve. Las versiones siguen el patrón vigente: ``robertuito_sentiment_v<n>``
@@ -98,8 +104,13 @@ from ml_inference.lifecycle import (
 from ml_inference.rescore import (
     DATASET_TIMEOUT_SEC,
     KaggleClient,
+    KernelFailed,
+    KernelState,
+    KernelTimeout,
     RescoreError,
+    ResourceNotFound,
     check_slug,
+    unsafe_reason,
     wait_for,
 )
 from ml_inference.runs import write_run
@@ -259,6 +270,11 @@ class Training:
     history: dict[str, Any] = field(default_factory=dict)
     weights_uri: str | None = None
     calibration: "Calibration | None" = None
+    # Qué hizo esta ejecución en Kaggle, para limpiar sin riesgo.
+    dataset_attempted: bool = False
+    dataset_created: bool = False
+    kernel_state: KernelState = KernelState.NOT_PUSHED
+    cleaned: bool = False
 
     def __post_init__(self) -> None:
         check_slug(self.dataset_slug)
@@ -546,7 +562,9 @@ class Training:
         (self.dataset_dir / "dataset-metadata.json").write_text(
             json.dumps(meta, indent=2)
         )
+        self.dataset_attempted = True
         self.kaggle.create_dataset(self.dataset_dir)
+        self.dataset_created = True
         wait_for(
             lambda: self.kaggle.dataset_status(self.dataset_ref),
             DATASET_TIMEOUT_SEC,
@@ -581,16 +599,30 @@ class Training:
             "dataset_sources": [self.dataset_ref],
         }
         (folder / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
-        self.kaggle.push_kernel(folder)
+        # Un fallo ambiguo (red) puede haberlo empujado; solo el error que
+        # Kaggle devuelve (``RescoreError``) prueba que no arrancó.
+        self.kernel_state = KernelState.UNKNOWN
+        try:
+            self.kaggle.push_kernel(folder)
+        except RescoreError:
+            self.kernel_state = KernelState.NOT_PUSHED
+            raise
 
     def wait_kernel(self, timeout_sec: float) -> None:
-        wait_for(
-            lambda: self.kaggle.kernel_status(self.kernel_ref),
-            timeout_sec,
-            "kernel",
-            self.sleep,
-            self.clock,
-        )
+        try:
+            wait_for(
+                lambda: self.kaggle.kernel_status(self.kernel_ref),
+                timeout_sec,
+                "kernel",
+                self.sleep,
+                self.clock,
+            )
+        except KernelTimeout:
+            raise
+        except KernelFailed:
+            self.kernel_state = KernelState.ENDED
+            raise
+        self.kernel_state = KernelState.ENDED
 
     def pull(self) -> None:
         out = self.output_dir
@@ -603,6 +635,9 @@ class Training:
             raise TrainingError("the kernel output is incomplete")
         self.history = json.loads(log_file.read_text())
         if self.history.get("run") != self.run:
+            # El estado era de la versión anterior: el kernel de esta corrida
+            # puede seguir vivo.
+            self.kernel_state = KernelState.UNKNOWN
             raise TrainingError("the kernel output belongs to another run")
         table = pq.read_table(preds).to_pydict()
         self.dev_proba = {
@@ -749,7 +784,40 @@ class Training:
         )
 
     def cleanup(self) -> None:
-        self.kaggle.delete_dataset(self.dataset_ref)
+        """Borra el dataset de Kaggle si es seguro; nunca lanza."""
+        if self.cleaned or not self.dataset_attempted:
+            return
+        self.cleaned = True
+        why = unsafe_reason(
+            self.dataset_created, self.dataset_attempted, self.kernel_state
+        )
+        if why is not None:
+            log.error(
+                "train %s: NO se borra el dataset %s (%s). Cuando el kernel "
+                "%s termine o lo canceles, bórralo con "
+                "`kaggle datasets delete %s`.",
+                self.run,
+                self.dataset_ref,
+                why,
+                KERNEL_SLUG,
+                self.dataset_ref,
+            )
+            return
+        try:
+            self.kaggle.delete_dataset(self.dataset_ref)
+        except ResourceNotFound:
+            log.info("train: dataset %s ya no existe", self.dataset_ref)
+        except Exception as exc:
+            log.error(
+                "train %s: no se pudo borrar el dataset %s (%s): bórralo con "
+                "`kaggle datasets delete %s`",
+                self.run,
+                self.dataset_ref,
+                type(exc).__name__,
+                self.dataset_ref,
+            )
+        else:
+            log.info("train: dataset %s borrado", self.dataset_ref)
 
     def launch_rescoring(self) -> str | None:
         """En ``auto``, el *re-scoring* del candidato; nunca la promoción."""
@@ -813,12 +881,13 @@ def run_training(
         job.calibrate(lifecycle, started)
         job.publish()
         job.register(writer, now())
-        job.cleanup()
         status = RunStatus.SUCCEEDED
+        job.cleanup()
         job.launch_rescoring()
     except (TrainingError, RescoreError) as exc:
         log.error("train %s: %s (dataset %s)", job.run, exc, job.dataset_ref)
     finally:
+        job.cleanup()
         row = InferenceRun(
             run_id=job.run_id,
             actor_hash=job.actor_hash,

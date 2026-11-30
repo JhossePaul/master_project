@@ -2,7 +2,7 @@
 
 El proyecto se divide en **8 épicas** para construir y desplegar en Google Cloud Platform (GCP) el motor analítico de NLP: medir el sentimiento real del texto separado de las estrellas (*Label Noise Bias*; en la taxonomía de Abaiyan et al., el texto negativo con estrellas altas es *Polite Inflator* y el neutro con 4 o 5 estrellas, *Obligatory 5-Star*), describir los temas de queja por día y priorizarlos por volumen (la detección de incidentes no se alcanzó), y exponerlo con revisión humana (HITL) bajo lineamientos de *Ethics by Design*.
 
-* **Estado (2026-11-30):** EPIC-1 a EPIC-6 cerradas; de EPIC-7 quedan el cierre (7.12) y publicar la versión 1 del reporte ([`epic_7.md`](epic_7.md)); EPIC-8 es la lista de pendientes técnicos. El PACD se envió el 2026-11-30. Ese día también se desplegó `06d758e` y se respaldaron los insumos locales en GCS. Siguen comprobar el correo de avisos, desplegar el precio de Gemini por fecha y mantener el respaldo, que ya tiene una copia protegida ([`epic_8.md`](epic_8.md)).
+* **Estado (2026-11-30):** EPIC-1 a EPIC-6 cerradas; EPIC-7 construida y desplegada. Lo que falta para cerrar, incluido lo que quedaba de EPIC-7 y EPIC-8, está en el [backlog](../backlog/README.md).
 * **Operación en dev (revisada el 2026-11-30):**
   * la ingesta, la sanitización y el delta corren cada día sin intervención; el delta del 2026-11-19 falló y su reintento del mismo día lo cubrió;
   * el monitor corre cada semana: el acuerdo de RoBERTuito con Gemini va de 0.970 a 0.982 (umbral 0.94) en las semanas 42 a 48. El primer κ trimestral contra revisión humana fue de 0.894 [0.841, 0.942] (n = 299, umbral 0.89), así que no pide reentrenar. La tasa de corrección dio un aviso, con 65.6 % (umbral 28 %) y solo 32 revisiones;
@@ -22,8 +22,8 @@ El proyecto se divide en **8 épicas** para construir y desplegar en Google Clou
 | **EPIC-4** | Sanitización PII, persistencia idempotente y cobertura TDS | **Cerrada** | `services/sanitization-pipeline/` | [Cierre](#cierre-de-las-épicas-1-a-4) |
 | **EPIC-5** | Planteamiento analítico y experimentación del core NLP | **Cerrada** (2026-10-23) | `experiments/analytics/`, `docs/analytics/` | [`epic_5.md`](epic_5.md) |
 | **EPIC-6** | Despliegue del core analítico: contratos, infraestructura e inferencia | **Cerrada** (2026-10-26; 6.1 a 6.6) | `packages/voc-common/`, `packages/voc-nlp/`, `infra/`, `services/ml-inference/` | [`epic_6.md`](epic_6.md) |
-| **EPIC-7** | API (FastAPI), búsqueda vectorial, explicabilidad, portal web HITL y gobernanza | **Portal, gobernanza y reporte terminados**; faltan el cierre y la versión 1 del reporte ([`epic_7/`](epic_7/README.md)) | `services/api-backend/`, `web/portal/`, `docs/design/`, `docs/governance/`, `docs/thesis/` | [`epic_7.md`](epic_7.md) |
-| **EPIC-8** | Pendientes técnicos (respaldo en GCS de los insumos locales y otras deudas) | **Abierta** (lista) | — | [`epic_8.md`](epic_8.md) |
+| **EPIC-7** | API (FastAPI), búsqueda vectorial, explicabilidad, portal web HITL y gobernanza | **Portal, gobernanza y reporte terminados**; el cierre está en el [backlog](../backlog/README.md) ([`epic_7/`](../backlog/README.md)) | `services/api-backend/`, `web/portal/`, `docs/design/`, `docs/governance/`, `docs/thesis/` | [`epic_7.md`](epic_7.md) |
+| **EPIC-8** | Deudas técnicas | **Absorbida** (2026-11-30) | — | [Backlog](../backlog/README.md) |
 
 Orden: cada épica usa los contratos y recursos de las anteriores. EPIC-6 empieza al aprobarse el registro de decisión de EPIC-5 (5.8), y EPIC-7 lee lo que despliega EPIC-6.
 
@@ -127,13 +127,12 @@ Al 2026-10-18 la ingeniería de extracción queda **cerrada**: el histórico est
 
 ### EPIC-7: Exposición (FastAPI), Búsqueda Vectorial, Explicabilidad, Portal Web HITL y Gobernanza
 
-* **Estado (2026-11-30):** **portal, gobernanza (7.11) y reporte (7.4) terminados**. Faltan el cierre (7.12, en [`epic_7/`](epic_7/README.md)) y publicar la versión 1 del reporte. El etiquetado se hace en Streamlit, porque la pantalla del portal resultó poco práctica.
+* **Estado (2026-11-30):** **portal, gobernanza (7.11) y reporte (7.4) terminados**. Lo que falta está en el [backlog](../backlog/README.md). El etiquetado se hace en Streamlit, porque la pantalla del portal resultó poco práctica.
 * **Objetivo técnico:** construir la capa de consumo (`services/api-backend/` y `web/portal/`): *Satisfaction Gap*, búsqueda semántica de causa raíz, explicabilidad local (atribución por oclusión), protocolo HITL, frontales de curaduría y artefactos normativos (*Data Card*, *Model Card*, matriz FMEA).
 * **Alcance (reescrito el 2026-10-22, P8-12; planificado el 2026-10-25):** preparación (7.0), API (7.1), seguridad y roles (7.2), landing (7.3), cockpit diario (7.5), HITL de sentimiento, aspectos y tópicos (7.7), administración (7.10), Explorador con búsqueda y XAI (7.6), alertas de deriva (7.8), MLOps y AIOps (7.9), documentos de gobernanza (7.11), pruebas (7.12) y, al final con prioridad mínima, el reporte de la tesis (7.4), con alcance por niveles para la presentación.
 
 ---
 
-### EPIC-8: Pendientes técnicos
+### EPIC-8: Deudas técnicas
 
-* **Estado:** **Abierta** como lista (2026-10-25).
-* **Objetivo:** atender las deudas que no bloquean cerrar EPIC-6 ni avanzar en EPIC-7, empezando por respaldar en GCS los insumos locales de EPIC-5 para que la carga no dependa de la máquina del autor ([`epic_8.md`](epic_8.md)).
+* **Estado:** absorbida por el [backlog](../backlog/README.md) el 2026-11-30.

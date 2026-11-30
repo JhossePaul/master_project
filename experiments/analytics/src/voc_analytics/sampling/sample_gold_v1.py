@@ -11,7 +11,7 @@ Uso (desde experiments/analytics):
 * `queue` arma la cola de la opción elegida y etiqueta el bloque aleatorio con
   `prompt_v3` (~$0.05). Solo se corre tras elegir la opción.
 
-Diseño (ver `docs/backlog/epic_5.md`, 5.3):
+Diseño (ver `docs/history/epic_5.md`, 5.3):
 
 1. `aleatorio`: muestreo estratificado de filas elegibles del corpus completo,
    con probabilidad de inclusión registrada. Es el único bloque válido para

@@ -1,7 +1,7 @@
 # Oro, segunda ronda: diseño de `gold_v1` (EPIC-5, feature 5.3)
 
 > **Estado (2026-10-19): vigente; la cola se armó y se anotó.** Resultados en el [reporte de `gold_v1`](gold_v1_report.md). Índice: [`README.md`](../README.md).
-> Este diseño estaba en [`epic_5.md`](../../backlog/epic_5.md), feature 5.3, punto 3, y se movió aquí sin cambiar cifras. Los pasos de "Después de anotar" ya se hicieron ([reporte](gold_v1_report.md), secciones 6 y 7).
+> Este diseño estaba en [`epic_5.md`](../../history/epic_5.md), feature 5.3, punto 3, y se movió aquí sin cambiar cifras. Los pasos de "Después de anotar" ya se hicieron ([reporte](gold_v1_report.md), secciones 6 y 7).
 
 **Motivo (2026-10-19):** sustituye al *active learning* puro. La primera ronda de 5.4 mostró que el oro chico ya no separa a los buenos modelos: *dev* tiene 199 ítems, el IC de κ mide ±0.06, hay 7 `NEU` y M9 − M1 = +0.03 [−0.01, 0.08].
 

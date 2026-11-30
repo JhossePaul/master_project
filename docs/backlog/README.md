@@ -1,73 +1,68 @@
-# Guía de Ejecución del Backlog (Instrucciones para Desarrolladores y Agentes IA)
+# Backlog
 
-Este directorio contiene la especificación técnica detallada para implementar el
-**App Store Label Noise & Incident Analyzer** de principio a fin.
+Esta es la única lista de pendientes, con corte al 2026-11-30. Lo terminado y sus decisiones están en [`docs/history/`](../history/README.md); el detalle que se retiró, en git (último commit con él: `c623e45`).
 
-El propósito de esta documentación es servir como fuente única de verdad
-(*Single Source of Truth*) para que tanto ingenieros de software como agentes de
-Inteligencia Artificial (LLMs) puedan construir cada módulo de forma
-determinista, incremental y sin romper contratos entre componentes.
+## Falta para cerrar
 
-## 📂 Estructura de Archivos
+Orden recomendado. Cada cambio de permisos o de infraestructura se aplica con la aprobación del autor y después de revisar su plan.
 
-* `README.md`: Este documento. Reglas de arquitectura, convenciones de código y
-  flujo de ejecución para agentes.
-* `epics.md`: Mapa general del proyecto en 8 épicas, con el cierre
-  de EPIC-1 a EPIC-4 (lo verificado en producción).
-* `epic_5.md` a `epic_8.md`: el detalle de las épicas que todavía se consultan.
-  EPIC-5 es experimentación (su evidencia vive en
-  [`docs/analytics/`](../analytics/README.md)) y guarda el registro de
-  decisiones; EPIC-6 la despliega; EPIC-7 lleva lo que falta del portal,
-  con un archivo por paso pendiente en `epic_7/`; EPIC-8 es la lista de
-  deudas.
-* **Recorte del 2026-11-28:** se quitaron los archivos de lo ya implementado
-  (`epic_1.md` a `epic_4.md`, los pasos 0 a 9 de `epic_7/`, su anexo y el
-  cuestionario de diseño). Su resumen está en `epics.md` y el texto completo,
-  en el historial de git.
+### 1. Cierre técnico
 
----
+| # | Qué | Terminado cuando |
+| :-: | :--- | :--- |
+| T1 | **Desplegar los cambios técnicos del 2026-11-30:** protección del bucket, el dataset y las tablas; avisos de fallas; limpieza de Kaggle y `rescore/`, y la nueva condición de `promote`. Las cuatro suscripciones de Pub/Sub ya existen sin caducidad | El plan no borra ni reemplaza nada y se comprueba en dev |
+| T2 | **Reducir los permisos de Cloud Build** en los [pasos de la guía](../operations/deployment.md), con aprobación para cada cambio, y revisar las tres cuentas propietarias | Los builds funcionan sin `storage.admin` de proyecto y el autor confirma qué cuentas deben quedar |
 
-## 🤖 Protocolo de Ejecución para Agentes de Código (LLMs)
+Después de cada sesión de etiquetado se corre el [respaldo de las tablas humanas](../operations/deployment.md#bucket-protegido).
 
-Si eres un agente de IA encargado de implementar una *Feature* de este backlog,
-**DEBES** seguir estrictamente este flujo de trabajo en cada iteración:
+### 2. Cierre del portal
 
-1. **Lectura de Contexto:**
-   * Lee primero `packages/voc-common/src/voc_common/schemas.py` y `constants.py` antes de escribir código en cualquier servicio. **Nunca inventes diccionarios sueltos (`dict[str, Any]`)** para transferir datos entre capas; importa y utiliza siempre los modelos de `Pydantic` de `voc-common`.
-2. **Aislamiento de Dependencias (`uv`):**
-   * Este monorepo utiliza `uv workspaces`.
-   * Si necesitas añadir una librería a un servicio específico, edita el `pyproject.toml` de ese paquete/servicio (ej. `services/ingestion-worker/pyproject.toml`) o ejecuta `uv add --package <nombre-paquete> <libreria>`.
-   * Nunca instales paquetes manualmente con `pip install`.
-3. **Estándares de Código Obligatorios:**
-   * **Versión de Python:** 3.11+.
-   * **Tipado Estricto:** Todas las funciones, métodos y atributos deben tener *type hints* explícitos (compatibles con `Pyrefly`).
-   * **Seguridad:** Prohibido hardcodear credenciales, IDs de proyectos de GCP o llaves privadas.Todo parámetro de entorno debe leerse mediante `pydantic-settings` o variables de entorno.
-4. **Definición de Hecho (Definition of Done - DoD):**
-   Ninguna *Feature* o tarea se considera terminada hasta que los siguientes 4 comandos pasen sin errores desde la raíz del monorepo:
+| # | Qué | Terminado cuando |
+| :-: | :--- | :--- |
+| P1 | **Revisión de seguridad en dev** | Sin sesión no se llega a la API (el 302 de IAP se comprobó el 2026-11-30); una cuenta con IAP y sin rol recibe 403; un día de registros no tiene texto, búsquedas ni correos; los encabezados están en las respuestas con sesión; `voc-sa-portal-api` no puede escribir en `review_predictions`; y se atendió la revisión de código |
+| P2 | **Antes de dar acceso a alguien más:** cambiar el nombre del permiso de IAP, que sale del correo sin sal, y pasar por DLP el ticket, los motivos y los nombres de tópicos, con un aviso en el buscador (FMEA F-22) | Las cuentas de la demo entran con su rol, probadas con días de anticipación, y el texto libre pasa por DLP |
+| P3 | **Tabla de costo y documentación** | Hay bytes facturados por pantalla y costo mensual, con `voc-ml-online`; `deployment.md` cubre el portal, las personas, los roles y cómo se publica el reporte; y el contrato v3 incluye `occlusion_v2`, `topic_refit` y la revisión no evaluable |
+| P4 | **Presentación** | Hay un guion por sección, el delta del día corrió y la demo local funciona con datos de prueba. Si se muestra el lanzamiento de Jobs, "Re-ajustar tópicos" se probó antes, con aprobación (0 USD) |
 
-   ```bash
-   # 1. Formateo y Linting
-   uv run ruff check .
-   uv run ruff format --check .
+### 3. Autor
 
-   # 2. Verificación de Tipos
-   uv run pyrefly check
+| # | Qué |
+| :-: | :--- |
+| A1 | Abrir `/reporte` y `/gobernanza` con sesión |
+| A2 | Etiquetar en Streamlit los 2 137 casos de baja confianza que faltan (decisión del 2026-11-30). Con 338 revisados, el 42.6 % se corrigió; son los menos seguros y no representan la cola. La tasa del monitor cuenta 4 semanas sin ponderar: solo representa la cola si el etiquetado cabe en esa ventana |
+| A3 | Completar la muestra a ciegas del cuarto trimestre cuando exista. El primer κ fue de 0.894 [0.841, 0.942], con el umbral de 0.89 |
 
-   # 3. Análisis Estático de Seguridad (SAST)
-   uv run bandit -c pyproject.toml -r .
+Después de la corrida de las 9:30 del 2026-12-01 hay que revisar el delta, la primera desde los despliegues del 2026-11-30.
 
-   # 4. Pruebas Unitarias y Cobertura Mínima (>= 80%)
-   uv run pytest --cov-fail-under=80
-   ```
+## Fuera del cierre (propuesta)
 
----
+No bloquean la entrega. Se retoman solo si aparece la condición.
 
-## 🔄 Orden de Implementación Recomendado
+| Qué | Cuándo retomarlo |
+| :--- | :--- |
+| Borrar las copias locales (FMEA F-11) | Después de T1 y T2 y de decidir si hace falta otra copia fuera del proyecto. Antes, `load-local`, `upload-gold-ids` y la validación de temas diarios tendrían que leer de GCS |
+| Plata, oro, modelo y bancos fijos en el código | Con un oro nuevo, otro modelo u otro banco |
+| Avisos cuando el delta o el monitor omiten un paso y solo lo registran | Si los avisos de fallas no bastan para verlo |
+| Duración y costo del monitor; costo de la ingesta | Si hace falta medir todo el costo; el de la ingesta necesita la exportación de Cloud Billing |
+| Días en hora de la Ciudad de México, en lugar de UTC | Si el corte diario afecta una decisión; cambia todas las series |
+| Portal en el teléfono y colores de las familias | Si el portal se usa fuera de la computadora o la lectura falla con usuarios |
+| Retirar del registro `robertuito_sentiment_v2`, que el autor decidió no promover | Cuando se registre otro candidato |
+| Pruebas de punta a punta con Playwright | Si el portal sigue cambiando después de la entrega |
+| Detección de incidentes | Trabajo futuro de la tesis |
 
-Las épicas tienen dependencias técnicas estrictas. **No inicies una épica sin haber completado los contratos de datos de las épicas predecesoras:**
+Las cinco alertas de deriva de octubre no requieren acción (decisión del autor, 2026-11-30).
 
-1. a 4. EPIC-1 a EPIC-4 (contratos y CI/CD, infraestructura con Pulumi, ingesta y sanitización): cerradas; su resumen está en [`epics.md`](epics.md#cierre-de-las-épicas-1-a-4).
-5. `epic_5.md` (Planteamiento analítico y experimentación: EDA, etiquetado oro/plata, competencia de modelos, tópicos, calibración y registro de decisión).
-6. `epic_6.md` (Despliegue del core analítico: contratos de predicción, tablas de salida y curaduría, servicio de inferencia y monitoreo). Empieza al aprobarse el registro de decisión de EPIC-5 (5.8).
-7. `epic_7.md` (API Backend en FastAPI, Búsqueda Vectorial, Explicabilidad, Portal React HITL y Gobernanza). Funcional desde el 2026-10-26; lo que falta (el cierre y la versión 1 del reporte) está en [`epic_7/`](epic_7/README.md).
-8. `epic_8.md` (Pendientes técnicos que no bloquean: respaldo en GCS de los insumos locales y otras deudas).
+## Reglas para cada cambio
+
+* Se pregunta al autor antes de gastar dinero (Gemini o consultas de más de 5 GB), aplicar infraestructura, cambiar un contrato o una tabla, dar acceso a alguien, borrar datos o enviar texto fuera de GCP.
+* Nunca van a git el texto de las reseñas ni las etiquetas individuales, tampoco como datos de prueba.
+* Los datos pasan entre capas con los modelos de `voc-common`. Las dependencias se agregan con `uv add --package`.
+* Un pendiente terminado se quita de esta lista, y solo se anota en `docs/history/` si deja una decisión.
+
+```bash
+uv run ruff check . && uv run ruff format --check .
+uv run pyrefly check
+uv run bandit -c pyproject.toml -r .
+```
+
+También se corren las pruebas de cada paquete, con los umbrales de [`ci.yaml`](../../.github/workflows/ci.yaml). Si cambia el portal, desde `web/portal/`: `npm run check`, `npm test` y `npm run build`.

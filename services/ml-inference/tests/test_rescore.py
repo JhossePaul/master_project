@@ -2,6 +2,7 @@
 
 import ast
 import json
+import logging
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -9,10 +10,13 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
+from google.api_core.exceptions import NotFound
 from ml_inference import rescore
 from ml_inference.config import InferenceSettings
 from ml_inference.rescore import (
+    RescoreError,
     Rescoring,
+    ResourceNotFound,
     check_slug,
     kernel_script,
     new_rescoring,
@@ -61,6 +65,10 @@ class Blob:
         self.store.objects[self.name] = Path(path).read_bytes()
 
     def delete(self) -> None:
+        if self.store.delete_error:
+            raise OSError("sin permiso")
+        if self.name in self.store.gone:
+            raise NotFound(self.name)
         del self.store.objects[self.name]
 
 
@@ -71,6 +79,13 @@ class Storage:
             f"ml_artifacts/sentiment/{CANDIDATE}/model.safetensors": b"w",
         }
         self.tmp = tmp
+        self.delete_error = False
+        # Objetos que otro proceso ya borró entre el listado y el borrado.
+        self.gone: set[str] = set()
+        # Número de la llamada a ``list_blobs`` desde la que falla (los pesos
+        # y la tokenización usan las dos primeras; la limpieza es la tercera).
+        self.list_fails_from: int | None = None
+        self.list_calls = 0
 
     def export(self, keys: list[str]) -> None:
         path = self.tmp / "export.parquet"
@@ -87,6 +102,9 @@ class Storage:
 
     def list_blobs(self, bucket: str, prefix: str) -> list[Blob]:
         assert bucket == BUCKET
+        self.list_calls += 1
+        if self.list_fails_from and self.list_calls >= self.list_fails_from:
+            raise OSError("sin red")
         return [
             Blob(self, n) for n in sorted(self.objects) if n.startswith(prefix)
         ]
@@ -116,8 +134,20 @@ class Kaggle:
         self.pushed: dict[str, Any] = {}
         self.deleted: list[str] = []
         self.output_run = RUN
+        # Datasets que ya existen en Kaggle (de una ejecución anterior).
+        self.existing: set[str] = set()
+        self.create_error: Exception | None = None
+        self.push_error: Exception | None = None
+        self.status_error: Exception | None = None
+        self.delete_error: Exception | None = None
 
     def create_dataset(self, folder: Path) -> None:
+        meta = json.loads((folder / "dataset-metadata.json").read_text())
+        if self.create_error:
+            raise self.create_error
+        if meta["id"] in self.existing:
+            raise RescoreError("Kaggle dataset creation failed: ya existe")
+        self.existing.add(meta["id"])
         self.dataset_files = {
             p.name: (
                 pq.read_table(p) if p.suffix == ".parquet" else p.read_text()
@@ -129,6 +159,8 @@ class Kaggle:
         return "ready"
 
     def push_kernel(self, folder: Path) -> None:
+        if self.push_error:
+            raise self.push_error
         self.pushed = {
             "script": (folder / "run.py").read_text(),
             "meta": json.loads((folder / "kernel-metadata.json").read_text()),
@@ -136,6 +168,8 @@ class Kaggle:
 
     def kernel_status(self, ref: str) -> str:
         assert ref == "tester/voc-ml-rescoring"
+        if self.status_error:
+            raise self.status_error
         return self.kernel.pop(0) if len(self.kernel) > 1 else self.kernel[0]
 
     def kernel_output(self, ref: str, dest: Path) -> None:
@@ -156,6 +190,11 @@ class Kaggle:
         (dest / "log.json").write_text(json.dumps({"run": self.output_run}))
 
     def delete_dataset(self, ref: str) -> None:
+        if self.delete_error:
+            raise self.delete_error
+        if ref not in self.existing:
+            raise ResourceNotFound(ref)
+        self.existing.discard(ref)
         self.deleted.append(ref)
 
 
@@ -365,20 +404,127 @@ def test_happy_path_loads_verifies_and_cleans_up(setup: dict) -> None:
     objects = setup["storage"].objects
     assert not [n for n in objects if "/texts/" in n]
     assert not job.work.exists()
+    assert kaggle.existing == set()
 
 
-@pytest.mark.parametrize(
-    ("status", "timeout"), [(["running", "error"], 600), (["running"], 100)]
-)
-def test_failed_or_slow_kernel_loads_nothing(
-    setup: dict, status: list[str], timeout: float
+DATASET = f"tester/voc-backfill-corpus-{RUN}"
+
+
+def texts_left(setup: dict) -> list[str]:
+    return [n for n in setup["storage"].objects if "/texts/" in n]
+
+
+def messages(caplog: pytest.LogCaptureFixture, level: str = "") -> str:
+    return "\n".join(
+        r.getMessage()
+        for r in caplog.records
+        if not level or r.levelname == level
+    )
+
+
+def test_kernel_that_ended_in_error_loads_nothing_and_cleans_up(
+    setup: dict,
 ) -> None:
-    kaggle = Kaggle(status)
+    kaggle = Kaggle(["running", "error"])
     bq = BigQuery()
-    row, _ = run(make(setup, kaggle, bq), timeout)
+    row, _ = run(make(setup, kaggle, bq))
     assert row.status.value == "failed" and row.reviews == 0
     assert not bq.sql("MERGE") and not bq.loads
-    assert kaggle.deleted == []
+    # Terminó: ya no lee el dataset, y volver a lanzar lo crea de nuevo.
+    assert kaggle.deleted == [DATASET] and not texts_left(setup)
+
+
+def test_timeout_keeps_everything_while_the_kernel_may_be_alive(
+    setup: dict, caplog: pytest.LogCaptureFixture
+) -> None:
+    kaggle = Kaggle(["running"])
+    bq = BigQuery()
+    row, _ = run(make(setup, kaggle, bq), 100)
+    assert row.status.value == "failed" and not bq.sql("MERGE")
+    assert kaggle.deleted == [] and DATASET in kaggle.existing
+    assert len(texts_left(setup)) == 1
+    aviso = next(
+        m for m in messages(caplog, "ERROR").splitlines() if "NO se borra" in m
+    )
+    assert DATASET in aviso and "kaggle datasets delete" in aviso
+    assert "puede seguir corriendo" in aviso
+
+
+def test_status_error_leaves_the_kernel_state_unknown(setup: dict) -> None:
+    kaggle = Kaggle(["running"])
+    kaggle.status_error = ConnectionError("sin red")
+    with pytest.raises(ConnectionError):
+        run(make(setup, kaggle))
+    assert kaggle.deleted == [] and DATASET in kaggle.existing
+    assert len(texts_left(setup)) == 1
+
+
+def test_ambiguous_push_failure_keeps_the_dataset(setup: dict) -> None:
+    kaggle = Kaggle(["complete"])
+    kaggle.push_error = ConnectionError("se cortó")
+    with pytest.raises(ConnectionError):
+        run(make(setup, kaggle))
+    assert kaggle.deleted == [] and DATASET in kaggle.existing
+
+
+def test_push_rejected_by_kaggle_means_no_kernel_and_cleans_up(
+    setup: dict,
+) -> None:
+    kaggle = Kaggle(["complete"])
+    kaggle.push_error = RescoreError("Kaggle kernel push failed: x")
+    row, _ = run(make(setup, kaggle))
+    assert row.status.value == "failed"
+    assert kaggle.deleted == [DATASET] and not texts_left(setup)
+
+
+def test_failure_before_the_dataset_exists_cleans_only_the_texts(
+    setup: dict, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class NoPad(Tokenizer):
+        pad_token_id = None
+
+    monkeypatch.setattr(rescore, "load_tokenizer", lambda path: NoPad())
+    kaggle = Kaggle(["complete"])
+    row, _ = run(make(setup, kaggle))
+    assert row.status.value == "failed"
+    assert kaggle.deleted == [] and not texts_left(setup)
+
+
+def test_create_failure_never_deletes_a_dataset_it_did_not_create(
+    setup: dict, caplog: pytest.LogCaptureFixture
+) -> None:
+    kaggle = Kaggle(["complete"])
+    kaggle.existing = {DATASET}  # de una ejecución anterior con kernel vivo
+    row, _ = run(make(setup, kaggle))
+    assert row.status.value == "failed"
+    assert kaggle.deleted == [] and kaggle.existing == {DATASET}
+    assert "NO se borra" in messages(caplog, "ERROR")
+    assert DATASET in messages(caplog, "ERROR")
+    assert not texts_left(setup)
+
+
+def test_same_run_can_be_launched_again_after_a_cleaned_failure(
+    setup: dict,
+) -> None:
+    kaggle = Kaggle(["error"])
+    row, _ = run(make(setup, kaggle))
+    assert row.status.value == "failed" and kaggle.existing == set()
+    setup["storage"].export(sorted(TEXTS))
+    kaggle.kernel = ["complete"]
+    row, _ = run(make(setup, kaggle))
+    assert row.status.value == "succeeded"
+
+
+def test_same_run_after_a_timeout_does_not_touch_the_live_dataset(
+    setup: dict,
+) -> None:
+    kaggle = Kaggle(["running"])
+    run(make(setup, kaggle), 100)
+    setup["storage"].export(sorted(TEXTS))
+    kaggle.kernel = ["complete"]
+    row, _ = run(make(setup, kaggle))
+    assert row.status.value == "failed"
+    assert kaggle.existing == {DATASET} and kaggle.deleted == []
 
 
 def test_output_of_another_run_is_rejected(setup: dict) -> None:
@@ -387,13 +533,36 @@ def test_output_of_another_run_is_rejected(setup: dict) -> None:
     bq = BigQuery()
     row, _ = run(make(setup, kaggle, bq))
     assert row.status.value == "failed" and not bq.sql("MERGE")
+    # El estado era de otra versión: el kernel de esta puede seguir vivo.
+    assert kaggle.deleted == [] and texts_left(setup)
+
+
+def test_requested_cancellation_is_not_the_end_of_the_kernel(
+    setup: dict,
+) -> None:
+    pending = Kaggle(["kernelworkerstatus.cancel_requested"])
+    row, _ = run(make(setup, pending), 100)
+    assert row.status.value == "failed"
+    assert pending.deleted == [] and texts_left(setup)
+
+
+def test_acknowledged_cancellation_ends_the_kernel(setup: dict) -> None:
+    done = Kaggle(
+        [
+            "kernelworkerstatus.cancel_requested",
+            "kernelworkerstatus.cancel_acknowledged",
+        ]
+    )
+    row, _ = run(make(setup, done))
+    assert row.status.value == "failed"
+    assert done.deleted == [DATASET] and not texts_left(setup)
 
 
 def test_incomplete_kernel_output_fails(setup: dict) -> None:
     kaggle = Kaggle(["complete"])
     kaggle.kernel_output = lambda ref, dest: None  # type: ignore[method-assign]
     row, _ = run(make(setup, kaggle))
-    assert row.status.value == "failed" and kaggle.deleted == []
+    assert row.status.value == "failed" and kaggle.deleted == [DATASET]
 
 
 def test_missing_predictions_fail_before_loading(setup: dict) -> None:
@@ -401,11 +570,13 @@ def test_missing_predictions_fail_before_loading(setup: dict) -> None:
     bq = BigQuery()
     row, _ = run(make(setup, kaggle, bq))
     assert row.status.value == "failed" and not bq.loads
-    assert kaggle.deleted == []
+    assert kaggle.deleted == [DATASET] and not texts_left(setup)
 
 
 @pytest.mark.parametrize("gap", ["rows", "texts"])
-def test_unverified_load_keeps_the_dataset(setup: dict, gap: str) -> None:
+def test_unverified_load_cleans_up_after_the_kernel_ended(
+    setup: dict, gap: str
+) -> None:
     kaggle = Kaggle(["complete"])
     bq = BigQuery(loaded_gap=1 if gap == "rows" else 0)
     if gap == "texts":
@@ -413,8 +584,56 @@ def test_unverified_load_keeps_the_dataset(setup: dict, gap: str) -> None:
     row, _ = run(make(setup, kaggle, bq))
     assert row.status.value == "failed"
     assert bq.sql("MERGE") and bq.deleted == bq.loads
-    assert kaggle.deleted == []
-    assert [n for n in setup["storage"].objects if "/texts/" in n]
+    # El kernel ya terminó: el dataset no se necesita y volver a lanzar con el
+    # mismo --run lo crea de nuevo. Las predicciones descargadas se conservan.
+    assert kaggle.deleted == [DATASET] and not texts_left(setup)
+    assert f"rescore/{RUN}/preds.parquet" in setup["storage"].objects
+
+
+def test_cleanup_failure_does_not_hide_the_original_error(
+    setup: dict, caplog: pytest.LogCaptureFixture
+) -> None:
+    kaggle = Kaggle(["error"])
+    kaggle.delete_error = PermissionError("token=SECRETO")
+    setup["storage"].delete_error = True
+    row, _ = run(make(setup, kaggle))
+    assert row.status.value == "failed"
+    log = messages(caplog)
+    assert "ended with error" in log
+    assert "no se pudo borrar el dataset" in log and DATASET in log
+    assert "no se pudieron borrar" in log
+    assert "SECRETO" not in log and "la app no abre" not in log
+
+
+def test_cleanup_failure_keeps_a_loaded_run_succeeded(
+    setup: dict, caplog: pytest.LogCaptureFixture
+) -> None:
+    kaggle = Kaggle(["complete"])
+    kaggle.delete_error = PermissionError("403")
+    setup["storage"].list_fails_from = 3
+    caplog.set_level(logging.INFO)
+    row, writer = run(make(setup, kaggle))
+    assert row.status.value == "succeeded" and writer.rows == [row]
+    log = messages(caplog, "ERROR")
+    assert "no se pudo borrar el dataset" in log and DATASET in log
+    assert "no se pudieron listar" in log
+
+
+def test_resources_already_gone_count_as_cleaned(
+    setup: dict, caplog: pytest.LogCaptureFixture
+) -> None:
+    class Vanishing(Kaggle):
+        def delete_dataset(self, ref: str) -> None:
+            self.existing.discard(ref)  # ya lo borró otro
+            super().delete_dataset(ref)
+
+    kaggle = Vanishing(["complete"])
+    caplog.set_level(logging.INFO)
+    setup["storage"].gone = {f"rescore/{RUN}/texts/000.parquet"}
+    row, _ = run(make(setup, kaggle))
+    assert row.status.value == "succeeded"
+    assert not messages(caplog, "ERROR")
+    assert "ya no existe" in messages(caplog)
 
 
 def test_without_curve_requires_hitl_stays_false(setup: dict) -> None:
