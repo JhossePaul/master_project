@@ -1,4 +1,4 @@
-"""Pruebas del verificador de la tesis (sin red)."""
+"""Pruebas del verificador del reporte (sin red)."""
 
 import json
 from pathlib import Path
@@ -137,6 +137,24 @@ def test_lenguaje_del_proyecto(tmp_path: Path) -> None:
         ("figuras.json", 1),
     ]
     assert "backlog" in problems[0].message
+
+
+def test_artefactos_solo_en_el_apendice(tmp_path: Path) -> None:
+    root = _thesis(
+        tmp_path,
+        "[informe](../a/informe.md) y [métricas](../a/m.json#k)\n"
+        "[código](../s/delta.py) y [web](https://x.org/a.json)\n",
+    )
+    apendices = root / "apendices"
+    apendices.mkdir()
+    (apendices / "b_reproducibilidad.md").write_text(
+        "[métricas](../../a/m.json)\n", "utf-8"
+    )
+    problems = ct.check_artifact_links(root)
+    assert [(p.path, p.line) for p in problems] == [
+        ("01_cap.md", 1),
+        ("01_cap.md", 2),
+    ]
 
 
 def test_referencias_desactualizadas(tmp_path: Path) -> None:

@@ -1,4 +1,4 @@
-"""Verifica la tesis de `docs/thesis/` y genera sus referencias (solo stdlib).
+"""Verifica el reporte de `docs/thesis/` y genera sus referencias (solo stdlib).
 
 Comprobaciones:
 
@@ -16,7 +16,9 @@ Comprobaciones:
 7. Ningún enlace ni fuente de figura apunta a `docs/backlog/`, ninguna
    palabra de la gestión del proyecto («épica», «backlog») y el documento
    se llama a sí mismo «reporte», no «tesis».
-8. `05_referencias.md` está al día con `references.json`.
+8. Los enlaces a artefactos (JSON, código, configuración) solo van en el
+   apéndice de reproducibilidad; los capítulos enlazan informes (`.md`).
+9. `05_referencias.md` está al día con `references.json`.
 
     uv run python tools/check_thesis.py                       # verifica
     uv run python tools/check_thesis.py --write-references    # regenera
@@ -62,8 +64,11 @@ BACKLOG_LINK = re.compile(r"(?:^|/)backlog/")
 PROJECT_WORDS = re.compile(
     r"\b(?:[ée]picas?|backlog)\b|\b(?:esta|la)\s+tesis\b", re.IGNORECASE
 )
-# El índice detallado es el plan aprobado, no parte del reporte.
-NOT_REPORT = {"indice_detallado.md", REFERENCES_MD}
+NOT_REPORT = {REFERENCES_MD}
+REPRODUCIBILITY = "apendices/b_reproducibilidad.md"
+ARTIFACT_LINK = re.compile(
+    r"\.(?:json|py|ya?ml|toml|tsx?|csv|parquet)(?:#.*)?$"
+)
 
 
 @dataclass(frozen=True)
@@ -264,6 +269,28 @@ def check_backlog_codes(root: Path) -> list[Problem]:
     return problems
 
 
+def check_artifact_links(root: Path) -> list[Problem]:
+    problems: list[Problem] = []
+    for path in _chapters(root):
+        rel = _rel(path, root)
+        if path.name in NOT_REPORT or rel == REPRODUCIBILITY:
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for number, line in enumerate(lines, start=1):
+            for target in LINK.findall(line):
+                if re.match(r"^[a-z]+:", target):
+                    continue
+                if ARTIFACT_LINK.search(target):
+                    problems.append(
+                        Problem(
+                            rel,
+                            number,
+                            f"enlace a artefacto fuera del apéndice: {target}",
+                        )
+                    )
+    return problems
+
+
 def check_project_language(root: Path) -> list[Problem]:
     problems: list[Problem] = []
     for path in _chapters(root):
@@ -344,6 +371,7 @@ def run_checks(root: Path) -> list[Problem]:
         *check_figures(root),
         *check_backlog_codes(root),
         *check_project_language(root),
+        *check_artifact_links(root),
         *check_references_file(root),
     ]
 
