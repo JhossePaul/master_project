@@ -15,7 +15,7 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | **Clase del texto** | El sentimiento que expresa el texto de una reseña: `NEG` (negativo), `NEU` (neutro) o `POS` (positivo). `NO_EVALUABLE` marca el texto que no se puede juzgar. |
 | **Clasificación selectiva** | Clasificación con opción de abstenerse: el modelo solo decide cuando su confianza supera un umbral, y lo demás va a una persona. |
 | **Cláusula** | Fragmento de una reseña que expresa una sola idea. Es la unidad de los tópicos. |
-| **Cloud Run Job** | Tarea de GCP que corre un contenedor hasta terminar, sin servir peticiones. La ingesta, la sanitización y el *delta* son Jobs. |
+| **Cloud Run Job** | Tarea de GCP que corre un contenedor hasta terminar, sin servir peticiones. La sanitización, el *delta* y la carga histórica de reseñas son Jobs; la ingesta diaria es un servicio de Cloud Run. |
 | ***Cockpit*** | El tablero de agregados del portal: vistas diaria, de evolución, de tópicos, del *gap* en estrellas y por versión de la app. |
 | ***Confident learning*** | Familia de métodos que estima qué etiquetas observadas son erróneas a partir de las probabilidades de un modelo. |
 | **Corrección *forward* y *backward*** | Corrección de la pérdida con una matriz de transición entre la etiqueta verdadera y la observada: hacia adelante, se multiplican las probabilidades del modelo por la matriz; hacia atrás, se corrige la pérdida con su inversa. |
@@ -40,7 +40,7 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | **IAP** (*Identity-Aware Proxy*) | Servicio de GCP que exige identidad y rol antes de dejar pasar a una aplicación. |
 | **Incongruencia en los extremos** | Una reseña de 1 o 2 estrellas cuyo texto es positivo, o una de 4 o 5 estrellas cuyo texto es negativo. |
 | **Índice de Rand ajustado** (ARI) | Acuerdo entre dos particiones de los mismos elementos, corregido por el azar. Vale 1 si son idénticas y cerca de 0 si coinciden como al azar. Aquí mide la estabilidad de los tópicos entre semillas. |
-| ***Label Noise Bias*** | El sesgo que se introduce al tomar las estrellas como etiqueta del sentimiento del texto. |
+| ***Label Noise Bias*** | El sesgo que se introduce al tomar las estrellas como etiqueta del sentimiento del texto. Es el término paraguas del reporte; sus casos se nombran con la taxonomía de Abaiyan et al. (*Polite Inflator*, *Obligatory 5-Star*). |
 | ***Label smoothing*** | Técnica de entrenamiento que reparte una pequeña parte de la probabilidad de la etiqueta entre las demás clases. |
 | ***Lease*** | Reserva temporal de un trabajo por una sola ejecución; vence si la ejecución muere, para que otra pueda retomarlo. |
 | ***Ledger*** **de recibos** | Registro de cada lote procesado, que permite saber qué se cargó y repetir sin duplicar. |
@@ -51,11 +51,12 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | **MLOps** | La práctica de operar modelos de aprendizaje automático en producción: inferencia, monitoreo, ciclo de vida y documentación. |
 | **Modo ciego** | Revisión humana en la que no se muestra la predicción del modelo ni su explicación, para no anclar al revisor. |
 | **NPMI** | Información mutua puntual normalizada entre las palabras de un tópico: una medida de su coherencia. |
-| ***Obligatory 5-Star*** | Reseña con calificación alta y texto que contiene una queja concreta. |
+| ***Obligatory 5-Star*** | En la taxonomía de Abaiyan et al., reseña con 4 o 5 estrellas y texto neutro. En este corpus es poco frecuente, porque el texto neutro es cerca del 3 % de las reseñas. |
 | **Oclusión** | Explicación de una predicción que quita cada palabra del texto y mide cuánto cambia la probabilidad de la clase. |
 | **Oro** (*gold labels*) | Etiquetas humanas, anotadas a ciegas con una guía, que se usan para medir. Nunca se usan para entrenar. |
+| ***Polite Inflator*** | En la taxonomía de Abaiyan et al., reseña con estrellas altas y texto negativo: la queja va acompañada de una calificación generosa. Es uno de los casos de la dirección dominante del ruido en este corpus, en la que el texto es más negativo que las estrellas. |
 | **Plata** (*silver labels*) | Etiquetas de Gemini sobre una muestra grande del corpus, que se usan para entrenar. |
-| **PPI** (*prediction-powered inference*) | Inferencia que combina muchas predicciones de un modelo con pocas etiquetas humanas, y corrige el sesgo del modelo con la diferencia medida en las etiquetas humanas. Da intervalos de confianza válidos. PPI++ ajusta con los datos un peso λ sobre las predicciones, para no perder precisión cuando el modelo es malo ([diseño de calibración](../analytics/calibration/calibration_design.md)). |
+| **PPI** (*prediction-powered inference*) | Inferencia que combina muchas predicciones de un modelo con pocas etiquetas humanas, y corrige el sesgo del modelo con la diferencia medida en las etiquetas humanas. Da intervalos de confianza válidos. PPI++ ajusta con los datos un peso λ sobre las predicciones, para no perder precisión cuando el modelo es malo (sección 3.1.8). |
 | **Presupuesto de días marcados** | En la señal de incidentes, la fracción máxima de días en que se permite alertar; fija el umbral de cada banco. |
 | **Probabilidad de inclusión** (π) | La probabilidad que tenía una reseña de entrar a la muestra. Las estimaciones poblacionales ponderan cada reseña por 1/π. |
 | **PSI** (*population stability index*) | Medida de cuánto cambió una distribución discretizada entre dos periodos. |
@@ -73,7 +74,7 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | ***Temperature scaling*** | Calibración que divide los *logits* del modelo entre una temperatura T aprendida en datos de validación. No cambia la clase predicha. |
 | ***Test*** **de una sola evaluación** | La partición del oro que se reservó y se evaluó una sola vez, con la regla de decisión fijada antes de mirarla. |
 | **Tópico** | Grupo de cláusulas parecidas que encuentra BERTopic. Es la capa de detalle, curada, debajo de las familias. |
-| ***Vector scaling*** | Calibración que, en lugar de una sola temperatura, aprende un factor y un sesgo por clase sobre los *logits*. |
+| ***Vector scaling*** | Calibración que, además de la temperatura, aprende un sesgo por clase sobre los *logits*, de modo que puede cambiar la clase predicha. |
 | ***Voice of the customer*** | La opinión de los clientes en sus propias palabras, como fuente de información para la organización. |
 | **Workload Identity Federation** | Mecanismo que permite a la CI autenticarse en GCP sin llaves de larga duración. |
 | **z robusto** | Puntaje z calculado con la mediana y la desviación absoluta de la mediana (MAD) en lugar de la media y la desviación estándar, para que los picos pasados no inflen la referencia. |

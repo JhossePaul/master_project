@@ -183,4 +183,46 @@ Cada archivo lleva la fecha de corte y la consulta que lo produjo. Ningún archi
   * prosa menos telemétrica: fechas en palabras, sin claves de JSON ni nombres de artefactos en la prosa, párrafos que explican en lugar de encadenar cifras;
   * consistencia entre capítulos: la revisión de lo menos seguro va con la predicción a la vista y solo la muestra a ciegas vuelve al oro (como está desplegado); el κ de 0.68 es «sustancial»; el Banco Verde se separa del Azul, el Rojo y el Gris, no de todos; PPI usa unas 800 etiquetas evaluables del *dev* aleatorio; términos nuevos en el glosario (AURC, RCE, Cockpit, MLOps, AIOps, Delora); tablas 3.1 a 3.3 en orden de aparición;
   * `tools/check_thesis.py` ahora también rechaza enlaces y fuentes de figura en `docs/backlog/`, las palabras «épica» y «backlog» y «la/esta tesis».
+* **Segunda ronda: feedback de un revisor externo (Gemini), 2026-11-29.** Cada punto se verificó contra el repo antes de aplicarlo.
+  * **Decisiones del autor:**
+    * voz impersonal, con "el autor" solo donde importa quién anotó, decidió o aceptó un riesgo (quedan 27 menciones, todas de ese tipo);
+    * las anécdotas de depuración pasan al apéndice A, "Lecciones de la operación", y los capítulos solo enlazan informes técnicos;
+    * los enlaces a JSON y código pasan al apéndice B, "Reproducibilidad" (71 filas), y `check_thesis.py` los rechaza fuera de él;
+    * los artículos centrales se leyeron en su versión abierta (los 12 más Fort y Sagot; Landis y Koch no tiene versión abierta);
+    * los objetivos y las hipótesis H1–H4 se presentan como del planteamiento original; H2 y H4 dicen que se agregaron el 15 de octubre, antes del primer experimento;
+    * moneda en "USD" y comillas "";
+    * el tope sube a ~38 000 palabras de prosa (quedan ~38 200; ~41 700 contando tablas y fórmulas);
+    * `indice_detallado.md` se archiva (queda en git).
+  * **Taxonomía de Abaiyan et al.:** la lectura completa mostró que su *Obligatory 5-Star* es texto neutro con 4–5★ y que el texto negativo con estrellas altas es su *Polite Inflator*. El autor adoptó la taxonomía tal cual, con *Label Noise Bias* como paraguas. Las cifras por categoría salen de PPI con Gemini (informe de calibración, sección 3.3).
+  * **Correcciones de literatura:**
+    * Aralikatte et al. sí anotaron a ciegas y con guía (~20 %: 16.4 % de texto más negativo y 3.8 % más positivo);
+    * el 18.6 % de Abaiyan y el κ 0.459 de Molla se miden contra un modelo, no contra humanos;
+    * Gilardi trabajó con tuits y noticias y no reporta κ;
+    * Guo no estudió encoders ajustados.
+  * **Cifras corregidas:**
+    * PPI se estima sobre muestras de 99 018 y 99 789 filas ponderadas por 1/π, no sobre todo el corpus; solo el indicador mensual del portal usa todas las predicciones;
+    * PII: 16 datos en 15 filas;
+    * 2 607 115 elegibles con las reglas vigentes, frente al marco de 2 625 143 con las reglas previas;
+    * textos únicos: 1 383 138 limpios (EDA) y 1 429 675 sanitizados (*backfill*);
+    * el 60 287 se presenta en la metodología;
+    * el oro solo da 12.1 %, y el 12.5 % es de la segunda ronda;
+    * la ingesta diaria es un servicio de Cloud Run;
+    * *vector scaling* es una temperatura más un sesgo por clase;
+    * se quitó el costo del reentrenamiento (3.6 USD, "tres cuartas partes"), que no tiene fuente fuera del backlog.
+  * **Alcance:**
+    * la introducción crece a ~3 400 palabras, con objetivos, hipótesis y *Label Noise Bias* en el cuerpo;
+    * las conclusiones crecen a ~1 650 palabras y contrastan H1–H4;
+    * la metodología lleva seis ecuaciones, (3.1)–(3.6), revisadas contra el código;
+    * la discusión contrasta los resultados con la literatura;
+    * se cerraron las frases de obra en curso del capítulo 4, y cada sección del capítulo 4 abre con el requisito del capítulo 3 que resuelve.
+  * **Estilo:**
+    * se integraron los cierres "Cómo lo usa este reporte";
+    * quedan 2 usos de "no es X, sino Y";
+    * se quitaron los micro-títulos, los dos puntos encadenados y los coloquialismos;
+    * la metodología ya no adelanta hallazgos.
+  * **Rechazado o parcial:**
+    * no hay frecuencias propias de cada categoría de Abaiyan en el oro, porque sus conteos no están ponderados; se usan las de PPI;
+    * los anclajes y los nombres de archivo con "m4" siguen en las URL del apéndice B, porque renombrarlos toca fuera de `docs/thesis/`;
+    * no se renumeraron "Diagrama 3.1" ni las figuras 4.x;
+    * la extensión queda algo por encima del tope.
 * **Falta:** la revisión y reescritura del autor; la sección `/reporte` del portal (MDX, D3, `<Cite>`, `<Figure>`) con los agregados de BigQuery; el tag `tesis-v1` con su commit en `thesis.json`; que la Model Card y la Data Card enlacen los capítulos (paso 10).
