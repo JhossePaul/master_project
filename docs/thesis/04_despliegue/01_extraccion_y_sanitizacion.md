@@ -1,12 +1,10 @@
-# 4. Despliegue y operativización
+# 4.1 Sistema de extracción y sanitización
 
-El capítulo 3 respondió qué medir y con qué modelo; este capítulo cuenta cómo esa medición se vuelve un sistema que corre cada día sin intervención. La sección 4.1 describe el camino del origen público de las reseñas a la tabla de reseñas sanitizadas (el TDS). La sección 4.2 describe la operación del modelo: inferencia, monitoreo, ciclo de vida, revisión humana y portal. Todo corre en Google Cloud Platform (GCP), en un ambiente de desarrollo (*dev*), y las cifras de operación son las observadas hasta el 28 de noviembre de 2026, la fecha de corte del reporte. Las incidencias de la puesta en marcha y lo que cambiaron en el diseño se cuentan en el [apéndice A](../apendices/a_lecciones_operacion.md); el código y la configuración de cada componente se listan en el [apéndice B](../apendices/b_reproducibilidad.md).
+El capítulo 3 respondió qué medir y con qué modelo; el capítulo 4 cuenta cómo esa medición se vuelve un sistema que corre cada día sin intervención. Esta sección describe el camino del origen público de las reseñas a la tabla de reseñas sanitizadas (el TDS). La sección 4.2 describe la operación del modelo: inferencia, monitoreo, ciclo de vida, revisión humana y portal. Todo corre en Google Cloud Platform (GCP), en un ambiente de desarrollo (*dev*), y las cifras de operación son las observadas hasta el 28 de noviembre de 2026, la fecha de corte del reporte, salvo la actualización señalada en la sección 4.2.4. Las incidencias de la puesta en marcha y lo que cambiaron en el diseño se cuentan en el [apéndice A](../apendices/a_lecciones_operacion.md); el código y la configuración de cada componente se listan en el [apéndice B](../apendices/b_reproducibilidad.md).
 
-## 4.1 Sistema de extracción y sanitización
+## 4.1.1 Requisitos
 
-### 4.1.1 Requisitos
-
-El corpus de la sección 3.1.2 tenía que estar completo por banco, sin duplicados, sin datos personales detectables y al día, porque las series mensuales de la deriva (sección 3.1.10) y los temas por día (sección 3.2.10) se leen sobre el mismo TDS. La extracción se diseñó antes de que existiera un modelo, con cuatro requisitos que se derivan de esa exigencia y que condicionaron las decisiones posteriores.
+El corpus de la sección 3.1.2 tenía que estar completo por banco, sin duplicados, sin datos personales detectables y al día, porque las series mensuales de la deriva (sección 3.1.10) y los temas por día (sección 3.1.11) se leen sobre el mismo TDS. La extracción se diseñó antes de que existiera un modelo, con cuatro requisitos que se derivan de esa exigencia y que condicionaron las decisiones posteriores.
 
 1. **Reanudable.** Una carga de unos dos millones y medio de reseñas no cabe en una ejecución de un servicio *serverless*, con topes de tiempo, solicitudes y memoria. Cada ejecución debía poder detenerse en cualquier punto y la siguiente continuar donde quedó.
 2. **Idempotente.** Repetir una ejecución, recibir dos veces un mensaje o releer una página no debía duplicar filas. En un sistema distribuido los reintentos son la norma, así que la corrección no podía depender de que cada paso ocurriera una sola vez.
@@ -52,7 +50,7 @@ flowchart LR
 *Cómo leerla:* la ingesta deja cada página en tres lugares (la captura en GCS, los mensajes en Pub/Sub y su estado) antes de avanzar; la sanitización lee de Pub/Sub cada día, o de las capturas en el histórico, y es la única que escribe en el TDS.
 *Fuente:* [despliegue, despliegue por fases](../../operations/deployment.md#despliegue-por-fases), [contrato de ingesta](../../contracts/ingestion_v2.md) y [plan de la carga histórica, idea del plan](../../operations/full_backfill.md#idea-del-plan); artefactos en el [apéndice B](../apendices/b_reproducibilidad.md).
 
-### 4.1.2 Ingesta desde Google Play
+## 4.1.2 Ingesta desde Google Play
 
 La sección 3.1.2 da por hecho que cada banco se recorrió hasta agotar el cursor de la tienda, y la sección 3.1.10 necesita meses completos por banco. La ingesta resuelve esas dos exigencias: un recorrido exhaustivo del pasado y una lectura diaria que no deja huecos.
 
@@ -70,7 +68,7 @@ El 15 de octubre de 2026 los cinco bancos agotaron el cursor, con 2 647 400 rese
 
 Al día siguiente la sanitización cargó 2 649 047 filas únicas, de 2011 al 14 de octubre de 2026 (la tabla 1.1 da el conteo por banco); solo se descartaron 100 filas (0.004 %), todas sin texto ([plan de la carga histórica, resultado de la carga](../../operations/full_backfill.md#resultado-de-la-carga-al-tds-2026-10-16)). En los dos días siguientes las corridas incrementales tardaron segundos y el TDS creció sin duplicados. La reseña más reciente llega siempre con unas 24 horas de retraso, un patrón estable que apunta al origen y cuya causa no se demostró ([despliegue, operación diaria](../../operations/deployment.md#validación-de-la-operación-diaria-2026-10-18)).
 
-### 4.1.3 Sanitización
+## 4.1.3 Sanitización
 
 Según la sección 3.1.2, los modelos, Gemini y el anotador leen solo el texto sanitizado, y la sección 3.1.5 envía ese texto a Gemini para construir la plata. La sanitización tenía que quitar los datos personales detectables antes de que cualquier componente leyera una reseña, y declarar lo que no puede detectar.
 
@@ -88,7 +86,7 @@ Para saber si cada página publicada llegó completa al TDS, la ruta diaria escr
 
 La solución fue una segunda ruta para el histórico, el *replay* rápido, con el mismo resultado en BigQuery. Lee las capturas de GCS en vez de Pub/Sub, escribe un solo cierre por página (el primero gana) y aplica una fusión por cada 10 000 filas, aproximadamente. Las escrituras en GCS bajan de unos 4 millones a unas 4 000, y el ritmo subió a entre 351 y 573 mensajes por segundo en la carga, con lo que el cuello de botella pasó a ser la ingesta ([plan de la carga histórica, qué se sabe y qué no](../../operations/full_backfill.md#qué-se-sabe-y-qué-no)). La ruta diaria conserva el recibo por evento, porque con cientos de reseñas la trazabilidad fina vale más que el ahorro.
 
-### 4.1.4 Infraestructura como código y CI
+## 4.1.4 Infraestructura como código y CI
 
 Las cifras del capítulo 3 se calcularon sobre una copia fija del TDS, y cada una tiene que poder rastrearse hasta el código que produjo sus datos. Ese requisito de reproducibilidad pide que la infraestructura esté declarada, versionada y desplegada sin pasos manuales.
 
@@ -98,7 +96,7 @@ Tres decisiones responden a problemas concretos. El estado de Pulumi se guarda e
 
 La integración continua aplica unas *quality gates* a cada solicitud de integración hacia la rama principal: Ruff (estilo y formato), Pyrefly (tipos), Bandit (seguridad), pytest de cada paquete con cobertura mínima de 85 % (80 % en la infraestructura), la construcción y una prueba de humo de cada imagen y, para el portal, sus pruebas y su compilación ([despliegue, verificación local](../../operations/deployment.md#verificación-local)). Las pruebas de la infraestructura usan *mocks* de Pulumi, que verifican la estructura pero no los permisos efectivos, las cuotas ni el comportamiento del proveedor. Las imágenes las construye Cloud Build al integrar en la rama principal, autenticado con Workload Identity Federation (sin llaves JSON) y restringido a esa rama. Como no hay disparador en las solicitudes de integración, las credenciales no llegan a código sin revisar ([despliegue, imágenes con Cloud Build](../../operations/deployment.md#imágenes-con-cloud-build)).
 
-### 4.1.5 Lo aprendido en la puesta en marcha
+## 4.1.5 Lo aprendido en la puesta en marcha
 
 Los requisitos de la sección 4.1.1 se pusieron a prueba en la carga histórica, entre el 15 y el 16 de octubre de 2026, que dejó cinco incidentes ([plan de la carga histórica, incidentes](../../operations/full_backfill.md#incidentes-de-la-puesta-en-marcha-resumen)). El [apéndice A](../apendices/a_lecciones_operacion.md) cuenta cada uno con su fecha; aquí queda lo que cambió en el diseño.
 

@@ -17,8 +17,8 @@ determinista, incremental y sin romper contratos entre componentes.
 * `epic_5.md` a `epic_8.md`: el detalle de las épicas que todavía se consultan.
   EPIC-5 es experimentación (su evidencia vive en
   [`docs/analytics/`](../analytics/README.md)) y guarda el registro de
-  decisiones; EPIC-6 la despliega; EPIC-7 lleva lo que falta del portal y la
-  tesis, con un archivo por paso pendiente en `epic_7/`; EPIC-8 es la lista de
+  decisiones; EPIC-6 la despliega; EPIC-7 lleva lo que falta del portal,
+  con un archivo por paso pendiente en `epic_7/`; EPIC-8 es la lista de
   deudas.
 * **Recorte del 2026-11-28:** se quitaron los archivos de lo ya implementado
   (`epic_1.md` a `epic_4.md`, los pasos 0 a 9 de `epic_7/`, su anexo y el
@@ -69,5 +69,5 @@ Las épicas tienen dependencias técnicas estrictas. **No inicies una épica sin
 1. a 4. EPIC-1 a EPIC-4 (contratos y CI/CD, infraestructura con Pulumi, ingesta y sanitización): cerradas; su resumen está en [`epics.md`](epics.md#cierre-de-las-épicas-1-a-4).
 5. `epic_5.md` (Planteamiento analítico y experimentación: EDA, etiquetado oro/plata, competencia de modelos, tópicos, calibración y registro de decisión).
 6. `epic_6.md` (Despliegue del core analítico: contratos de predicción, tablas de salida y curaduría, servicio de inferencia y monitoreo). Empieza al aprobarse el registro de decisión de EPIC-5 (5.8).
-7. `epic_7.md` (API Backend en FastAPI, Búsqueda Vectorial, Explicabilidad, Portal React HITL y Gobernanza). Funcional desde el 2026-10-26; lo que falta (gobernanza, cierre y tesis) está en [`epic_7/`](epic_7/README.md).
+7. `epic_7.md` (API Backend en FastAPI, Búsqueda Vectorial, Explicabilidad, Portal React HITL y Gobernanza). Funcional desde el 2026-10-26; lo que falta (el cierre y la versión 1 del reporte) está en [`epic_7/`](epic_7/README.md).
 8. `epic_8.md` (Pendientes técnicos que no bloquean: respaldo en GCS de los insumos locales y otras deudas).

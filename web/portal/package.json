@@ -32,7 +32,7 @@
     "d3-time-format": "^4.1.0",
     "date-fns": "^4.4.0",
     "dygraphs": "^2.2.2",
-    "katex": "0.19.1",
+    "katex": "0.16.47",
     "lucide-react": "^1.61.0",
     "mermaid": "12.3.0",
     "openapi-fetch": "^0.17.0",

@@ -1,11 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import registry from "@thesis/figuras.json";
+import katex from "katex";
 import { vi } from "vitest";
 import { axe } from "vitest-axe";
 import { renderApp } from "@/test/render";
 import { CHAPTERS, chapterBySlug } from "./content";
 import { FIGURES } from "./figures";
 import { resolveLink, splitBlocks } from "./parse";
+import { ReportMarkdown } from "./ReportMarkdown";
 
 vi.mock("@/charts/useChartSize", () => ({
   useChartSize: () => ({ width: 640, height: 320 }),
@@ -24,6 +26,37 @@ describe("contenido del reporte", () => {
     expect(CHAPTERS[0]?.slug).toBe("");
     for (const c of CHAPTERS) expect(c.title.length).toBeGreaterThan(3);
     expect(chapterBySlug("metodologia")?.title).toBe("3.1 Metodología");
+  });
+
+  it("cada página empieza con su único título de nivel 1", () => {
+    for (const c of CHAPTERS) {
+      expect(c.headings[0]?.level, c.file).toBe(1);
+      expect(
+        c.headings.filter((h) => h.level === 1),
+        c.file,
+      ).toHaveLength(1);
+    }
+  });
+
+  it("cada ecuación en bloque lleva un número, sin saltos", () => {
+    const text = chapterBySlug("metodologia")?.markdown ?? "";
+    const blocks = [...text.matchAll(/^\$\$\n([\s\S]*?)\n\$\$$/gm)];
+    const tags = blocks.map((b) => /\\tag\{([\d.]+)\}/.exec(b[1] ?? "")?.[1]);
+    expect(tags.length).toBeGreaterThan(0);
+    expect(tags).toEqual(tags.map((_, i) => `3.${i + 1}`));
+  });
+
+  it("el CSS de KaTeX corresponde a la versión que genera el HTML", () => {
+    const { container } = render(
+      <ReportMarkdown markdown="$x_i$" fromFile="x.md" />,
+    );
+    // El CSS sale del paquete `katex`; rehype-katex puede traer otra versión.
+    const reference = document.createElement("div");
+    reference.innerHTML = katex.renderToString("x_i");
+    const subscript = (root: Element) =>
+      root.querySelector(".reset-size6.size3")?.className;
+    expect(subscript(container)).toBeTruthy();
+    expect(subscript(container)).toBe(subscript(reference));
   });
 
   it("cada marca de figura del texto está en el registro, con número y fuente", () => {

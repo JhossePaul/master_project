@@ -168,6 +168,13 @@ calidad, la petición de reentrenar tampoco le habría llegado.
    su nota.
 4. Revisar la bandeja de alertas cada lunes, después del monitor.
 
+**Seguimiento (2026-11-30).** El despliegue del 2026-11-29 probablemente
+restauró la cuenta anterior, porque el valor nuevo no estaba en git. El correo
+se fijó otra vez el 2026-11-30 y se aplica con el siguiente despliegue; falta
+comprobar que llega una alerta (acción 2). El autor decidió que las 5 alertas no
+requieren acción, porque no son fallas del modelo; siguen abiertas en el portal.
+La calificación no cambia mientras el autor no confirme el correo.
+
 **Cuándo se recalifica:** con las tres primeras hechas y la revisión semanal en
 marcha, se vuelve a calificar la ocurrencia. Los avisos de fallos de los Jobs
 quedan como mejora.

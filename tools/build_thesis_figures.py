@@ -408,7 +408,7 @@ def fig3_09() -> tuple[list[str], Json]:
     rows.sort(key=lambda r: -r["prevalencia"])
     flags = [
         {
-            "familia": "Marca de actualización (u)",
+            "familia": "Marca de actualización",
             "codigo": "u",
             "prevalencia": _r(pop["actualizacion_u"]["p"]),
             "prevalencia_ic": [_r(v) for v in pop["actualizacion_u"]["ic95"]],
@@ -417,7 +417,7 @@ def fig3_09() -> tuple[list[str], Json]:
             "kappa_ic": None,
         },
         {
-            "familia": "Marca de seguridad (s)",
+            "familia": "Marca de seguridad",
             "codigo": "s",
             "prevalencia": _r(pop["seguridad_s"]["p"]),
             "prevalencia_ic": [_r(v) for v in pop["seguridad_s"]["ic95"]],

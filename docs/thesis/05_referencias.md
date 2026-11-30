@@ -2,8 +2,6 @@
 
 <!-- Generado por tools/check_thesis.py --write-references desde references.json; no se edita a mano. -->
 
-Formato APA 7. Solo entradas verificadas en la fuente primaria (ver `references.json` y `docs/governance/references.md`).
-
 <a id="abaiyan2026"></a>
 
 Abaiyan, R., Sutharsan, R., Amantha, K., Krishnathas, A., Rauff, A., Sriyathurshan, K., Narasinghe, P., Munasinghe, N., De Silva, N. y Wickramanayake, S. (2026). Fault of our stars: Behavioral drivers of rating–sentiment incongruence. En *2026 Moratuwa Engineering Research Conference (MERCon)* (pp. 443–448). IEEE. https://doi.org/10.1109/MERCon71835.2026.11691426

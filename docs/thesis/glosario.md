@@ -29,7 +29,7 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | **Destilación** | Entrenar un modelo pequeño (el alumno) con las salidas de uno más grande (el maestro). Aquí, RoBERTuito aprende de las etiquetas de Gemini. |
 | ***Dev*** **aleatorio y** ***dev*** **dirigido** | Las dos particiones de desarrollo del oro: la aleatoria, que representa al corpus y sirve para comparar modelos y fijar umbrales, y la dirigida, que sobrerrepresenta casos difíciles y nunca se usa para cifras poblacionales. |
 | ***Drift*** (deriva) | Cambio en la distribución de los datos de entrada o de las predicciones respecto de un periodo de referencia. |
-| **ECE** (*expected calibration error*) | Diferencia media, ponderada por el número de casos, entre la confianza del modelo y su exactitud en intervalos de confianza. Un modelo calibrado tiene un ECE cercano a 0. |
+| **ECE** (*expected calibration error*) | Diferencia media, ponderada por el número de casos, entre la confianza del modelo y su exactitud, en grupos de predicciones con una confianza parecida. Un modelo calibrado tiene un ECE cercano a 0. |
 | **Efecto de diseño de Kish** | Cuánto crece la varianza de una estimación por usar pesos desiguales en la muestra, respecto de una muestra aleatoria simple del mismo tamaño. |
 | **Elegibilidad** | Reglas deterministas que dicen, por tarea, si una reseña entra al modelo, se resuelve con el léxico o se excluye, siempre con un código de motivo. |
 | ***Fail-closed*** | Comportamiento que, ante un error, niega en lugar de permitir (por ejemplo, un permiso que no se puede comprobar). |
@@ -37,6 +37,7 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | ***Free tier*** | La cuota gratuita de los servicios de GCP, dentro de la cual se diseñó el sistema. |
 | **HITL** (*human in the loop*) | Revisión humana dentro del flujo: la persona revisa las predicciones menos seguras y sus decisiones vuelven al sistema. |
 | **IAP** (*Identity-Aware Proxy*) | Servicio de GCP que exige identidad y rol antes de dejar pasar a una aplicación. |
+| **IC** | Intervalo de confianza. En este reporte es del 95 %, salvo donde se indica otro nivel. |
 | **Incongruencia en los extremos** | Una reseña de 1 o 2 estrellas cuyo texto es positivo, o una de 4 o 5 estrellas cuyo texto es negativo. |
 | **Índice de Rand ajustado** (ARI) | Acuerdo entre dos particiones de los mismos elementos, corregido por el azar. Vale 1 si son idénticas y cerca de 0 si coinciden como al azar. Aquí mide la estabilidad de los tópicos entre semillas. |
 | **κ de Cohen** | Acuerdo entre dos clasificaciones, corregido por el acuerdo esperado al azar. Vale 1 con acuerdo perfecto y 0 con acuerdo de azar. |
@@ -47,7 +48,7 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | **Léxico determinista** | Lista de 151 formas de una sola palabra, con su clase, que resuelve las reseñas de una palabra sin modelo. |
 | **LLM** (*large language model*) | Modelo de lenguaje grande. Aquí, Gemini Flash en Vertex AI. |
 | **LoRA** (*low-rank adaptation*) | Ajuste de un modelo preentrenado que aprende solo matrices de rango bajo sobre los pesos congelados. |
-| **Marca `u` y marca `s`** | Marcas ortogonales a las familias: `u` dice que la queja se refiere a una actualización de la app y `s`, a la seguridad o la privacidad. |
+| **Marcas de actualización y de seguridad** | Marcas independientes de las familias: la primera dice que la queja se refiere a una actualización de la app y la segunda, a la seguridad o la privacidad. |
 | **MLOps** | La práctica de operar modelos de aprendizaje automático en producción: inferencia, monitoreo, ciclo de vida y documentación. |
 | **Modo ciego** | Revisión humana en la que no se muestra la predicción del modelo ni su explicación, para no anclar al revisor. |
 | **NPMI** | Información mutua puntual normalizada entre las palabras de un tópico: una medida de su coherencia. |
@@ -73,6 +74,7 @@ Cada término se define una vez. Los términos técnicos que no tienen traducci�
 | **TDS** (*trusted data source*) | La tabla de BigQuery con las reseñas sanitizadas, que es la fuente de todo el análisis. |
 | ***Temperature scaling*** | Calibración que divide los *logits* del modelo entre una temperatura T aprendida en datos de validación. No cambia la clase predicha. |
 | ***Test*** **de una sola evaluación** | La partición del oro que se reservó y se evaluó una sola vez, con la regla de decisión fijada antes de mirarla. |
+| **TF-IDF** | Representación de un texto que da más peso a las palabras frecuentes en él y poco comunes en el resto de los textos. |
 | **Tópico** | Grupo de cláusulas parecidas que encuentra BERTopic. Es la capa de detalle, curada, debajo de las familias. |
 | ***Vector scaling*** | En Guo et al., calibración que aprende un factor de escala y un sesgo por clase sobre los *logits* ($w_k z_k + b_k$). Aquí se usó una variante restringida, con una sola temperatura más un sesgo por clase; a diferencia del *temperature scaling*, puede cambiar la clase predicha. |
 | ***Voice of the customer*** | La opinión de los clientes en sus propias palabras, como fuente de información para la organización. |

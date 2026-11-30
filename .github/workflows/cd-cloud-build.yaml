@@ -10,6 +10,9 @@ on:
       - services/**
       - packages/**
       - web/**
+      # /reporte y /gobernanza se leen de aquí al construir la imagen.
+      - docs/thesis/**
+      - docs/governance/**
       - pyproject.toml
       - uv.lock
       - cloudbuild.yaml

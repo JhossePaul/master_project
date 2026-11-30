@@ -74,12 +74,12 @@ export const CHAPTER_SPECS: ChapterSpec[] = [
   {
     slug: "extraccion-y-sanitizacion",
     file: "04_despliegue/01_extraccion_y_sanitizacion.md",
-    part: "4. Despliegue",
+    part: "4. Despliegue y operativización",
   },
   {
     slug: "mlops-y-aiops",
     file: "04_despliegue/02_mlops_y_aiops.md",
-    part: "4. Despliegue",
+    part: "4. Despliegue y operativización",
   },
   { slug: "referencias", file: "05_referencias.md", part: "5" },
   {
