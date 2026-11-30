@@ -640,8 +640,10 @@ def test_bad_kernel_output_fails(setup: dict, problem: str) -> None:
     assert (
         row.status.value == "failed" and "model_versions" not in writer.tables
     )
-    # Entre descargar y registrar el kernel ya terminó: se limpia.
-    assert kaggle.deleted == [DATASET]
+    # Con la salida de otra corrida, el kernel de esta puede seguir vivo; con
+    # la suya incompleta, ya terminó y se limpia.
+    expected = [] if problem == "other_run" else [DATASET]
+    assert kaggle.deleted == expected
 
 
 def test_recent_silver_stops_at_its_cap(

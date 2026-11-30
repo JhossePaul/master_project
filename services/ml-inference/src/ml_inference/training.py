@@ -635,6 +635,9 @@ class Training:
             raise TrainingError("the kernel output is incomplete")
         self.history = json.loads(log_file.read_text())
         if self.history.get("run") != self.run:
+            # El estado era de la versión anterior: el kernel de esta corrida
+            # puede seguir vivo.
+            self.kernel_state = KernelState.UNKNOWN
             raise TrainingError("the kernel output belongs to another run")
         table = pq.read_table(preds).to_pydict()
         self.dev_proba = {

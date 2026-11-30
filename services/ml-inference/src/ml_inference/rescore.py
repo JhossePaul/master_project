@@ -388,7 +388,10 @@ def wait_for(
         current = status()
         if DONE in current or current == "ready":
             return
-        if any(word in current for word in FAILED):
+        # Con la cancelación pedida el kernel todavía puede estar corriendo;
+        # termina cuando Kaggle la confirma.
+        stopping = "cancel" in current and "request" in current
+        if not stopping and any(word in current for word in FAILED):
             raise KernelFailed(f"Kaggle {what} ended with {current}")
         if clock() - start > timeout_sec:
             raise KernelTimeout(f"Kaggle {what} timed out ({current})")
@@ -644,6 +647,9 @@ class Rescoring:
         if not log_file.exists() or not self.preds_path.exists():
             raise KernelFailed("the kernel output is incomplete")
         if json.loads(log_file.read_text())["run"] != self.run:
+            # El estado era de la versión anterior: el kernel de esta corrida
+            # puede seguir vivo.
+            self.kernel_state = KernelState.UNKNOWN
             raise KernelFailed("the kernel output belongs to another run")
         self.storage.bucket(self.bucket).blob(
             f"{self.prefix}preds.parquet"

@@ -533,7 +533,29 @@ def test_output_of_another_run_is_rejected(setup: dict) -> None:
     bq = BigQuery()
     row, _ = run(make(setup, kaggle, bq))
     assert row.status.value == "failed" and not bq.sql("MERGE")
-    assert kaggle.deleted == [DATASET] and not texts_left(setup)
+    # El estado era de otra versión: el kernel de esta puede seguir vivo.
+    assert kaggle.deleted == [] and texts_left(setup)
+
+
+def test_requested_cancellation_is_not_the_end_of_the_kernel(
+    setup: dict,
+) -> None:
+    pending = Kaggle(["kernelworkerstatus.cancel_requested"])
+    row, _ = run(make(setup, pending), 100)
+    assert row.status.value == "failed"
+    assert pending.deleted == [] and texts_left(setup)
+
+
+def test_acknowledged_cancellation_ends_the_kernel(setup: dict) -> None:
+    done = Kaggle(
+        [
+            "kernelworkerstatus.cancel_requested",
+            "kernelworkerstatus.cancel_acknowledged",
+        ]
+    )
+    row, _ = run(make(setup, done))
+    assert row.status.value == "failed"
+    assert done.deleted == [DATASET] and not texts_left(setup)
 
 
 def test_incomplete_kernel_output_fails(setup: dict) -> None:
