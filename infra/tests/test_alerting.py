@@ -12,6 +12,14 @@ _PROJECT = "test-voc-project"
 _CHANNEL = f"projects/{_PROJECT}/notificationChannels/voc-alerts-email"
 
 
+_TOPIC_POLICIES = ("voc-drift-email-policy", "voc-model-quality-email-policy")
+_FAILURE_POLICIES = (
+    "voc-job-failed-email-policy",
+    "voc-ingestion-5xx-email-policy",
+    "voc-dead-letter-email-policy",
+)
+
+
 def _deploy(email: str | None) -> None:
     @pulumi.runtime.test
     def deploy() -> None:
@@ -51,12 +59,10 @@ def test_email_channel_watches_both_alert_topics(
     }
 
     policies = _states(pulumi_mocks, "gcp:monitoring/alertPolicy:AlertPolicy")
-    assert set(policies) == {
-        "voc-drift-email-policy",
-        "voc-model-quality-email-policy",
-    }
+    assert set(policies) == {*_TOPIC_POLICIES, *_FAILURE_POLICIES}
     watched = {}
-    for name, policy in policies.items():
+    for name in _TOPIC_POLICIES:
+        policy = policies[name]
         assert policy["notificationChannels"] == [_CHANNEL]
         assert policy["alertStrategy"] == {"autoClose": "1800s"}
         (condition,) = policy["conditions"]
@@ -92,6 +98,64 @@ def test_email_channel_watches_both_alert_topics(
     )
     for name in ("voc-alerts-email", *policies):
         assert api in pulumi_mocks.dependencies[name]
+
+
+def test_failure_policies_filter_one_metric_and_group_jobs(
+    pulumi_mocks: InfrastructureMonitor,
+) -> None:
+    _deploy("avisos@example.com")
+    policies = _states(pulumi_mocks, "gcp:monitoring/alertPolicy:AlertPolicy")
+    expected = {
+        "voc-job-failed-email-policy": (
+            "cloud_run_job",
+            "run.googleapis.com/job/completed_execution_count",
+            'metric.labels.result = "failed"',
+        ),
+        "voc-ingestion-5xx-email-policy": (
+            "cloud_run_revision",
+            "run.googleapis.com/request_count",
+            'resource.labels.service_name = "voc-ingestion-worker"',
+        ),
+        "voc-dead-letter-email-policy": (
+            "pubsub_subscription",
+            "pubsub.googleapis.com/subscription/dead_letter_message_count",
+            'resource.labels.subscription_id = "voc-raw-reviews-sub"',
+        ),
+    }
+    for name, (resource, metric, detail) in expected.items():
+        policy = policies[name]
+        assert policy["notificationChannels"] == [_CHANNEL]
+        assert policy["alertStrategy"] == {"autoClose": "1800s"}
+        (condition,) = policy["conditions"]
+        threshold = condition["conditionThreshold"]
+        flt = threshold["filter"]
+        # Una sola métrica y un solo tipo de recurso por condición.
+        assert flt.count("metric.type") == 1
+        assert flt.count("resource.type") == 1
+        assert f'resource.type = "{resource}"' in flt
+        assert f'metric.type = "{metric}"' in flt
+        assert detail in flt
+        assert threshold["comparison"] == "COMPARISON_GT"
+        assert threshold["thresholdValue"] == 0
+        assert threshold["duration"] == "0s"
+        (aggregation,) = threshold["aggregations"]
+        assert aggregation["perSeriesAligner"] == "ALIGN_SUM"
+        assert aggregation["alignmentPeriod"] == "300s"
+        doc = policy["documentation"]
+        assert doc["mimeType"] == "text/markdown"
+        assert "gcloud logging read" in doc["content"]
+        # Solo lectura: nada que reintente o reenvíe por su cuenta.
+        for forbidden in ("execute", "publish", "pull"):
+            assert forbidden not in doc["content"]
+    job = policies["voc-job-failed-email-policy"]
+    (job_aggregation,) = job["conditions"][0]["conditionThreshold"][
+        "aggregations"
+    ]
+    assert job_aggregation["groupByFields"] == ["resource.label.job_name"]
+    assert job_aggregation["crossSeriesReducer"] == "REDUCE_SUM"
+    assert "job_name" in job["documentation"]["content"]
+    dead = policies["voc-dead-letter-email-policy"]["documentation"]
+    assert "antes de reintentar" in dead["content"]
 
 
 def test_without_email_there_is_no_channel(
