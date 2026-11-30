@@ -347,7 +347,7 @@ const COPY: Record<Action, ActionCopy> = {
     label: "Reentrenar",
     title: "Reentrenar el modelo",
     description:
-      "Entrena una candidata nueva en Kaggle desde el modelo base. Cuesta unos $1 de Gemini (tope $2) y el texto sale a Kaggle. No la promueve.",
+      "Entrena una candidata nueva en Kaggle desde el modelo base. Cuesta unos $1 de Gemini ($2 desde 2027; tope $3) y el texto sale a Kaggle. No la promueve.",
     variant: "primary",
   },
   rescore: {

@@ -443,7 +443,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             run_aspects_backfill,
         )
 
-        estimate(settings, bigquery)
+        estimate(settings, bigquery, now)
         if not args.approve:
             return 0
         from voc_nlp.aspects import make_client

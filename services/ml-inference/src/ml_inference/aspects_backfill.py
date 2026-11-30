@@ -85,7 +85,9 @@ class Estimate:
     usd: float
 
 
-def estimate(settings: InferenceSettings, bigquery: Any) -> Estimate:
+def estimate(
+    settings: InferenceSettings, bigquery: Any, now: datetime
+) -> Estimate:
     """Textos pendientes y costo estimado; no llama a Gemini."""
     from voc_nlp.aspects import PROMPT_VERSION
 
@@ -93,9 +95,8 @@ def estimate(settings: InferenceSettings, bigquery: Any) -> Estimate:
     texts = int(
         query_rows(bigquery, sql, {"prompt": PROMPT_VERSION})[0]["texts"]
     )
-    found = Estimate(
-        PROMPT_VERSION, texts, texts / 1000 * settings.gemini_usd_per_1000
-    )
+    per_1000 = settings.gemini_estimate(settings.gemini_usd_per_1000, now)
+    found = Estimate(PROMPT_VERSION, texts, texts / 1000 * per_1000)
     log.info(
         "aspects-backfill: %d textos sin familias de %s, costo estimado "
         "$%.2f; para etiquetarlos: --approve --max-usd <tope>",
@@ -123,10 +124,11 @@ def run_aspects_backfill(
     run_id = run_id or f"aspects-backfill-{now:%Y%m%dT%H%M%S}"
     writer = StagingMergeWriter(bigquery, settings.dataset)
     sql = render(PAGE_SQL, ds=settings.dataset, tds=settings.tds_table)
-    usage = settings.gemini_usage()
+    usage = settings.gemini_usage(now)
     prompt = gemini.load_prompt()
     size = settings.aspects_batch_size
-    batch_usd = size / 1000 * settings.gemini_usd_per_1000
+    per_1000 = settings.gemini_estimate(settings.gemini_usd_per_1000, now)
+    batch_usd = size / 1000 * per_1000
     reviews = texts = batches = 0
     status = RunStatus.FAILED
     capped = False

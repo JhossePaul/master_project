@@ -61,7 +61,7 @@ def _corpus(world: Any) -> None:
 
 def test_without_approval_it_only_estimates(world: Any) -> None:
     _corpus(world)
-    found = estimate(world.settings, world.bq)
+    found = estimate(world.settings, world.bq, NOW)
     assert (found.prompt_version, found.texts) == ("aspects_v2_1", 3)
     assert found.usd == pytest.approx(3 / 1000 * 0.092)
     assert world.gemini.calls == 0
@@ -112,7 +112,7 @@ def test_stops_at_the_cap_and_a_second_run_resumes(world: Any) -> None:
         settings, world.bq, world.gemini, 1.0, NOW + timedelta(hours=1)
     )
     assert second.texts == 1 and not set(world.gemini.sent) & labeled
-    assert estimate(settings, world.bq).texts == 0
+    assert estimate(settings, world.bq, NOW).texts == 0
 
 
 def test_cap_must_be_positive(world: Any) -> None:

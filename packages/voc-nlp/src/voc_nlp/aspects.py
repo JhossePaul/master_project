@@ -34,7 +34,8 @@ MAX_TEXT_CHARS: Final = 2000
 MAX_ATTEMPTS: Final = 3
 # USD por millón de tokens al medir los experimentos (precio introductorio,
 # vigente hasta el 2026-12-31); los *thoughts* se cobran como salida. En
-# producción el precio llega de la configuración (``Usage(price_in=...)``).
+# producción el precio vigente llega de la configuración
+# (``Usage(price_in=...)``).
 PRICE_IN: Final = 0.75
 PRICE_OUT: Final = 3.75
 
