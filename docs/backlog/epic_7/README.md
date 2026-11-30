@@ -1,13 +1,12 @@
 # EPIC-7: pasos pendientes
 
-> **Estado (2026-11-28):** el portal está funcional y desplegado; los pasos 0 a 9 se quitaron de esta carpeta al terminarse (siguen en el historial de git, último commit con ellos: `5fbff2c`). El resumen de la épica está en [`../epic_7.md`](../epic_7.md).
+> **Estado (2026-11-30):** el portal está funcional y desplegado, y solo queda el paso 11. Los pasos terminados se quitaron de esta carpeta y siguen en el historial de git (0 a 9 en `5fbff2c`; el 12, en `029f204`). El resumen de la épica está en [`../epic_7.md`](../epic_7.md).
 
 | Paso | Archivo | Feature | Prioridad |
 | :-: | :--- | :--- | :--- |
-| 11 | [`11_cierre_y_pruebas.md`](11_cierre_y_pruebas.md) | 7.12 Revisión de seguridad, costo y cierre | Después del 10 |
-| 12 | [`12_reporte_tesis.md`](12_reporte_tesis.md) | 7.4 Reporte de la tesis | Borrador terminado (2026-11-29); falta la revisión del autor |
+| 11 | [`11_cierre_y_pruebas.md`](11_cierre_y_pruebas.md) | 7.12 Revisión de seguridad, costo y cierre | Pendiente |
 
-El paso 10 (gobernanza) se terminó el 2026-11-29 y se quitó de la carpeta; su resumen está en `epic_7.md`.
+Los pasos 10 (gobernanza) y 12 (reporte) se resumen en `epic_7.md`; del 12 solo falta que el autor publique la versión 1.
 
 ## Protocolo
 

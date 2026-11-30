@@ -1,6 +1,6 @@
 # Model Card: RoBERTuito ajustado con la plata de Gemini para el sentimiento de reseñas bancarias
 
-* **Versión:** 0.2 (2026-11-29).
+* **Versión:** 0.3 (2026-11-30).
   * **0.2:** el modelo en producción (registro, delta diario, reentrenamiento, *re-scoring*, promoción y monitoreo), su uso en el portal y los límites revisados.
   * **0.1** (2026-10-22): primera versión, con la competencia de modelos, la calibración y la evaluación en el oro *test*.
 * **Formato:** sigue *Model Cards for Model Reporting* (Mitchell et al., 2019); ver [`references.md`](references.md).
@@ -107,7 +107,7 @@ Cuando un riesgo tiene fila en la [FMEA](ethical_fmea_matrix.md), se nombra por 
 11. **No se evaluó el desempeño por variante regional del español.**
 12. **No es representativo de la clientela:** las reseñas públicas son una muestra autoseleccionada. El *gap* mide la brecha entre las estrellas y el texto de quienes escriben, no la satisfacción del total de clientes.
 13. **La explicación dice qué palabras movieron la predicción, no la causa técnica del fallo** (FMEA: explicación leída como causa).
-14. **La calidad en producción todavía no está medida con personas:** el κ trimestral no se ha calculado (sección 7). Las métricas de la sección 3 son anteriores al despliegue.
+14. **La calidad en producción solo tiene una medición con personas:** el primer κ trimestral quedó apenas sobre su umbral, que está dentro de su intervalo (sección 7). Las métricas de la sección 3 son anteriores al despliegue.
 
 ## 6. Producción y ciclo de vida
 
@@ -130,14 +130,14 @@ Cuando un riesgo tiene fila en la [FMEA](ethical_fmea_matrix.md), se nombra por 
 
 Un Job corre cada lunes.
 
-| Señal | Regla | Estado en dev (2026-11-28) |
+| Señal | Regla | Estado en dev (2026-11-30) |
 | :--- | :--- | :--- |
-| **κ trimestral** contra la muestra humana a ciegas de 300 reseñas | Si queda debajo de **0.89** (percentil 5 de un modelo sin cambios), se pide reentrenar | **Sin calcular:** la muestra del tercer trimestre lleva 22 de 300 revisiones |
-| Aviso de corrección | Tasa de corrección de la cola en 4 semanas **> 28 %**; no dispara nada solo | Sin datos que lo activen: la cola por baja confianza no tiene revisiones |
+| **κ trimestral** contra la muestra humana a ciegas de 300 reseñas | Si queda debajo de **0.89** (percentil 5 de un modelo sin cambios), se pide reentrenar | **0.894 [0.841, 0.942]** en el tercer trimestre (300 revisadas, 299 evaluables): no pide reentrenar, pero el intervalo incluye el umbral |
+| Aviso de corrección | Tasa de corrección de la cola en 4 semanas **> 28 %**; no dispara nada solo | **Aviso:** 65.6 % [49.2, 82.1] con solo 32 revisiones. La cola muestra primero los casos prioritarios, así que no la representan |
 | Aviso de acuerdo con Gemini | Acuerdo en 4 semanas **< 94 %**, con 500 textos por semana; no dispara nada solo | 0.970 a 0.982 por semana |
 | Validación de las familias | Acuerdo exacto ≥ 53 % en 300 reseñas anotadas por el autor, al cambiar el modelo o el prompt de Gemini | 0.553 |
-| Deriva de entrada y de predicción | Por banco, con su política: z ≥ 4 contra los 12 meses previos (incluidas las 11 familias y la marca de actualización) y PSI ≥ 0.25 en la longitud | 5 alertas del 2026-11-02, sobre octubre, abiertas |
+| Deriva de entrada y de predicción | Por banco, con su política: z ≥ 4 contra los 12 meses previos (incluidas las 11 familias y la marca de actualización) y PSI ≥ 0.25 en la longitud | 5 alertas del 2026-11-02, sobre octubre, siguen abiertas |
 
-* **El κ trimestral solo se calcula con las 300 reseñas revisadas, y el monitor solo mira el último trimestre cerrado.** Si la muestra del tercer trimestre no se termina antes de que cierre el cuarto (2026-12-31), el monitor ya no la calculará.
-* **Los avisos no están llegando a nadie:** salen por correo a una cuenta que el autor no revisa (FMEA: avisos que nadie recibe).
+* **El κ trimestral solo se calcula con las 300 reseñas revisadas, y el monitor solo mira el último trimestre cerrado.** La muestra del tercer trimestre se completó a tiempo. La del cuarto debe terminarse antes de que cierre el primer trimestre de 2027, o el monitor ya no la calculará.
+* **No se ha comprobado que los avisos lleguen:** salían a una cuenta que el autor no revisa. El cambio de correo del 2026-11-29 parece haberse revertido en el despliegue siguiente; falta fijarlo otra vez y confirmar que llega un aviso (FMEA: avisos que nadie recibe).
 * Al promover un modelo se re-predice todo el histórico (sección 6).
