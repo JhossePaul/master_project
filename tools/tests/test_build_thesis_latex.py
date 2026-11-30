@@ -60,6 +60,13 @@ def test_report_links_become_footnotes_and_citations_do_not(
     assert out == r"Dato (\hyperlink{ref:cohen1960}{Cohen, 1960})."
 
 
+def test_report_links_use_the_published_commit() -> None:
+    ctx = Context(files={}, ref="abc123")
+    converter = Converter(ctx, "03_analisis/02_resultados.md")
+    out = converter.inline("[informe](../../analytics/x.md)")
+    assert "/blob/abc123/docs/analytics/x.md" in out
+
+
 def test_equation_uses_the_automatic_number(converter: Converter) -> None:
     out = converter.convert("$$\nx = 1\n\\tag{3.1}\n$$")
     assert r"\label{eq:3.1}" in out

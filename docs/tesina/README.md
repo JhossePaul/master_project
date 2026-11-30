@@ -32,7 +32,7 @@ El documento usa XeLaTeX. En Overleaf se sube esta carpeta completa, se elige Xe
 
 Diferencias con el portal:
 
-* Los enlaces a informes que van solos entre paréntesis son notas al pie. Apuntan a la rama `main` del repositorio.
+* Los enlaces a informes que van solos entre paréntesis son notas al pie. Apuntan al `commit` de `docs/thesis/thesis.json`, o a `main` si todavía no hay una versión publicada.
 * Los datos de las gráficas están en el apéndice C y las referencias no llevan número de capítulo.
 * Los diagramas se dibujan de arriba abajo, con hexágonos en lugar de rombos.
 * El texto dice «este trabajo» donde el portal dice «este reporte».

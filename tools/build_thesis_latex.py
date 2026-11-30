@@ -120,6 +120,8 @@ class Context:
     """Lo que hace falta para resolver enlaces y referencias."""
 
     files: dict[str, str]
+    # Versión del repositorio a la que apuntan los enlaces a informes.
+    ref: str = "main"
     sections: set[str] = field(default_factory=set)
     captions: set[str] = field(default_factory=set)
     equations: set[str] = field(default_factory=set)
@@ -127,7 +129,11 @@ class Context:
 
     @classmethod
     def build(cls, root: Path) -> "Context":
-        ctx = cls({f: (root / f).read_text(encoding="utf-8") for f in CHAPTERS})
+        meta = json.loads((root / "thesis.json").read_text("utf-8"))
+        ctx = cls(
+            {f: (root / f).read_text("utf-8") for f in CHAPTERS},
+            ref=meta["commit"] or "main",
+        )
         for name, old, new in CHANGES:
             if ctx.files[name].count(old) != 1:
                 raise ValueError(f"{name}: falta o se repite «{old}»")
@@ -247,7 +253,9 @@ class Converter:
             if f"{path}:{anchor}" in self.ctx.slugs:
                 return rf"\hyperref[{heading_label(path, anchor)}]{{{text}}}"
             return rf"\hyperref[archivo:{CHAPTERS[path]}]{{{text}}}"
-        url = f"{REPO_URL}/blob/main/{path}" + (f"#{anchor}" if anchor else "")
+        url = f"{REPO_URL}/blob/{self.ctx.ref}/{path}" + (
+            f"#{anchor}" if anchor else ""
+        )
         return rf"\href{{{escape_url(url)}}}{{{text}}}"
 
     def references(self, text: str, keep: Callable[[str], str]) -> str:
