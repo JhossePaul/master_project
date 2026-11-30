@@ -5,7 +5,7 @@ Uso (desde experiments/analytics), después de `baselines.py` y
     uv run python -m voc_analytics.sentiment.evaluate
 
 Lee todas las predicciones de `data/models/preds/` y las evalúa con el mismo
-protocolo (ver `metrics.py` y el plan en `docs/backlog/epic_5.md`, 5.4):
+protocolo (ver `metrics.py` y el plan en `docs/history/epic_5.md`, 5.4):
 
 * **Oro *dev* aleatorio** (`gold_v0` y `gold_v1`, 794 evaluables desde la
   segunda ronda del oro): puntos e IC 95 % por bootstrap

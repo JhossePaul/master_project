@@ -1,6 +1,6 @@
 # Reporte de 5.6: calibración, umbral HITL, PPI y priorización
 
-> **Estado (2026-10-22): cerrado.** Feature 5.6 de [`epic_5.md`](../../backlog/epic_5.md); plan aprobado en [`calibration_design.md`](calibration_design.md). Calibración, umbral HITL y priorización decididos por el autor; PPI con Gemini y con M4 medidos. §3.5 se agregó en 5.8 (puntaje continuo de 1 a 5, P8-9). Solo agregados; el oro *test* no se usó. Índice: [`README.md`](../README.md).
+> **Estado (2026-10-22): cerrado.** Feature 5.6 de [`epic_5.md`](../../history/epic_5.md); plan aprobado en [`calibration_design.md`](calibration_design.md). Calibración, umbral HITL y priorización decididos por el autor; PPI con Gemini y con M4 medidos. §3.5 se agregó en 5.8 (puntaje continuo de 1 a 5, P8-9). Solo agregados; el oro *test* no se usó. Índice: [`README.md`](../README.md).
 
 ## 1. Calibración (decidido)
 
@@ -144,9 +144,9 @@ Se compararon 7 puntuaciones por banco × mes sobre la plata (mediana de 126 fil
 
 | # | Pendiente | Quién | Nota |
 | :---: | :--- | :--- | :--- |
-| 1 | D1: cómo la deriva o un tema nuevo suben la revisión HITL | 5.7 | P7-6 del [registro de decisiones](../../backlog/epic_5.md#decisiones-pendientes) |
+| 1 | D1: cómo la deriva o un tema nuevo suben la revisión HITL | 5.7 | P7-6 del [registro de decisiones](../../history/epic_5.md#decisiones-pendientes) |
 | 2 | Fila de la FMEA sobre "priorización errónea en predicciones inciertas" con la cifra del *dev* dirigido (17–23 % de error revisando el 20 %) | Autor (gobierno) | No se agregó: es una calificación de riesgo |
 | 3 | Validación única de la cola HITL de una semana antes de la presentación | Autor | 20–60 min, una vez |
 
-**Para 5.8:** los candidatos desplegables son `M4_robertuito_s{1,2,3}_ppi` (con pesos), calibrados con su T. PPI funciona con M4 casi tan bien como con Gemini, así que no es un argumento para elegir M9. Las decisiones que dejan abiertas estos resultados (entorno del backfill, licencia, *Satisfaction Gap*, explicabilidad) están en el [registro de decisiones](../../backlog/epic_5.md#decisiones-pendientes).
+**Para 5.8:** los candidatos desplegables son `M4_robertuito_s{1,2,3}_ppi` (con pesos), calibrados con su T. PPI funciona con M4 casi tan bien como con Gemini, así que no es un argumento para elegir M9. Las decisiones que dejan abiertas estos resultados (entorno del backfill, licencia, *Satisfaction Gap*, explicabilidad) están en el [registro de decisiones](../../history/epic_5.md#decisiones-pendientes).
 

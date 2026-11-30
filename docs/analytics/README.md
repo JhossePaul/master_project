@@ -1,8 +1,8 @@
 # Analítica de EPIC-5: la historia de los resultados
 
-Esta carpeta reúne los reportes de la fase de planteamiento y experimentación de [EPIC-5](../backlog/epic_5.md). Cada reporte se escribió en su momento y conserva sus cifras como evidencia. Este índice los ordena como una historia y dice, para cada capítulo, qué conclusión sigue vigente.
+Esta carpeta reúne los reportes de la fase de planteamiento y experimentación de [EPIC-5](../history/epic_5.md). Cada reporte se escribió en su momento y conserva sus cifras como evidencia. Este índice los ordena como una historia y dice, para cada capítulo, qué conclusión sigue vigente.
 
-* **Estado:** al 2026-10-23. 5.1 a 5.9 cerradas (5.9 acotada a lo descriptivo); EPIC-5 cerrada el 2026-10-23 con sus criterios de cierre (FMEA F-11, F-14 y F-15 a F-20). El estado de cada feature y los siguientes pasos están en [`epic_5.md`](../backlog/epic_5.md), y lo que falta decidir en su [registro de decisiones](../backlog/epic_5.md#decisiones-pendientes).
+* **Estado:** al 2026-10-23. 5.1 a 5.9 cerradas (5.9 acotada a lo descriptivo); EPIC-5 cerrada el 2026-10-23 con sus criterios de cierre (FMEA F-11, F-14 y F-15 a F-20). El estado de cada feature y los siguientes pasos están en [`epic_5.md`](../history/epic_5.md), y lo que falta decidir en su [registro de decisiones](../history/epic_5.md#decisiones-pendientes).
 * **Cómo leer un reporte:** al inicio, una nota **Estado** dice si es vigente, vigente en parte o histórico, y qué lo reemplazó. Las cifras de un reporte histórico no se corrigen: se citan con su fecha o se reemplazan por las del reporte que lo sustituye.
 * **Carpetas:** una por etapa del paquete, cada una con un dueño: [`eda/`](eda/) (5.1 y 5.2, Datos y EDA), [`labeling/`](labeling/) (5.3, Golden dataset y etiquetado), [`sentiment/`](sentiment/) (5.4, Modelos) y [`topics/`](topics/) (5.5, Tópicos) [`calibration/`](calibration/) (5.6, Calibración) y [`scale/`](scale/) (5.7, Escala). El registro de decisión de 5.8 ([`decision_record.md`](decision_record.md)) está en la raíz de esta carpeta. Cada carpeta guarda sus reportes y los JSON de métricas que escribe el paquete; las guías congeladas van a `archive/`.
 * **Código:** paquete `voc_analytics` en [`experiments/analytics/`](../../experiments/analytics/README.md), con los comandos de cada etapa en orden de ejecución.
@@ -10,24 +10,24 @@ Esta carpeta reúne los reportes de la fase de planteamiento y experimentación 
 
 | # | Capítulo | Feature | Reportes | Estado |
 | :---: | :--- | :---: | :--- | :--- |
-| 1 | [Problema y corpus](#1-problema-y-corpus) | 5.1 | [`epic_5.md`](../backlog/epic_5.md) | Vigente |
+| 1 | [Problema y corpus](#1-problema-y-corpus) | 5.1 | [`epic_5.md`](../history/epic_5.md) | Vigente |
 | 2 | [EDA y elegibilidad](#2-eda-y-elegibilidad) | 5.1, 5.2 | [`eda_report`](eda/eda_report.md), [`eda_temporal_report`](eda/eda_temporal_report.md), [`eda_aspects_guideline`](eda/eda_aspects_guideline.md), [`eligibility_rules`](eda/eligibility_rules.md) | 5.2 cerrada (2026-10-21, guía `v2.1`); 5.1 cerrada con `eligibility_rules_v1` publicada (2026-10-22) |
 | 3 | [Etiquetado: guía, pilotos, oro y plata](#3-etiquetado-guía-pilotos-oro-y-plata) | 5.3 | [`annotation_guideline`](labeling/annotation_guideline.md), [`labeling_pilot_v0`](labeling/labeling_pilot_v0.md), [`gold_v0_report`](labeling/gold_v0_report.md), [`gold_v0_r2_report`](labeling/gold_v0_r2_report.md), [`silver_v0_report`](labeling/silver_v0_report.md), [`gold_v1_design`](labeling/gold_v1_design.md), [`gold_v1_report`](labeling/gold_v1_report.md) | Cerrada (2026-10-20); oro `gold_v1` y plata `silver_v0` vigentes |
-| 4 | [Competencia de modelos de sentimiento](#4-competencia-de-modelos-de-sentimiento) | 5.4 | [`sentiment_models_protocol`](sentiment/sentiment_models_protocol.md), [`sentiment_models_v0_report`](sentiment/sentiment_models_v0_report.md), [`gold_v1_report`](labeling/gold_v1_report.md) (sección 6) | Experimentación cerrada; en 5.8, M4 RoBERTuito elegido tras el oro *test* ([P8-1](../backlog/epic_5.md#decisiones-pendientes), sección 15) |
+| 4 | [Competencia de modelos de sentimiento](#4-competencia-de-modelos-de-sentimiento) | 5.4 | [`sentiment_models_protocol`](sentiment/sentiment_models_protocol.md), [`sentiment_models_v0_report`](sentiment/sentiment_models_v0_report.md), [`gold_v1_report`](labeling/gold_v1_report.md) (sección 6) | Experimentación cerrada; en 5.8, M4 RoBERTuito elegido tras el oro *test* ([P8-1](../history/epic_5.md#decisiones-pendientes), sección 15) |
 | 5 | [Tópicos e incidencias](#5-tópicos-e-incidencias) | 5.5 | [`topics_design`](topics/topics_design.md), [`topics_report`](topics/topics_report.md), [`topics_decision_note`](topics/topics_decision_note.md) | Cerrado (2026-10-22): híbrido aprobado; `TOPIC_TOO_SHORT` k = 1 |
 | 6 | [Calibración, HITL y PPI](#6-calibración-hitl-y-ppi) | 5.6 | [`calibration_design`](calibration/calibration_design.md), [`calibration_report`](calibration/calibration_report.md) | Cerrada (2026-10-22) |
 | 7 | [Escala, ciclo de vida y monitoreo](#7-escala-ciclo-de-vida-y-monitoreo) | 5.7 | [`scale_design`](scale/scale_design.md), [`scale_report`](scale/scale_report.md) | Cerrada (2026-10-22) |
 | 8 | [Registro de decisión](#8-registro-de-decisión) | 5.8 | [`decision_record`](decision_record.md) | Aprobado; 5.8 cerrada (2026-10-22) |
-| 9 | [Siguientes pasos](#9-siguientes-pasos) | 5.9 | [`epic_5.md`](../backlog/epic_5.md#siguientes-pasos), [registro de decisiones](../backlog/epic_5.md#decisiones-pendientes), [`incidents_report`](incidents/incidents_report.md) | 5.9 cerrada (2026-10-23); faltan los criterios de cierre de EPIC-5 |
+| 9 | [Siguientes pasos](#9-siguientes-pasos) | 5.9 | [`epic_5.md`](../history/epic_5.md#siguientes-pasos), [registro de decisiones](../history/epic_5.md#decisiones-pendientes), [`incidents_report`](incidents/incidents_report.md) | 5.9 cerrada (2026-10-23); faltan los criterios de cierre de EPIC-5 |
 
 ---
 
 ## 1. Problema y corpus
 
-El proyecto quiere medir el **sentimiento real del texto** de las reseñas de apps bancarias, separado de las estrellas, y usarlo para detectar y priorizar incidencias (preguntas Q1–Q4 de [`epic_5.md`](../backlog/epic_5.md)). La hipótesis central es que **las estrellas son una etiqueta ruidosa**: hay quejas escondidas en 4★ y 5★ (*Obligatory 5-Star*).
+El proyecto quiere medir el **sentimiento real del texto** de las reseñas de apps bancarias, separado de las estrellas, y usarlo para detectar y priorizar incidencias (preguntas Q1–Q4 de [`epic_5.md`](../history/epic_5.md)). La hipótesis central es que **las estrellas son una etiqueta ruidosa**: hay quejas escondidas en 4★ y 5★ (*Obligatory 5-Star*).
 
 * **Corpus:** `bbva_voc_tds.sanitized_reviews_tds`, 2 649 047 reseñas de BBVA, NUBANK, SANTANDER, AZTECA y BANORTE (2011-04 a 2026-10). Snapshot local `tds_20261016T054714Z`. Ver la [*Data Card*](../governance/data_card.md).
-* **Límites heredados de EPIC-1–4** ([cierre](../backlog/epics.md#cierre-de-las-épicas-1-a-4)): `fecha` es la de la última edición; la sanitización es solo regex, así que puede quedar PII residual (FMEA F-01).
+* **Límites heredados de EPIC-1–4** ([cierre](../history/epics.md#cierre-de-las-épicas-1-a-4)): `fecha` es la de la última edición; la sanitización es solo regex, así que puede quedar PII residual (FMEA F-01).
 * **Presupuesto humano:** 1 000 etiquetas de base y hasta 2 000 con esfuerzo extra. El corpus completo solo se predice.
 
 **Evidencia inicial (2026-10-16).** Consulta de longitudes por banco y año sobre el TDS, antes del EDA (palabras = tokens separados por espacios de `texto_limpio`):
@@ -110,7 +110,7 @@ El [protocolo](sentiment/sentiment_models_protocol.md) fija los candidatos (M0�
 
 **Conclusión vigente (experimentación cerrada, 2026-10-20):** la escalera M0–M9 está completa. M4 RoBERTuito es el mejor modelo propio: κ 0.917 con 3 semillas, 0.63 en el dirigido y sin costo por texto. Queda a +0.021 [−0.000, 0.043] de Gemini, una brecha de unos 5 `NEU` de 30 que el *dev* no puede resolver. M5 y M8 se descartan; el detector de M8 se conserva como candidato para la incongruencia. La elección entre M4 y M9 queda para 5.8, por costo (Gemini ~$72 el backfill), licencia (`pysentimiento` es no comercial) y el oro *test*. **En 5.8 (2026-10-22), el oro *test* confirmó el *dev*:** M4 κ 0.929 contra 0.943 de M9, con una diferencia de +0.010 a +0.017 que no es significativa en ninguna semilla y sin diferencia en `NEG`. Con la regla aprobada antes de mirar, **P8-1 queda en M4 RoBERTuito** ([reporte, sección 15](sentiment/sentiment_models_v0_report.md#15-evaluación-única-en-el-oro-test-58-2026-10-22)). Con κ 0.81–0.87 entre personas, diferencias de ~0.02 entre los mejores modelos quedan por debajo del ruido entre anotadores ([`gold_v1`](labeling/gold_v1_report.md), sección 7).
 
-**Después de 5.4 (5.6, 2026-10-22):** M4 RoBERTuito se reentrenó con las semillas 1 a 3 y esta vez se **guardaron los pesos** (`M4_robertuito_s*_ppi`, lote `m4_ppi`). Reproducen la tabla de arriba (κ 0.912–0.923 sin ponderar) y son los candidatos desplegables. Los dos M4 parten de checkpoints de `pysentimiento`, con licencia no comercial: es la decisión P8-2 del [registro](../backlog/epic_5.md#decisiones-pendientes).
+**Después de 5.4 (5.6, 2026-10-22):** M4 RoBERTuito se reentrenó con las semillas 1 a 3 y esta vez se **guardaron los pesos** (`M4_robertuito_s*_ppi`, lote `m4_ppi`). Reproducen la tabla de arriba (κ 0.912–0.923 sin ponderar) y son los candidatos desplegables. Los dos M4 parten de checkpoints de `pysentimiento`, con licencia no comercial: es la decisión P8-2 del [registro](../history/epic_5.md#decisiones-pendientes).
 
 ## 5. Tópicos e incidencias
 
@@ -136,15 +136,15 @@ Feature 5.8, **cerrada el 2026-10-22.** El [registro](decision_record.md) junta 
 
 ## 9. Siguientes pasos
 
-La lista ordenada, con dueño, dependencia y criterio de terminado, está en [`epic_5.md`, "Siguientes pasos"](../backlog/epic_5.md#siguientes-pasos). En resumen:
+La lista ordenada, con dueño, dependencia y criterio de terminado, está en [`epic_5.md`, "Siguientes pasos"](../history/epic_5.md#siguientes-pasos). En resumen:
 
 1. ~~5.2 a 5.6~~: cerradas (2026-10-20 a 2026-10-22).
 2. ~~**5.7, escala, ciclo de vida y monitoreo**~~: cerrada (2026-10-22).
 3. ~~**5.8, registro de decisión**~~: cerrada (2026-10-22). Sigue detallar EPIC-6 a partir del registro.
 4. ~~**5.9, temas por día y versiones (descriptivo)**~~: cerrada (2026-10-23). Backfills de familias, tópicos y embeddings, top 5 diario de temas, vista por versión y validación única de la cola HITL (corrección 18.3 %). La detección de incidentes quedó fuera del alcance; la comparación de ventanas queda como hallazgo exploratorio.
-5. ~~**Antes de EPIC-6 y EPIC-7:** resolver o aceptar las [incompatibilidades](../backlog/epic_5.md#incompatibilidades-entre-el-diseño-de-epic-6-y-epic-7-y-la-evidencia)~~: resueltas en 5.8 (2026-10-22).
+5. ~~**Antes de EPIC-6 y EPIC-7:** resolver o aceptar las [incompatibilidades](../history/epic_5.md#incompatibilidades-entre-el-diseño-de-epic-6-y-epic-7-y-la-evidencia)~~: resueltas en 5.8 (2026-10-22).
 
-Las decisiones tomadas y las pendientes de 5.9 están en el [registro de decisiones](../backlog/epic_5.md#decisiones-pendientes).
+Las decisiones tomadas y las pendientes de 5.9 están en el [registro de decisiones](../history/epic_5.md#decisiones-pendientes).
 
 ---
 

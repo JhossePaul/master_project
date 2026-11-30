@@ -59,7 +59,7 @@ Todo se midió sobre la plata `silver_v0` (40 382 negativas únicas, ponderadas 
 
 ## Agregado del autor (2026-10-22): curaduría HITL en EPIC-6 y EPIC-7
 
-**Decisión del autor:** las aplicaciones de curaduría que se usaron para el sentimiento, los aspectos y los tópicos forman parte del frontal HITL de [EPIC-7](../../backlog/epic_7.md) (feature 7.7). Además, se diseña una base de datos que guarde cada curaduría para el reentrenamiento ([EPIC-6](../../backlog/epic_6.md), feature 6.2). Esta sección es el insumo de 5.5. La especificación de EPIC-6 y EPIC-7 (`docs/backlog/`), los contratos (`docs/contracts/`) y la infraestructura no son rutas de 5.5: los adopta su dueño.
+**Decisión del autor:** las aplicaciones de curaduría que se usaron para el sentimiento, los aspectos y los tópicos forman parte del frontal HITL de [EPIC-7](../../history/epic_7.md) (feature 7.7). Además, se diseña una base de datos que guarde cada curaduría para el reentrenamiento ([EPIC-6](../../history/epic_6.md), feature 6.2). Esta sección es el insumo de 5.5. La especificación de EPIC-6 y EPIC-7 (`docs/backlog/`), los contratos (`docs/contracts/`) y la infraestructura no son rutas de 5.5: los adopta su dueño.
 
 ### Prototipos que pasan al frontal
 

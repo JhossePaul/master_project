@@ -688,7 +688,7 @@ a la API, y una con permiso pero fuera del mapa debe recibir 403.
 
 ## Validación de la operación diaria (2026-10-18)
 
-Venía del cierre de EPIC-1 a EPIC-4 (ahora en [`epics.md`](../backlog/epics.md#cierre-de-las-épicas-1-a-4)).
+Venía del cierre de EPIC-1 a EPIC-4 (ahora en [`epics.md`](../history/epics.md#cierre-de-las-épicas-1-a-4)).
 
 Dos días de corridas programadas tras la carga (16 y 17 de octubre):
 

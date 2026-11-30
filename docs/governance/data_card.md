@@ -6,7 +6,7 @@
   * **0.2:** análisis exploratorio completo (tokens, multi-aspecto y léxico), oro y plata vigentes y etiquetas de aspecto.
   * **0.1** (2026-10-17): primera versión, con el análisis exploratorio global y las reglas de elegibilidad.
 * **Formato:** sigue la estructura de *Datasheets for Datasets* (Gebru et al., 2021); ver [`references.md`](references.md).
-* **Fuentes de esta versión:** [cierre de la ingesta y el almacenamiento](../backlog/epics.md#cierre-de-las-épicas-1-a-4), [ingesta del histórico](../operations/full_backfill.md), [contrato de las salidas analíticas](../contracts/analytics_outputs_v3.md), [despliegue](../operations/deployment.md), [EDA global](../analytics/eda/eda_report.md) (incluida la sección 5), [patrones temporales](../analytics/eda/eda_temporal_report.md), [reglas de elegibilidad](../analytics/eda/eligibility_rules.md), [`gold_v1`](../analytics/labeling/gold_v1_report.md), [plata](../analytics/labeling/silver_v0_report.md) y [guía de aspectos](../analytics/eda/eda_aspects_guideline.md).
+* **Fuentes de esta versión:** [cierre de la ingesta y el almacenamiento](../history/epics.md#cierre-de-las-épicas-1-a-4), [ingesta del histórico](../operations/full_backfill.md), [contrato de las salidas analíticas](../contracts/analytics_outputs_v3.md), [despliegue](../operations/deployment.md), [EDA global](../analytics/eda/eda_report.md) (incluida la sección 5), [patrones temporales](../analytics/eda/eda_temporal_report.md), [reglas de elegibilidad](../analytics/eda/eligibility_rules.md), [`gold_v1`](../analytics/labeling/gold_v1_report.md), [plata](../analytics/labeling/silver_v0_report.md) y [guía de aspectos](../analytics/eda/eda_aspects_guideline.md).
 
 ## 1. Motivación
 

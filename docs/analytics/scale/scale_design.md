@@ -1,6 +1,6 @@
 # Plan de 5.7: escala, ciclo de vida y monitoreo
 
-> **Estado (2026-10-22): aprobado por el autor; ejecutado** (resultados en [`scale_report.md`](scale_report.md)). E1: medir en Cloud Run. E2: medir int8. E3: reabierta (sección 6). Feature 5.7 de [`epic_5.md`](../../backlog/epic_5.md). Cierra las decisiones P7-1 a P7-4 y P7-6 a P7-8 del [registro](../../backlog/epic_5.md#decisiones-pendientes). Lo que depende del predictor elegido (incidentes y versiones) está en 5.9. Nada se despliega en GCP sin aprobación del autor. Índice: [`README.md`](../README.md).
+> **Estado (2026-10-22): aprobado por el autor; ejecutado** (resultados en [`scale_report.md`](scale_report.md)). E1: medir en Cloud Run. E2: medir int8. E3: reabierta (sección 6). Feature 5.7 de [`epic_5.md`](../../history/epic_5.md). Cierra las decisiones P7-1 a P7-4 y P7-6 a P7-8 del [registro](../../history/epic_5.md#decisiones-pendientes). Lo que depende del predictor elegido (incidentes y versiones) está en 5.9. Nada se despliega en GCP sin aprobación del autor. Índice: [`README.md`](../README.md).
 
 ## 1. Lo que ya existe
 

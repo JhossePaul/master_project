@@ -1,6 +1,6 @@
 # experiments/analytics
 
-Experimentación de EPIC-5 (ver [`docs/backlog/epic_5.md`](../../docs/backlog/epic_5.md) y la
+Experimentación de EPIC-5 (ver [`docs/history/epic_5.md`](../../docs/history/epic_5.md) y la
 historia de los resultados en [`docs/analytics/`](../../docs/analytics/README.md)).
 Es un proyecto `uv` propio, fuera del workspace, para que sus dependencias no
 entren al `uv.lock` de producción. El código es el paquete `voc_analytics`
