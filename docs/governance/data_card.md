@@ -49,7 +49,8 @@
 
 * **Las estrellas** son una etiqueta **ruidosa** del sentimiento del texto, no la verdad.
   * **Oro:** 1 730 reseñas anotadas a ciegas por el autor, en dos rondas (`gold_v0_r2` y `gold_v1`): *dev* aleatorio 799, *dev* dirigido 300, *test* 601 y 30 de calibración. Solo los bloques aleatorios, estratificados por banco × periodo (y estrellas en `gold_v1`), dan cifras poblacionales. Guía vigente: `annotation_guideline_v2.2`.
-    * Las estrellas difieren del oro en el 12.5 % de las filas elegibles (EE 1.3).
+    * Las estrellas difieren del oro en el 12.5 % de las filas elegibles (EE 1.3), con el *dev* aleatorio de la segunda ronda. Con las 794 etiquetas evaluables de las dos rondas que usa PPI, la proporción es 12.1 % [9.7, 14.5]; no se contradicen, son bases distintas.
+    * Los casos se nombran con la taxonomía de Abaiyan et al.: *Polite Inflator* (texto negativo con estrellas altas) y *Obligatory 5-Star* (texto neutro con 4 o 5 estrellas, poco frecuente aquí); *Label Noise Bias* es el término general.
     * Gemini (`prompt_v3`) coincide con el oro con κ 0.92 en 600 textos nuevos.
     * Ver el [reporte de `gold_v1`](../analytics/labeling/gold_v1_report.md) y la [historia del etiquetado](../analytics/README.md#3-etiquetado-guía-pilotos-oro-y-plata).
   * **Plata:** 99 926 filas (70 284 textos únicos) etiquetadas por Gemini 3.6 Flash con `prompt_v3`; κ contra el oro de 0.84 a 0.93. Ver [reporte](../analytics/labeling/silver_v0_report.md).

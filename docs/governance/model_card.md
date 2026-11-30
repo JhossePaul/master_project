@@ -54,6 +54,7 @@ El portal está desplegado en dev, privado, detrás de Identity-Aware Proxy y co
   * Se muestra **solo en el Explorador**, al rol de analista, con el texto fijo "Indica qué palabras movieron la predicción del modelo; no es la causa técnica del fallo".
   * **Nunca** aparece en la pantalla de revisión, para no anclar al revisor. El delta la precalcula para los casos en cola, pero esa pantalla no la lee.
   * Se calcula dentro de GCP y guarda posiciones y cambios de probabilidad, no palabras. El servicio en línea acepta hasta 128 palabras.
+* **Términos:** *Label Noise Bias* es el sesgo de tomar las estrellas como etiqueta del sentimiento del texto (12.5 % de filas elegibles con estrellas distintas del oro). Sus casos siguen la taxonomía de Abaiyan et al.: *Polite Inflator*, texto negativo con estrellas altas, y *Obligatory 5-Star*, texto neutro con 4 o 5 estrellas.
 * ***Gap* en estrellas:** el promedio de estrellas menos el puntaje del texto (`NEG` = 1, `NEU` = 3, `POS` = 5), por banco y mes. Se muestra la estimación con PPI y su intervalo junto a la versión cruda. La corrección usa todo el oro *dev* de cada banco y se aplica a cada mes: supone que el sesgo del modelo es estable en el tiempo.
 * **Temas por día:** las familias y los tópicos de las negativas son una descripción; no detectan incidentes.
 
