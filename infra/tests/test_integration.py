@@ -61,6 +61,9 @@ def test_integration_contracts_and_cmek(
         "voc-incident-alerts-sub",
         "voc-model-quality-sub",
     }
+    # Ninguna caduca por inactividad.
+    for name, sub in subs.items():
+        assert sub.state["expirationPolicy"] == {"ttl": ""}, name
     raw = subs["voc-raw-reviews-sub"].state
     dlq = subs["voc-raw-reviews-dlq-sub"].state
     alerts = subs["voc-incident-alerts-sub"].state
