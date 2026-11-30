@@ -756,6 +756,39 @@ proyecto de GCP y no se versionan en git.
 MD5. Copiar solo la carpeta `data/` no basta, porque faltarían los archivos que
 están en otros prefijos.
 
-**Límite:** el bucket de dev no tiene *soft delete* ni versiones, y `pulumi
-destroy` lo elimina con su contenido. Mientras no se proteja, no borres las
-copias locales.
+**Límite:** el bucket del data lake no tiene *soft delete* ni versiones, tres
+cuentas de servicio pueden borrar sus objetos y `pulumi destroy` lo elimina con
+su contenido. Por eso hay una copia en un bucket protegido.
+
+### Bucket protegido
+
+`gs://voc-archive-<proyecto>` se creó el 2026-11-30 **fuera del stack**, como el
+del estado de Pulumi, para que `pulumi destroy` no lo toque. No hay que
+importarlo al stack. Tiene:
+
+* **retención de 1 año sin bloquear:** nadie puede borrar ni reemplazar un objeto
+  hasta que cumpla un año. Se comprobó con una cuenta propietaria (error 403). Un
+  administrador del almacenamiento todavía puede quitar la retención;
+* ***soft delete* de 30 días,** acceso público bloqueado y acceso uniforme, sin
+  permisos para las cuentas de los servicios. La de Cloud Build sí entra, porque
+  es administradora del almacenamiento de todo el proyecto.
+
+Contiene:
+
+* `datalake/`: copia de `archive/` y `ml_artifacts/` (508 objetos, 8.54 GB), con
+  el CRC32C de cada objeto verificado;
+* `bigquery/20261130/`: 26 tablas de `bbva_voc_tds` del mismo instante. Todas se
+  restauraron en un dataset temporal y su contenido fue igual. No incluye los
+  vectores, las predicciones ni las explicaciones, que se vuelven a calcular;
+* `manifiestos/` y `LEEME.md`: las huellas, los esquemas, el SQL de las vistas y
+  los pasos para restaurar.
+
+La copia es una foto: **no incluye lo que se etiquete después**. Cada copia nueva
+va en otra carpeta y se verifica antes. Lo que se sube queda un año, así que no
+se usa para pruebas. Para borrar un dato personal antes, hay que quitar la
+retención. El objeto borrado se puede recuperar durante 30 días más, salvo que
+antes se desactive el *soft delete*; aun así, los ya borrados conservan su plazo.
+
+El bucket está en la misma región y el mismo proyecto: no protege de perder
+cualquiera de los dos. Conserva las copias locales hasta decidir si hace falta
+otra fuera del proyecto, que necesitaría aprobación y una fila en la FMEA.
