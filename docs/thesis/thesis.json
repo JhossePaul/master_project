@@ -8,11 +8,11 @@
   "asesor": null,
   "anio": "diciembre de 2026",
   "portal": "VoC Analyzer",
-  "estado": "borrador",
-  "version": null,
+  "estado": "publicado",
+  "version": "1",
   "fecha_corte_datos": "2026-10-23",
   "fecha_operacion": "2026-11-28",
-  "commit": null,
+  "commit": "4f2180b058b5ac7fa45c6c23f67222627644c524",
   "idioma": "es",
   "citas": "APA 7"
 }
