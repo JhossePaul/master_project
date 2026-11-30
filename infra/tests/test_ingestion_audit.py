@@ -64,7 +64,7 @@ def test_ingestion_audit_schema_storage_and_consumer_wiring(
     )
     assert state["timePartitioning"] == {"type": "DAY", "field": "updated_at"}
     assert state["clusterings"] == ["bank_id", "run_id", "status"]
-    assert state["deletionProtection"] == (environment != "dev")
+    assert state["deletionProtection"] is True
     assert bool(state.get("encryptionConfiguration")) == cmek
     schema = {f["name"]: f for f in json.loads(state["schema"])}
     model_schema = IngestionRunAudit.model_json_schema()

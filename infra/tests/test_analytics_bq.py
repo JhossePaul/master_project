@@ -54,7 +54,7 @@ def test_every_v3_table_uses_the_schema_of_its_model(
         state = unwrap_outputs(resources[name].state)
         assert state["tableId"] == name
         assert state["datasetId"] == "bbva_voc_tds"
-        assert state["deletionProtection"] is (environment != "dev")
+        assert state["deletionProtection"] is True
         expected = [
             {"name": n, "type": t, "mode": m} for n, t, m in bq_schema(model)
         ]

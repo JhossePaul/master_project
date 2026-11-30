@@ -139,6 +139,7 @@ def test_datalake_lifecycle_rule(
                     "raw_staging/",
                     "temp_beam/",
                     "backfill/",
+                    "rescore/",
                 ],
             },
         }

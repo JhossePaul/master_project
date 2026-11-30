@@ -137,7 +137,6 @@ def create_analytics_bq(
             dataset=dataset,
             fields=bq_schema(model),
             kms_key_id=kms_key,
-            is_dev=is_dev,
             deps=deps,
             clustering=list(layout.clustering),
             partition_field=layout.partition,
