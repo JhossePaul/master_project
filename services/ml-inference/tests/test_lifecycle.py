@@ -13,6 +13,7 @@ from ml_inference.lifecycle import (
     GoldPrediction,
     Lifecycle,
     PromotionRefused,
+    RescoringMissing,
     build_curve,
     check_promotion,
     gold_period,
@@ -280,6 +281,10 @@ class LifecycleReads:
         self.gold: dict[str, list[GoldPrediction]] = {}
         self.timed: tuple[int, float | None] = (0, None)
         self.asked: list[str] = []
+        # Filas de ``promotion_checks`` (candidata, vigente al verificar) y
+        # versiones con una corrida de re-scoring exitosa.
+        self.checks: list[tuple[str, str]] = []
+        self.rescored: set[str] = set()
 
     def __call__(self, sql: str, params: dict[str, Any]) -> list[dict]:
         if "FROM `" + DATASET + ".gold_labels` AS g" in sql:
@@ -299,6 +304,14 @@ class LifecycleReads:
                 }
                 for g in self.gold.get(params["model_version"], [])
             ]
+        if ".promotion_checks`" in sql:
+            return [
+                {"current_version": cur, "computed_at": NOW}
+                for cand, cur in self.checks
+                if cand == params["candidate"]
+            ][-1:]
+        if "kind = 'rescoring'" in sql:
+            return [{"n": int(params["candidate"] in self.rescored)}]
         if "GROUPING SETS" in sql:
             return [
                 {"bank_id": "B0", "week": "w", "texts": 800},
@@ -325,6 +338,9 @@ def bq(world: Any) -> Any:
     reads = LifecycleReads(fake)
     fake._select = reads
     fake.gold, fake.asked = reads.gold, reads.asked
+    # Por omisión, el re-scoring del candidato está verificado contra la
+    # versión vigente; las pruebas de la exigencia lo quitan o lo cambian.
+    reads.checks.append((CANDIDATE, MODEL))
     fake.reads = reads
     return fake
 
@@ -483,3 +499,84 @@ def test_promotion_without_policy_only_warns(
     assert promote(bq).status.value == "promoted"
     assert "sin risk_policy" in caplog.text
     assert lifecycle.PromotionCheck(0, ()).verdict == "tie"
+
+
+# -- Re-scoring verificado ---------------------------------------------------
+
+
+def two_versions(bq: Any) -> None:
+    bq.gold.update(
+        {MODEL: synthetic_gold(wrong=45), CANDIDATE: synthetic_gold(wrong=5)}
+    )
+
+
+def test_promotion_needs_the_verified_rescoring(
+    bq: Any, aiplatform: Any
+) -> None:
+    two_versions(bq)
+    bq.reads.checks.clear()
+    curves = len(bq.rows("hitl_coverage_curves"))
+    # Tiene predicciones del oro dev (re-scoring a medias o sin verificar),
+    # pero ninguna verificación en promotion_checks.
+    with pytest.raises(RescoringMissing) as error:
+        promote(bq)
+    message = str(error.value)
+    assert "promotion_checks" in message and CANDIDATE in message
+    assert f"rescore --model-version={CANDIDATE}" in message
+    assert "voc-ml-rescoring" in message
+    assert aiplatform == [] and len(bq.rows("risk_policy")) == 1
+    assert len(bq.rows("hitl_coverage_curves")) == curves
+
+
+def test_force_does_not_skip_the_rescoring_requirement(
+    bq: Any, aiplatform: Any
+) -> None:
+    bq.gold.update(
+        {MODEL: synthetic_gold(wrong=5), CANDIDATE: synthetic_gold(wrong=120)}
+    )
+    bq.reads.checks.clear()
+    with pytest.raises(RescoringMissing):
+        promote(bq, force=True)
+    assert aiplatform == []
+    # Con la verificación, force sigue saltando solo la regla de «peor».
+    bq.reads.checks.append((CANDIDATE, MODEL))
+    with pytest.raises(PromotionRefused):
+        promote(bq)
+    assert promote(bq, force=True).status.value == "promoted"
+
+
+def test_check_made_against_another_current_version_is_not_enough(
+    bq: Any, aiplatform: Any
+) -> None:
+    two_versions(bq)
+    bq.reads.checks[:] = [(CANDIDATE, "robertuito_sentiment_v0")]
+    with pytest.raises(RescoringMissing, match="robertuito_sentiment_v0"):
+        promote(bq)
+    assert aiplatform == []
+
+
+def test_latest_check_is_the_one_that_counts(bq: Any, aiplatform: Any) -> None:
+    two_versions(bq)
+    bq.reads.checks[:] = [(CANDIDATE, MODEL), (CANDIDATE, "otra")]
+    with pytest.raises(RescoringMissing, match="otra"):
+        promote(bq)
+
+
+def test_rollback_does_not_need_the_rescoring(bq: Any, aiplatform: Any) -> None:
+    two_versions(bq)
+    promote(bq)
+    bq.reads.checks.clear()
+    back = promote(bq, MODEL)
+    assert back.status.value == "promoted"
+
+
+def test_without_a_promoted_version_a_succeeded_rescoring_run_is_needed(
+    bq: Any, aiplatform: Any
+) -> None:
+    bq.gold[CANDIDATE] = synthetic_gold(wrong=5)
+    bq.rows("model_versions")[0]["status"] = "retired"
+    bq.reads.checks.clear()
+    with pytest.raises(RescoringMissing, match="inference_runs"):
+        promote(bq)
+    bq.reads.rescored.add(CANDIDATE)
+    assert promote(bq).status.value == "promoted"

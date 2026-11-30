@@ -30,8 +30,18 @@ la vista quedaría vacía y el delta re-predeciría el corpus en CPU.
   dos (decisión del autor, 2026-10-24); ``force`` promueve igual. Métricas
   ponderadas por 1 / π, *bootstrap* estratificado por banco × periodo del
   oro con 2 000 réplicas.
+* **Re-scoring verificado:** promover un candidato exige la misma
+  evidencia que el botón del portal: la fila de ``promotion_checks`` que
+  ``rescore`` escribe solo después de cargar y verificar todas las filas del
+  candidato, calculada contra la versión que hoy está promovida. Sin esa
+  fila (re-scoring sin lanzar, incompleto o fallido) o con una hecha contra
+  otra versión vigente, ``promote`` se detiene y dice qué lanzar. ``force``
+  no la salta: solo evita el rechazo por «peor». Sin versión promovida no hay
+  contra qué calcular la regla, y basta una corrida de *re-scoring* exitosa
+  del candidato en ``inference_runs``.
 * **Rollback:** promover una versión que ya estuvo promovida. Sus
-  predicciones siguen en la tabla: no se re-predice ni se evalúa la regla.
+  predicciones siguen en la tabla: no se re-predice, ni se evalúa la regla, ni
+  se pide el *re-scoring*.
 """
 
 import logging
@@ -74,6 +84,10 @@ Verdict = Literal["better", "tie", "worse"]
 
 class PromotionRefused(RuntimeError):
     """El candidato es significativamente peor que la versión vigente."""
+
+
+class RescoringMissing(LookupError):
+    """Falta el *re-scoring* completo y verificado del candidato."""
 
 
 @dataclass(frozen=True)
@@ -272,6 +286,21 @@ WHERE g.gold_version = @gold_version AND g.split = 'dev'
   AND g.task = 'sentiment' AND g.label IS NOT NULL
 """
 
+# Última verificación del candidato: la escribe ``rescore`` tras cargar y
+# comprobar todas sus filas (la misma que lee la pantalla de MLOps).
+CHECK_SQL: Final = """
+SELECT current_version, computed_at
+FROM `${ds}.promotion_checks`
+WHERE candidate_version = @candidate
+ORDER BY computed_at DESC LIMIT 1
+"""
+
+RESCORING_RUN_SQL: Final = """
+SELECT COUNT(*) AS n FROM `${ds}.inference_runs`
+WHERE kind = 'rescoring' AND status = 'succeeded'
+  AND model_version = @candidate
+"""
+
 VOLUME_SQL: Final = """
 SELECT bank_id, DATE_TRUNC(DATE(fecha), ISOWEEK) AS week,
   COUNT(DISTINCT text_key) AS texts
@@ -356,6 +385,38 @@ class Lifecycle:
                 gold_version=self.gold_version,
             )
         )
+
+    def require_rescoring(self, candidate: str, current: str | None) -> None:
+        """Exige el *re-scoring* completo y verificado del candidato.
+
+        Con versión vigente, la verificación de ``promotion_checks`` tiene
+        que haberse hecho contra ella (el mismo criterio del portal).
+        """
+        hint = (
+            f"run `rescore --model-version={candidate}` (Job voc-ml-rescoring) "
+            "and wait until its run is succeeded"
+        )
+        if current is None:
+            done = self._rows(RESCORING_RUN_SQL, candidate=candidate)
+            if not done or int(done[0]["n"] or 0) == 0:
+                raise RescoringMissing(
+                    f"{candidate} has no succeeded rescoring run in "
+                    f"inference_runs: {hint}"
+                )
+            return
+        rows = self._rows(CHECK_SQL, candidate=candidate)
+        if not rows:
+            raise RescoringMissing(
+                f"{candidate} has no verified rescoring in promotion_checks "
+                "(it is written only after every row is loaded and "
+                f"verified): {hint}"
+            )
+        checked = rows[0]["current_version"]
+        if checked != current:
+            raise RescoringMissing(
+                f"the rescoring check of {candidate} was made against "
+                f"{checked}, but {current} is the promoted version: {hint}"
+            )
 
     def seconds_per_review(self, now: datetime) -> float:
         start, end = week_window(now)
@@ -453,7 +514,11 @@ def promote_version(
     now: datetime,
     force: bool = False,
 ) -> ModelVersion:
-    """Regla, curva, alias y política de una promoción o un *rollback*."""
+    """Regla, curva, alias y política de una promoción o un *rollback*.
+
+    ``force`` solo salta el rechazo por «peor que la vigente»: el
+    *re-scoring* verificado se exige siempre, salvo en un *rollback*.
+    """
     versions = registry.latest_versions(lifecycle.client, lifecycle.dataset)
     if model_version not in versions:
         raise LookupError(f"{model_version} is not in model_versions")
@@ -470,6 +535,11 @@ def promote_version(
             "run rescore before promoting"
         )
     rollback = target.promoted_at is not None
+    if not rollback:
+        # Antes de la regla y sin que ``force`` la salte.
+        lifecycle.require_rescoring(
+            model_version, current.model_version if current else None
+        )
     if current is not None and not rollback:
         check = check_promotion(lifecycle.gold(current.model_version), gold)
         log.info("regla de promoción: %s", check.describe())
