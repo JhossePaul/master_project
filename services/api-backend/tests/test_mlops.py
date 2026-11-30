@@ -5,6 +5,9 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from api_backend.sections.admin.sample import (
+    sample_repository as admin_sample_repository,
+)
 from api_backend.sections.mlops import router as mlops_router
 from api_backend.sections.mlops.repository import InMemoryMlopsRepository
 from api_backend.sections.mlops.sample import sample_repository
@@ -47,6 +50,8 @@ def kit(
     jobs = FakeJobs()
     app = local_app(roles, calibration_docs_path=str(DOCS), **extra)
     app.state.mlops_repository = repo
+    # La curva vigente sale de administración: mismo reloj que la prueba.
+    app.state.admin_repository = admin_sample_repository(NOW)
     app.state.job_runner = jobs
     app.dependency_overrides[mlops_router.now] = lambda: NOW
     return TestClient(app), repo, jobs

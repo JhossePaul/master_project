@@ -184,7 +184,7 @@ Las acciones de recuperación y los estados (`TARGET_REACHED`,
 `PAUSED_BACKLOG`, `PUBLICATION_INCOMPLETE`, `RECOVERY_REQUIRED`,
 `PROTOCOL_ERROR`, `BLOCKED`, `TRANSPORT_ERROR`, `LEASE_CONFLICT`) describen
 evidencia observada; ninguno certifica cobertura total del catálogo.
-Límites conocidos en [EPIC-3 feature 3.4](../../docs/backlog/epic_3.md#feature-34-extracción-y-políticas-de-recuperación).
+Límites conocidos en el [cierre de la ingesta](../../docs/backlog/epics.md#cierre-de-las-épicas-1-a-4).
 
 ## API, Job e imagen (3.5)
 

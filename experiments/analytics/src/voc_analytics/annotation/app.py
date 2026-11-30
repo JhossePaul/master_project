@@ -2,9 +2,12 @@
 
 Uso (desde experiments/analytics):
     uv run streamlit run src/voc_analytics/annotation/app.py
+    uv run streamlit run src/voc_analytics/annotation/app.py -- --hitl
     GOLD_DIR=gold_v0_r2 uv run streamlit run src/voc_analytics/annotation/app.py
 
-Lee la cola `data/labels/gold_v0/queue.parquet` (ver
+Con `--hitl` etiqueta sobre la cola HITL de BigQuery (ver `hitl_app.py` y
+`docs/analytics/labeling/hitl_streamlit.md`). Sin la opción, lee la cola
+`data/labels/gold_v0/queue.parquet` (ver
 `sampling/sample_gold_v0.py`) y agrega cada anotación a
 `data/labels/gold_v0/annotations.csv`, ambos fuera de git. Corregir una
 reseña agrega otra fila; al analizar gana la última por `item_id`.
@@ -24,6 +27,7 @@ campo no se guarda.
 
 import csv
 import os
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -278,4 +282,9 @@ def _escape(text: str) -> str:
     )
 
 
-main()
+if "--hitl" in sys.argv[1:]:
+    from voc_analytics.annotation.hitl_app import main as hitl_main
+
+    hitl_main()
+else:
+    main()

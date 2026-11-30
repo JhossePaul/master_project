@@ -20,7 +20,17 @@ dependencies = [
     "sentence-transformers>=5,<7",
     "umap-learn>=0.5,<1",
     "hdbscan>=0.8,<1",
+    # Etiquetado sobre la cola HITL de BigQuery: contratos v3 y cliente.
+    "voc-common",
+    "google-cloud-bigquery>=3.25,<4",
 ]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv.sources]
+# Los mismos modelos que la API: las filas de HITL no pueden divergir.
+voc-common = { path = "../../packages/voc-common", editable = true }
 
 [build-system]
 requires = ["hatchling"]
@@ -34,3 +44,7 @@ packages = ["src/voc_analytics"]
 # propio para el orden de imports.
 extend = "../../pyproject.toml"
 src = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

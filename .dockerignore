@@ -18,6 +18,8 @@
 !services/api-backend/pyproject.toml
 !services/api-backend/src/
 !web/portal/
+!docs/thesis/
+!docs/governance/
 !docs/analytics/labeling/annotation_guideline.md
 !docs/analytics/eda/eda_aspects_guideline.md
 !docs/analytics/calibration/calibration_v0_metrics.json

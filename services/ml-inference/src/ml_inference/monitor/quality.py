@@ -275,8 +275,13 @@ SAMPLE_SQL: Final = """
 SELECT i.item_id, r.predicted_label, r.validated_label,
   r.review_id IS NOT NULL AS reviewed
 FROM `${ds}.hitl_items` AS i
-LEFT JOIN `${ds}.hitl_reviews` AS r
-  ON r.item_id = i.item_id AND r.review_round = 1
+LEFT JOIN (
+  SELECT item_id, review_id, predicted_label, validated_label
+  FROM `${ds}.hitl_reviews`
+  WHERE review_round = 1
+  QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY item_id ORDER BY submitted_at DESC, review_id) = 1
+) AS r ON r.item_id = i.item_id
 WHERE i.reason = 'monitor_sample'
   AND STARTS_WITH(i.item_id, @prefix)
   AND i.model_version = @model_version
@@ -284,11 +289,15 @@ WHERE i.reason = 'monitor_sample'
 
 CORRECTIONS_SQL: Final = """
 SELECT r.outcome
-FROM `${ds}.hitl_reviews` AS r
+FROM (
+  SELECT item_id, outcome, submitted_at
+  FROM `${ds}.hitl_reviews`
+  WHERE task = 'sentiment' AND review_round = 1
+  QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY item_id ORDER BY submitted_at DESC, review_id) = 1
+) AS r
 JOIN `${ds}.hitl_items` AS i USING (item_id)
 WHERE i.reason IN ('low_confidence', 'drift_boost')
-  AND r.task = 'sentiment'
-  AND r.review_round = 1
   AND i.model_version = @model_version
   AND r.submitted_at >= @since AND r.submitted_at < @until
 """

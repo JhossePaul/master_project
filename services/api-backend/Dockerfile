@@ -19,6 +19,10 @@ WORKDIR /web/portal
 COPY web/portal/package.json web/portal/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
 COPY web/portal/ ./
+# El reporte (/reporte) se lee de docs/thesis/ al construir: ../../docs/thesis.
+COPY docs/thesis/ /docs/thesis/
+# La gobernanza (/gobernanza) se lee de docs/governance/ al construir.
+COPY docs/governance/ /docs/governance/
 RUN npm run build
 
 FROM ${PYTHON_IMAGE} AS web-empty

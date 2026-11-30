@@ -1,0 +1,64 @@
+{
+ "figura": "fig3_08_elegibilidad_banco",
+ "fuentes": [
+  "docs/analytics/eda/eligibility_v1_counts.json"
+ ],
+ "datos": {
+  "filas": [
+   {
+    "ambito": "Banco Azul",
+    "filas": 787875,
+    "modelo": 0.8322,
+    "lexico": 0.1525,
+    "excluidas": 0.0153,
+    "familias_filas": 292190,
+    "familias": 0.3709
+   },
+   {
+    "ambito": "Banco Rojo",
+    "filas": 623594,
+    "modelo": 0.8178,
+    "lexico": 0.1673,
+    "excluidas": 0.015,
+    "familias_filas": 166635,
+    "familias": 0.2672
+   },
+   {
+    "ambito": "Banco Verde",
+    "filas": 590981,
+    "modelo": 0.7804,
+    "lexico": 0.2007,
+    "excluidas": 0.0188,
+    "familias_filas": 93004,
+    "familias": 0.1574
+   },
+   {
+    "ambito": "Banco Gris",
+    "filas": 518393,
+    "modelo": 0.8247,
+    "lexico": 0.1607,
+    "excluidas": 0.0145,
+    "familias_filas": 120675,
+    "familias": 0.2328
+   },
+   {
+    "ambito": "Banco Morado",
+    "filas": 128204,
+    "modelo": 0.8521,
+    "lexico": 0.133,
+    "excluidas": 0.015,
+    "familias_filas": 30849,
+    "familias": 0.2406
+   },
+   {
+    "ambito": "Corpus",
+    "filas": 2649047,
+    "modelo": 0.8168,
+    "lexico": 0.1674,
+    "excluidas": 0.0158,
+    "familias_filas": 703353,
+    "familias": 0.2655
+   }
+  ]
+ }
+}

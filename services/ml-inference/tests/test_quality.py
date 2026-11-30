@@ -6,7 +6,9 @@ from typing import Any
 import pytest
 from ml_inference.bq_io import StagingMergeWriter
 from ml_inference.monitor.quality import (
+    CORRECTIONS_SQL,
     FAMILY_BASELINE,
+    SAMPLE_SQL,
     QualityJob,
     correction_rate,
     families_validation,
@@ -408,3 +410,11 @@ def test_auto_retrain_without_job_runner_only_warns(fake_bq: Any) -> None:
         NOW,
     )
     assert [m.signal for m in sent] == ["kappa_monitor"]
+
+
+@pytest.mark.parametrize("sql", [SAMPLE_SQL, CORRECTIONS_SQL])
+def test_reviews_are_deduplicated_per_item_in_round_one(sql: str) -> None:
+    """Una revisión insertada dos veces cuenta una sola vez."""
+    assert "QUALIFY ROW_NUMBER() OVER (" in sql
+    assert "PARTITION BY item_id" in sql
+    assert "review_round = 1" in sql

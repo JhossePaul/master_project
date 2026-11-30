@@ -109,7 +109,12 @@ def detail(
         row=row,
         aspects_prompt_version=prompt,
         hitl_reviews=repo.hitl_reviews(id_resena),
-        explanation=repo.stored_explanation(row.text_key),
+        # Una reseña a ciegas llega sin predicción y sin explicación.
+        explanation=(
+            None
+            if row.model_version is None
+            else repo.stored_explanation(row.text_key)
+        ),
     )
 
 

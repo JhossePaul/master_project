@@ -1,0 +1,157 @@
+{
+ "figura": "fig3_03_confusion",
+ "fuentes": [
+  "docs/analytics/sentiment/sentiment_models_gold_v1_metrics.json",
+  "docs/analytics/sentiment/sentiment_models_test_metrics.json"
+ ],
+ "datos": {
+  "confusion_dev": {
+   "RoBERTuito ajustado (semilla 1)": [
+    {
+     "oro": "NEG",
+     "NEG": 263,
+     "NEU": 2,
+     "POS": 8
+    },
+    {
+     "oro": "NEU",
+     "NEG": 9,
+     "NEU": 12,
+     "POS": 9
+    },
+    {
+     "oro": "POS",
+     "NEG": 2,
+     "NEU": 2,
+     "POS": 487
+    }
+   ],
+   "Gemini": [
+    {
+     "oro": "NEG",
+     "NEG": 263,
+     "NEU": 2,
+     "POS": 8
+    },
+    {
+     "oro": "NEU",
+     "NEG": 4,
+     "NEU": 19,
+     "POS": 7
+    },
+    {
+     "oro": "POS",
+     "NEG": 4,
+     "NEU": 1,
+     "POS": 486
+    }
+   ]
+  },
+  "test": {
+   "columnas": [
+    "RoBERTuito, semilla 1",
+    "Semilla 2",
+    "Semilla 3",
+    "Gemini"
+   ],
+   "filas": [
+    {
+     "metrica": "κ",
+     "valores": {
+      "RoBERTuito, semilla 1": 0.9288,
+      "Semilla 2": 0.9254,
+      "Semilla 3": 0.9323,
+      "Gemini": 0.9427
+     },
+     "gemini_menos_s1": {
+      "diferencia": 0.0139,
+      "ic": [
+       -0.0098,
+       0.0372
+      ]
+     }
+    },
+    {
+     "metrica": "F1 NEG",
+     "valores": {
+      "RoBERTuito, semilla 1": 0.9696,
+      "Semilla 2": 0.9671,
+      "Semilla 3": 0.9718,
+      "Gemini": 0.9788
+     },
+     "gemini_menos_s1": {
+      "diferencia": 0.0093,
+      "ic": [
+       -0.005,
+       0.0242
+      ]
+     }
+    },
+    {
+     "metrica": "F1 NEU",
+     "valores": {
+      "RoBERTuito, semilla 1": 0.6286,
+      "Semilla 2": 0.6286,
+      "Semilla 3": 0.6667,
+      "Gemini": 0.7179
+     },
+     "gemini_menos_s1": {
+      "diferencia": 0.0894,
+      "ic": [
+       -0.0596,
+       0.2605
+      ]
+     }
+    },
+    {
+     "metrica": "F1 POS",
+     "valores": {
+      "RoBERTuito, semilla 1": 0.978,
+      "Semilla 2": 0.9766,
+      "Semilla 3": 0.978,
+      "Gemini": 0.9807
+     },
+     "gemini_menos_s1": {
+      "diferencia": 0.0027,
+      "ic": [
+       -0.0056,
+       0.0112
+      ]
+     }
+    },
+    {
+     "metrica": "Recall NEG",
+     "valores": {
+      "RoBERTuito, semilla 1": 0.9764,
+      "Semilla 2": 0.9717,
+      "Semilla 3": 0.9764,
+      "Gemini": 0.9811
+     },
+     "gemini_menos_s1": {
+      "diferencia": 0.0047,
+      "ic": [
+       -0.0144,
+       0.0237
+      ]
+     }
+    },
+    {
+     "metrica": "Precisión NEG",
+     "valores": {
+      "RoBERTuito, semilla 1": 0.9628,
+      "Semilla 2": 0.9626,
+      "Semilla 3": 0.9673,
+      "Gemini": 0.9765
+     },
+     "gemini_menos_s1": {
+      "diferencia": 0.0137,
+      "ic": [
+       -0.0049,
+       0.0359
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

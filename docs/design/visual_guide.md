@@ -1,6 +1,6 @@
 # Guía visual del portal
 
-> **Estado (2026-10-25): versión 0.1, para revisar por el autor.** Fija la marca, la paleta, la tipografía y los componentes del portal web (`web/portal/`). La implementación de los *tokens* vive en `web/portal/src/styles/tokens.css` y debe copiar los valores de este documento, no reinventarlos. Las preguntas abiertas están en el [cuestionario de diseño](../backlog/epic_7/design_questions.md); el stack técnico, en [`frontend_stack.md`](frontend_stack.md).
+> **Estado (2026-10-25): versión 0.1, para revisar por el autor.** Fija la marca, la paleta, la tipografía y los componentes del portal web (`web/portal/`). La implementación de los *tokens* vive en `web/portal/src/styles/tokens.css` y debe copiar los valores de este documento, no reinventarlos. Las decisiones del cuestionario de diseño ya están incorporadas aquí (el cuestionario se retiró del backlog el 2026-11-28 y sigue en el historial de git); el stack técnico, en [`frontend_stack.md`](frontend_stack.md).
 
 ## 1. De dónde sale
 

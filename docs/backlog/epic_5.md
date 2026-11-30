@@ -8,7 +8,7 @@
   * `experiments/analytics/`: proyecto `uv` **independiente del workspace** (su propio `pyproject.toml` y `uv.lock`), para que las dependencias de experimentación no entren al lock de producción. El código es el paquete `voc_analytics` (`src/`), agrupado por etapa: `snapshot`, `eda`, `labeling`, `sampling`, `annotation`, `analysis`, `sentiment`, `topics`, `calibration` (5.6) y `scale` (5.7). Comandos en su [README](../../experiments/analytics/README.md).
   * `docs/analytics/`: reportes por etapa, con las mismas carpetas que el paquete (`eda/`, `labeling/`, `sentiment/`, `topics/`, `calibration/`, `scale/`) y el registro de decisión de 5.8 ([`decision_record.md`](../analytics/decision_record.md), aprobado).
   * `docs/contracts/`: el [esquema de salida v3](../contracts/analytics_outputs_v3.md), aprobado en 5.8 (P8-5, P8-11).
-  * `docs/governance/`: [Data Card](../governance/data_card.md) `v0.2`, [Model Card](../governance/model_card.md) 0.1 y [matriz FMEA](../governance/ethical_fmea_matrix.md) (filas F-10 a F-20 de EPIC-5).
+  * `docs/governance/`: [Data Card](../governance/data_card.md), [Model Card](../governance/model_card.md) y [matriz FMEA](../governance/ethical_fmea_matrix.md) (filas F-10 a F-20 de EPIC-5). Al cerrar EPIC-5 eran la Data Card `v0.2` (después 0.3) y la Model Card 0.1; las vigentes son la 0.4 y la 0.2 (paso 10 de EPIC-7 (terminado el 2026-11-29)).
 
 ---
 
@@ -259,7 +259,7 @@ Historia compacta. Las opciones y la evidencia de cada una están en el [registr
 | P8-9 | *Satisfaction Gap* | *Gap* en estrellas: promedio de estrellas menos el puntaje del texto (`NEG` = 1, `NEU` = 3, `POS` = 5), con PPI; +0.21 [0.17, 0.24] | 7.1, 7.4, 7.6 |
 | P8-10 | Estimaciones del portal | Crudas en las series diarias; PPI en los KPI por banco y periodo | 7.1, 7.4 |
 | P8-11 | Registro de las revisiones | Tablas `hitl_items`, `hitl_events` y `hitl_reviews`; se elimina `hitl_triage_audit_log` | 6.1, 6.2, 7.2 |
-| P8-12 | Alcance de EPIC-7 | Por niveles: imprescindible, importante y deseable ([mapa del portal](epic_7.md#mapa-del-portal)) | 7.1–7.12 |
+| P8-12 | Alcance de EPIC-7 | Por niveles: imprescindible, importante y deseable ([estado de EPIC-7](epic_7.md); el mapa original, en el historial de git) | 7.1–7.12 |
 
 ### Para 5.9
 

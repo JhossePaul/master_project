@@ -3,7 +3,7 @@
 EPIC-4: sanitización PII por regex local (Cloud DLP opcional), persistencia
 idempotente en `bbva_voc_tds.sanitized_reviews_tds` y recibos de
 procesamiento en GCS. Especificación y límites en
-[EPIC-4](../../docs/backlog/epic_4.md).
+[el cierre de la sanitización](../../docs/backlog/epics.md#cierre-de-las-épicas-1-a-4).
 
 Estado: features 4.1 (paquete, configuración, preflight y CLI), 4.2
 (desidentificación DLP, segunda barrera regex, conteo de hallazgos

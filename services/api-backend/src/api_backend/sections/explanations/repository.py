@@ -86,7 +86,11 @@ class BigQueryExplanationsRepository:
             "SELECT model_version, text_key, fecha FROM "  # nosec B608
             f"{self._table('review_predictions_current')} "
             "WHERE bank_id = @bank AND id_resena = @id "
-            "AND model_version IS NOT NULL LIMIT 1",
+            "AND model_version IS NOT NULL "
+            "AND NOT EXISTS (SELECT 1 FROM "
+            f"{self._table('hitl_queue')} AS q WHERE q.id_resena = @id "
+            "AND q.reason = 'monitor_sample' "
+            "AND COALESCE(q.status, 'queued') != 'submitted') LIMIT 1",
             [
                 Param("bank", "STRING", bank_id),
                 Param("id", "STRING", id_resena),
@@ -139,8 +143,11 @@ class InMemoryExplanationsRepository:
         predictions: dict[tuple[str, str], CurrentPrediction] | None = None,
         texts: dict[tuple[str, str], str] | None = None,
         stored: list[ReviewExplanation] | None = None,
+        blind: set[str] | None = None,
     ) -> None:
         self.predictions = dict(predictions or {})
+        # reseñas en la muestra a ciegas: sin predicción ni explicación
+        self.blind = set(blind or ())
         self.texts = dict(texts or {})
         self.explanations = list(stored or [])
         self.saved: list[ReviewExplanation] = []
@@ -163,6 +170,8 @@ class InMemoryExplanationsRepository:
     def prediction(
         self, bank_id: str, id_resena: str
     ) -> CurrentPrediction | None:
+        if id_resena in self.blind:
+            return None
         return self.predictions.get((bank_id, id_resena))
 
     def text(self, bank_id: str, id_resena: str, fecha: datetime) -> str | None:

@@ -4,15 +4,7 @@ import { RequireRole } from "@/auth/RequireRole";
 import { AppShell } from "@/components/AppShell";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Role } from "@/config/nav";
-import { NotFound, UnderConstruction } from "@/sections/Placeholder";
-
-function guarded(role: Role, title: string): RouteObject["element"] {
-  return (
-    <RequireRole role={role}>
-      <UnderConstruction title={title} />
-    </RequireRole>
-  );
-}
+import { NotFound } from "@/sections/Placeholder";
 
 const HitlHome = lazy(() => import("@/sections/hitl/HitlHome"));
 const SentimentReview = lazy(() => import("@/sections/hitl/SentimentReview"));
@@ -57,7 +49,12 @@ export const routes: RouteObject[] = [
           Component: (await import("@/sections/landing/Landing")).default,
         }),
       },
-      { path: "reporte/*", element: guarded("lector", "Reporte de la tesis") },
+      {
+        path: "reporte/*",
+        lazy: async () => ({
+          Component: (await import("@/sections/report/ReportView")).default,
+        }),
+      },
       {
         path: "cockpit",
         lazy: async () => ({
@@ -150,7 +147,13 @@ export const routes: RouteObject[] = [
           </RequireRole>
         ),
       },
-      { path: "gobernanza", element: guarded("lector", "Gobernanza") },
+      {
+        path: "gobernanza/*",
+        lazy: async () => ({
+          Component: (await import("@/sections/governance/GovernanceView"))
+            .default,
+        }),
+      },
       { path: "*", element: <NotFound /> },
     ],
   },

@@ -1,0 +1,185 @@
+{
+ "figura": "fig3_07_gap_banco",
+ "fuentes": [
+  "docs/analytics/calibration/tnss_score_v0_metrics.json",
+  "docs/analytics/calibration/ppi_v0_m4_metrics.json"
+ ],
+ "datos": {
+  "filas": [
+   {
+    "ambito": "Banco Azul",
+    "estrellas": 3.72,
+    "puntaje_texto": 3.47,
+    "gap_ppi": {
+     "estimacion": 0.2623,
+     "ic": [
+      0.1812,
+      0.3435
+     ],
+     "ancho": 0.1623
+    },
+    "gap_oro": {
+     "estimacion": 0.3425,
+     "ic": [
+      0.1823,
+      0.5027
+     ],
+     "ancho": 0.3204
+    },
+    "brecha_neta": {
+     "estimacion": -0.1466,
+     "ic": [
+      -0.1874,
+      -0.1059
+     ],
+     "ancho": 0.0816
+    }
+   },
+   {
+    "ambito": "Banco Rojo",
+    "estrellas": 4.047,
+    "puntaje_texto": 3.814,
+    "gap_ppi": {
+     "estimacion": 0.218,
+     "ic": [
+      0.1611,
+      0.275
+     ],
+     "ancho": 0.1139
+    },
+    "gap_oro": {
+     "estimacion": 0.1427,
+     "ic": [
+      0.0213,
+      0.2641
+     ],
+     "ancho": 0.2427
+    },
+    "brecha_neta": {
+     "estimacion": -0.1557,
+     "ic": [
+      -0.1847,
+      -0.1268
+     ],
+     "ancho": 0.058
+    }
+   },
+   {
+    "ambito": "Banco Verde",
+    "estrellas": 4.419,
+    "puntaje_texto": 4.314,
+    "gap_ppi": {
+     "estimacion": 0.0971,
+     "ic": [
+      0.0413,
+      0.153
+     ],
+     "ancho": 0.1117
+    },
+    "gap_oro": {
+     "estimacion": 0.0697,
+     "ic": [
+      -0.051,
+      0.1904
+     ],
+     "ancho": 0.2414
+    },
+    "brecha_neta": {
+     "estimacion": -0.0887,
+     "ic": [
+      -0.1165,
+      -0.0609
+     ],
+     "ancho": 0.0556
+    }
+   },
+   {
+    "ambito": "Banco Gris",
+    "estrellas": 4.271,
+    "puntaje_texto": 4.041,
+    "gap_ppi": {
+     "estimacion": 0.2319,
+     "ic": [
+      0.1823,
+      0.2814
+     ],
+     "ancho": 0.0992
+    },
+    "gap_oro": {
+     "estimacion": 0.3633,
+     "ic": [
+      0.1852,
+      0.5414
+     ],
+     "ancho": 0.3562
+    },
+    "brecha_neta": {
+     "estimacion": -0.1631,
+     "ic": [
+      -0.1873,
+      -0.1388
+     ],
+     "ancho": 0.0485
+    }
+   },
+   {
+    "ambito": "Banco Morado",
+    "estrellas": 4.324,
+    "puntaje_texto": 4.081,
+    "gap_ppi": {
+     "estimacion": 0.2117,
+     "ic": [
+      0.1292,
+      0.2943
+     ],
+     "ancho": 0.1652
+    },
+    "gap_oro": {
+     "estimacion": 0.1119,
+     "ic": [
+      -0.0201,
+      0.2439
+     ],
+     "ancho": 0.264
+    },
+    "brecha_neta": {
+     "estimacion": -0.1228,
+     "ic": [
+      -0.1641,
+      -0.0815
+     ],
+     "ancho": 0.0826
+    }
+   },
+   {
+    "ambito": "Corpus",
+    "estrellas": 4.087,
+    "puntaje_texto": 3.878,
+    "gap_ppi": {
+     "estimacion": 0.2068,
+     "ic": [
+      0.1745,
+      0.2391
+     ],
+     "ancho": 0.0646
+    },
+    "gap_oro": {
+     "estimacion": 0.2285,
+     "ic": [
+      0.1568,
+      0.3001
+     ],
+     "ancho": 0.1433
+    },
+    "brecha_neta": {
+     "estimacion": -0.138,
+     "ic": [
+      -0.1542,
+      -0.1218
+     ],
+     "ancho": 0.0324
+    }
+   }
+  ]
+ }
+}
