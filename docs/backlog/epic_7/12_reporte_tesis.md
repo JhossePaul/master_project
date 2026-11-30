@@ -161,7 +161,7 @@ Cada archivo lleva la fecha de corte y la consulta que lo produjo. Ningún archi
 * **Decisiones del autor** (2026-11-28, en esta sesión):
   * **Aporte:** la opción A, medición y operación: las estrellas son una etiqueta ruidosa (12.5 %), RoBERTuito ajustado con la plata empata con Gemini en el *test* (κ 0.929 contra 0.943) y el *gap* en estrellas se estima con PPI; después se opera con MLOps, HITL y gobernanza. Las preguntas P1 a P4 están en la introducción.
   * **Título:** «*Label Noise Bias* y *Satisfaction Gap* en reseñas de apps bancarias mexicanas: estimación con PPI y operación con MLOps y revisión humana». Portada (2026-11-29): Jhosse Paul Márquez Ruíz; Universidad Panamericana, Posgrados; Maestría en Ciencia de Datos BBVA (va entre los marcadores de patrocinio); profesor de la materia Carlos González Martínez (no hay asesor); diciembre de 2026.
-  * **Índice detallado:** aprobado tal cual ([`indice_detallado.md`](../../thesis/indice_detallado.md)).
+  * **Índice detallado:** aprobado tal cual (`indice_detallado.md`, archivado en la segunda ronda; queda en el historial de git).
   * **Alcance:** primero solo Markdown (`.md`, no MDX), legible en GitHub; la sección del portal va después. Las figuras son tablas con los datos del JSON, más un registro (`figuras.json`, 16 figuras) que dice qué gráfica de D3 las dibujará.
   * **Agregados de BigQuery:** no se exportaron; la tesis usa solo los JSON de `docs/analytics/` y las cifras de operación de [`epics.md`](../epics.md). `tools/export_thesis_aggregates.py` y `docs/thesis/data/` quedan para cuando se haga el portal.
 * **Hecho:**
