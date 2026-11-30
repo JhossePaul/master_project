@@ -8,7 +8,7 @@
   * `experiments/analytics/`: proyecto `uv` **independiente del workspace** (su propio `pyproject.toml` y `uv.lock`), para que las dependencias de experimentación no entren al lock de producción. El código es el paquete `voc_analytics` (`src/`), agrupado por etapa: `snapshot`, `eda`, `labeling`, `sampling`, `annotation`, `analysis`, `sentiment`, `topics`, `calibration` (5.6) y `scale` (5.7). Comandos en su [README](../../experiments/analytics/README.md).
   * `docs/analytics/`: reportes por etapa, con las mismas carpetas que el paquete (`eda/`, `labeling/`, `sentiment/`, `topics/`, `calibration/`, `scale/`) y el registro de decisión de 5.8 ([`decision_record.md`](../analytics/decision_record.md), aprobado).
   * `docs/contracts/`: el [esquema de salida v3](../contracts/analytics_outputs_v3.md), aprobado en 5.8 (P8-5, P8-11).
-  * `docs/governance/`: [Data Card](../governance/data_card.md), [Model Card](../governance/model_card.md) y [matriz FMEA](../governance/ethical_fmea_matrix.md) (filas F-10 a F-20 de EPIC-5). Al cerrar EPIC-5 eran la Data Card `v0.2` (después 0.3) y la Model Card 0.1; las vigentes son la 0.4 y la 0.2 ([paso 10 de EPIC-7](epic_7/10_gobernanza.md)).
+  * `docs/governance/`: [Data Card](../governance/data_card.md), [Model Card](../governance/model_card.md) y [matriz FMEA](../governance/ethical_fmea_matrix.md) (filas F-10 a F-20 de EPIC-5). Al cerrar EPIC-5 eran la Data Card `v0.2` (después 0.3) y la Model Card 0.1; las vigentes son la 0.4 y la 0.2 (paso 10 de EPIC-7 (terminado el 2026-11-29)).
 
 ---
 

@@ -4,11 +4,10 @@
 
 | Paso | Archivo | Feature | Prioridad |
 | :-: | :--- | :--- | :--- |
-| 10 | [`10_gobernanza.md`](10_gobernanza.md) | 7.11 Data Card, Model Card y FMEA | Terminado (2026-11-29); la página `/gobernanza`, deseable |
 | 11 | [`11_cierre_y_pruebas.md`](11_cierre_y_pruebas.md) | 7.12 Revisión de seguridad, costo y cierre | Después del 10 |
 | 12 | [`12_reporte_tesis.md`](12_reporte_tesis.md) | 7.4 Reporte de la tesis | Borrador terminado (2026-11-29); falta la revisión del autor |
 
-Los pasos 10 (solo `docs/governance/`) y 12 (solo `docs/thesis/`) no comparten rutas: uno puede ir en una sesión paralela.
+El paso 10 (gobernanza) se terminó el 2026-11-29 y se quitó de la carpeta; su resumen está en `epic_7.md`.
 
 ## Protocolo
 

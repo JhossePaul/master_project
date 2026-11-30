@@ -20,6 +20,7 @@
 | 7.7 HITL | Sentimiento (modo ciego y asistido), aspectos, curaduría de tópicos y pestaña Muestras. **Inoperable para etiquetar** (ver arriba) |
 | 7.8 Alertas de deriva | Bandeja, detalle y transiciones auditadas |
 | 7.9 MLOps y AIOps | Señales de calidad, registro de modelos y acciones (reentrenar, *re-scoring*, promover, *rollback*, re-ajustar tópicos) |
+| 7.11 Gobernanza | Model Card 0.2, Data Card 0.4 y FMEA al día con lo desplegado (2026-11-29), con las filas del etiquetado en Streamlit y de los avisos que nadie recibe |
 | 7.10 Administración | `risk_policy` y `drift_policy` versionadas, historial y oro desde el HITL |
 
 Las verificaciones en dev que no se hicieron y no bloquean están en [EPIC-8](epic_8.md) (pendientes 13, 14 y 15).
@@ -28,9 +29,9 @@ Las verificaciones en dev que no se hicieron y no bloquean están en [EPIC-8](ep
 
 | Paso | Feature | Estado | Detalle |
 | :-: | :--- | :--- | :--- |
-| 10 | 7.11 Data Card, Model Card y FMEA | **Terminado** (2026-11-29): Model Card 0.2, Data Card 0.4, FMEA con F-26 y F-27. Falta la página `/gobernanza` (deseable) | [`10_gobernanza.md`](epic_7/10_gobernanza.md) |
 | 11 | 7.12 Pruebas, revisión de seguridad, costo y cierre | Pendiente (las *quality gates* pasan en CI; faltan la revisión de seguridad en dev, la tabla de costo y la documentación) | [`11_cierre_y_pruebas.md`](epic_7/11_cierre_y_pruebas.md) |
-| 12 | 7.4 Reporte de la tesis | **Borrador terminado** (2026-11-29): capítulos 1 a 5 en `docs/thesis/` (~34 000 palabras, 52 referencias verificadas, `tools/check_thesis.py` en verde). Faltan la revisión del autor, el tag `tesis-v1` y, si da tiempo, la sección `/reporte` del portal | [`12_reporte_tesis.md`](epic_7/12_reporte_tesis.md) |
+| — | Página `/gobernanza` (deseable) | Pendiente: los tres documentos de `docs/governance/` en el portal, con la misma infraestructura de `/reporte` | — |
+| 12 | 7.4 Reporte de la tesis | **Borrador terminado y publicado en `/reporte` en local** (2026-11-29): capítulos 1 a 5 en `docs/thesis/` (~34 000 palabras, 52 referencias verificadas, `tools/check_thesis.py` en verde). Faltan la revisión del autor, el tag `tesis-v1` y, si da tiempo, la sección `/reporte` del portal | [`12_reporte_tesis.md`](epic_7/12_reporte_tesis.md) |
 
 ## 🧭 Principios que siguen valiendo
 

@@ -1,6 +1,6 @@
 # EPIC-8: Pendientes técnicos
 
-* **Estado (2026-11-28):** abierta como lista. Los pendientes 12 (etiquetar en Streamlit) y 13 (atender las alertas abiertas) son los urgentes.
+* **Estado (2026-11-28):** abierta como lista. El 13 (atender las alertas abiertas) es el urgente. El etiquetado en Streamlit (antes pendiente 12) quedó hecho el 2026-11-29: la app etiqueta sobre la cola de BigQuery ([uso](../analytics/labeling/hitl_streamlit.md)) y la muestra a ciegas del tercer trimestre está completa; los 2 400 casos de baja confianza en cola son opcionales.
 * **Antes:** Reúne deudas que no bloquean cerrar EPIC-6 ni empezar EPIC-7; se atienden al final del proyecto o cuando una de ellas empiece a costar.
 * **Regla:** una deuda entra aquí con su motivo y su efecto; si se decide no atenderla, se tacha con la fecha y el criterio.
 
@@ -21,7 +21,6 @@
 | 9 | **La ingesta no registra costo** (`ingestion_runs_log_v2`) | AIOps (7.9) muestra la duración derivada y el costo como "sin dato"; medirlo exigiría la exportación de Cloud Billing | Planificación de EPIC-7 (2026-10-25) |
 | 10 | **Días en hora de la Ciudad de México** en vez de UTC: `DATE(fecha, 'America/Mexico_City')` en `daily_topic_labels`, en las series diarias de la API y en todas las vistas y tablas que agrupan por día o por mes (`kpi_estimates`, `drift_metrics`), con la validación de temas diarios repetida contra los experimentos | Una reseña de las 20:00 de CDMX cuenta en el día siguiente, y eso mueve reseñas entre días en las series y en el top 5 diario. Decisión del autor (2026-10-25): no le encanta UTC, pero cambiarlo exige tocar todas las vistas que se consumen; mientras tanto el portal rotula el eje "día (UTC)" | Cuestionario de diseño de EPIC-7 (L-05) |
 | 11 | **Portal amigable en el teléfono** (ver la sección "Portal móvil") | La decisión `L-04` fijó escritorio primero: por debajo de 1 024 px solo la landing y las tarjetas se leen en una columna, y el HITL, el Explorador y la administración piden una pantalla más ancha | Revisión de la landing en dev (2026-10-26) |
-| 12 | **Etiquetar en Streamlit sobre la cola de BigQuery** (urgente; ver la sección "Etiquetado en Streamlit"). La app quedó lista y **la muestra a ciegas del tercer trimestre se completó el 2026-11-29** (300 de 300, más 32 casos de baja confianza); el monitor calcula el κ en su siguiente corrida semanal. **Fecha límite: 2026-12-31**: el monitor calcula el κ solo del último trimestre cerrado y con la muestra completa, así que si las 300 del tercer trimestre no están revisadas al cerrar el año, ese κ no se calcula nunca. Reemplaza al antiguo "HITL sin espera" | El autor declaró la pantalla de revisión del portal inoperable para etiquetar (2026-11-28). Sin etiquetas no se calcula el κ trimestral del monitor: la muestra a ciegas del tercer trimestre lleva 22 de 300 revisiones | Decisión del autor (2026-11-28) |
 | 13 | **Atender las primeras alertas de deriva reales** (urgente): el monitor emitió 5 el 2026-11-02, todas de octubre y todas abiertas (Azteca: familias de atención y de dinero y cargos, y vocabulario fuera del léxico; BBVA: atención; Santander: diseño visual; z entre 4.4 y 7.7 con umbral 4). Revisarlas en `/alertas`, confirmarlas o descartarlas, y comprobar que llegó el correo: el canal de avisos manda a la cuenta de `alert_email` en Pulumi, que no es la cuenta de Gmail conectada a esta sesión, y en esa no hay ningún aviso | El autor creía que no había avisos porque no le llegó nada; el correo no se ha verificado y las alertas siguen sin dueño. Con ellas también se revisan los parámetros que la administración dejó nulos (tope semanal, subida y doble revisión) | Paso 7 de EPIC-7; revisión del 2026-11-28 |
 | 14 | **Cerrar MLOps en dev** (paso 8 de EPIC-7): aplicar la infraestructura (permisos de la API sobre los cuatro Jobs y sobre `ml_artifacts/`), desplegar la imagen, comprobar que el registro muestra `robertuito_sentiment_v1` promovido con sus métricas y, **con aprobación del autor**, lanzar "Re-ajustar tópicos" desde el botón (costo $0) y ver su corrida en `inference_runs` con quién y por qué | La API, `ml-inference` y el portal se probaron con datos de muestra, con lectores falsos y en local; lo que no se ejerció es el Job real lanzado por la cuenta de la API y las lecturas contra `model_versions` y `model_quality` de dev. El botón de re-ajuste de tópicos solo se habilita con `topic_refit_trigger = manual` | Paso 8 de EPIC-7 (2026-10-26) |
 | 15 | **Nombre del permiso de IAP por persona**: `voc-portal-iap-<10 hex>` sale del SHA-256 del correo sin sal y se puede adivinar por diccionario (aparece en el estado de Pulumi). Cambiarlo a un HMAC con clave propia o a un índice estable | Cambiar el nombre recrea el permiso de cada persona; conviene hacerlo antes de dar acceso a alguien más que el autor | Paso 1 de EPIC-7 |
@@ -55,27 +54,3 @@
 * **Antes de empezar:** revisar con el autor qué secciones sí valen la pena en el teléfono; esta lista es una propuesta.
 
 ---
-
-## Etiquetado en Streamlit
-
-* **Estado (2026-11-29):** implementado y probado contra un dataset desechable; falta la primera sesión real sobre `bbva_voc_tds`, con la aprobación del autor. Uso, diseño y riesgos en [`hitl_streamlit.md`](../analytics/labeling/hitl_streamlit.md). Decisión del autor (2026-11-28): la pantalla de revisión del portal no sirve para etiquetar (lenta, incómoda); se etiqueta con la app de Streamlit de los experimentos (`experiments/analytics/src/voc_analytics/annotation/app.py`), que el autor ya usó para el oro. La propuesta anterior ("HITL sin espera", con Firestore o Redis) se descarta; queda en el historial de git.
-* **Decisiones del autor (2026-11-28):**
-  * `voc-common` entra como dependencia de ruta del proyecto de experimentos: las filas se validan con los mismos contratos que la API;
-  * sin comentario libre (`comment` nulo): no hace falta Cloud DLP en la laptop;
-  * el hash del revisor usa la misma sal que la API (`USER_HASH_SALT`), y la app muestra cuántas revisiones previas tiene ese hash;
-  * pantalla fluida: los casos se toman por lotes en segundo plano, cada respuesta va a una caché local sin texto y se sube con un botón o al terminar la sesión;
-  * el orden es el de la prioridad del portal (primero `monitor_sample`, después `low_confidence`);
-  * solo sentimiento; aspectos queda pendiente hasta que haya casos.
-* **Qué había:** la app leía una cola local (`data/labels/gold_v0/queue.parquet`) y escribía un CSV local. La cola real vive en BigQuery (`hitl_items`, `hitl_events`, vista `hitl_queue`) y las revisiones van a `hitl_reviews`, que es lo que leen el monitor (κ trimestral, tasa de corrección) y el reentrenamiento.
-* **Lo que falta al 2026-11-28** (conteo en dev):
-  * **sentimiento a ciegas (`monitor_sample`, tercer trimestre): 281 pendientes** (280 en cola y 1 abierta) de 300; hechas 22. El κ del trimestre solo se calcula con las 300 revisadas. La del cuarto trimestre (otras 300) se crea al cerrar el 2026-12-31;
-  * **sentimiento asistido (`low_confidence`): 2 387 en cola**, sin ninguna revisada, y crecen unas 400 a 600 por semana. No bloquean el κ; alimentan la tasa de corrección y el reentrenamiento;
-  * **aspectos: 0** (no se ha creado ninguna muestra);
-  * **curaduría de tópicos: 0** (no hay versión de tópicos más nueva que `topics_v1`; el re-ajuste es manual).
-* **Alcance propuesto:**
-  1. un modo de la app que tome casos de `hitl_queue` (por motivo y prioridad) con el mismo bloqueo de 15 minutos, lea el texto sanitizado del TDS y escriba en `hitl_events` y `hitl_reviews` con el mismo esquema, el hash del revisor y la versión de la guía;
-  2. el modo ciego se respeta: `monitor_sample` nunca muestra la predicción; sin explicación en ningún caso;
-  3. el texto se queda en la máquina del autor solo en memoria (ni CSV ni parquet con texto), con la cuenta del autor y dentro de GCP;
-  4. primero `monitor_sample`, luego `low_confidence`.
-* **Hecho (2026-11-29):** en un dataset desechable con el esquema de `bbva_voc_tds`, las revisiones hechas en Streamlit quedaron en `hitl_reviews` y las mediciones del monitor las contaron (κ con la muestra completa y tasa de corrección). Falta la fila de la matriz FMEA (la agrega la sesión de gobernanza; los riesgos están en el documento de uso).
-* **Terminado cuando:** las revisiones hechas en Streamlit aparecen en `hitl_reviews` y el monitor las cuenta igual que las del portal (prueba con un dataset desechable), y la fila de la [matriz FMEA](../governance/ethical_fmea_matrix.md) sobre texto en la laptop cubre este uso.
