@@ -1,0 +1,235 @@
+% Generado por tools/build_thesis_latex.py desde docs/thesis/; no se edita a mano.
+\chapter{Datos de las figuras}
+
+Cada tabla contiene los datos de la gráfica del mismo número.
+
+\section*{Figura 3.1}\phantomsection\label{datos:3.1}
+{\scriptsize\setlength{\tabcolsep}{3.5pt}%
+\noindent\begin{tabular}{@{}>{\centering\arraybackslash}p{\dimexpr 0.1916\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0784\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0784\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0784\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0784\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1219\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1161\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1219\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1350\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Estrellas} & \textbf{Oro \texttt{NEG}} & \textbf{Oro \texttt{NEU}} & \textbf{Oro \texttt{POS}} & \textbf{Oro n} & \textbf{Plata \texttt{NEG}} & \textbf{Plata \texttt{NEU}} & \textbf{Plata \texttt{POS}} & \textbf{Plata, filas} \\
+\midrule
+1$\bigstar$ & 129 & 5 & 1 & 135 & 97.7\,\% & 0.9\,\% & 1.2\,\% & 20\,374 \\
+2$\bigstar$ & 22 & 1 & 2 & 25 & 93.4\,\% & 2.3\,\% & 3.7\,\% & 9\,348 \\
+3$\bigstar$ & 38 & 7 & 4 & 49 & 73.3\,\% & 5.8\,\% & 20.2\,\% & 11\,002 \\
+4$\bigstar$ & 28 & 4 & 63 & 95 & 28.5\,\% & 3.7\,\% & 67.3\,\% & 15\,936 \\
+5$\bigstar$ & 11 & 6 & 274 & 291 & 2.8\,\% & 1.5\,\% & 95.3\,\% & 43\,266 \\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Figura 3.2}\phantomsection\label{datos:3.2}
+{\footnotesize\setlength{\tabcolsep}{5pt}%
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3470\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1797\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1797\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1467\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1467\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Modelo} & \textbf{κ \textit{dev} aleatorio [IC 95\,\%]} & \textbf{κ \textit{dev} dirigido [IC 95\,\%]} & \textbf{Macro-F1} & \textbf{F1 \texttt{NEU}} \\
+\midrule
+Las estrellas como clasificador & 0.684 [0.648, 0.720] & 0.137 [0.079, 0.199] & 0.624 & 0.159 \\
+\texttt{TextBlob} (léxico en inglés) & 0.017 [0.008, 0.026] & 0.001 [−0.012, 0.014] & 0.078 & 0.074 \\
+RoBERTuito sin ajuste & 0.530 [0.495, 0.566] & 0.421 [0.336, 0.497] & 0.603 & 0.154 \\
+BETO sin ajuste & 0.600 [0.562, 0.640] & 0.346 [0.274, 0.423] & 0.621 & 0.187 \\
+TF-IDF entrenado con las estrellas & 0.708 [0.670, 0.747] & 0.092 [0.017, 0.169] & 0.637 & 0.162 \\
+TF-IDF con estrellas y \textit{confident learning} & 0.643 [0.603, 0.684] & 0.152 [0.077, 0.229] & 0.607 & 0.099 \\
+TF-IDF con estrellas y corrección \textit{forward} & 0.831 [0.795, 0.865] & 0.141 [0.069, 0.213] & 0.621 & 0.000 \\
+TF-IDF con regresión logística entrenado con la plata & 0.869 [0.837, 0.900] & 0.457 [0.376, 0.528] & 0.771 & 0.415 \\
+Delora (limpias y RCE), 3 semillas & 0.860–0.874 & 0.383–0.431 & 0.704–0.750 & 0.216–0.350 \\
+Delora (solo limpias), 3 semillas & 0.805–0.841 & 0.246–0.395 & 0.613–0.693 & 0.000–0.205 \\
+RoBERTuito con \textit{label smoothing} (ε = 0.1), 3 semillas & 0.912–0.915 & 0.630–0.631 & 0.819–0.840 & 0.522–0.583 \\
+BETO ajustado con la plata, 3 semillas & 0.912–0.923 & 0.569–0.587 & 0.823–0.846 & 0.533–0.596 \\
+\textbf{RoBERTuito ajustado con la plata}, 3 semillas & \textbf{0.912–0.922} & \textbf{0.625–0.638} & 0.821–0.839 & 0.522–0.583 \\
+\textbf{Gemini como clasificador directo} & \textbf{0.933 [0.910, 0.956]} & 0.607 [0.531, 0.680] & 0.892 & 0.731 \\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Figura 3.3}\phantomsection\label{datos:3.3}
+(a) \textit{Dev} aleatorio; filas = oro, columnas = predicción.\par\nopagebreak
+
+{\small\setlength{\tabcolsep}{5pt}%
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.2162\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.5255\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.2582\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Oro} & \textbf{RoBERTuito ajustado (semilla 1): \texttt{NEG} / \texttt{NEU} / \texttt{POS}} & \textbf{Gemini: \texttt{NEG} / \texttt{NEU} / \texttt{POS}} \\
+\midrule
+\texttt{NEG} (273) & 263 / 2 / 8 & 263 / 2 / 8 \\
+\texttt{NEU} (30) & 9 / 12 / 9 & 4 / 19 / 7 \\
+\texttt{POS} (491) & 2 / 2 / 487 & 4 / 1 / 486 \\
+\bottomrule
+\end{tabular}\par}
+(b) \textit{Test}.\par\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{5pt}%
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.1922\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1846\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1238\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1238\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1086\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2670\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Métrica} & \textbf{RoBERTuito, semilla 1} & \textbf{Semilla 2} & \textbf{Semilla 3} & \textbf{Gemini} & \textbf{Gemini − semilla 1 [IC 95\,\%]} \\
+\midrule
+κ & 0.929 & 0.925 & 0.932 & 0.943 & +0.014 [−0.010, 0.037] \\
+F1 \texttt{NEG} & 0.970 & 0.967 & 0.972 & 0.979 & +0.009 [−0.005, 0.024] \\
+F1 \texttt{NEU} & 0.629 & 0.629 & 0.667 & 0.718 & +0.089 [−0.060, 0.261] \\
+F1 \texttt{POS} & 0.978 & 0.977 & 0.978 & 0.981 & +0.003 [−0.006, 0.011] \\
+Recall \texttt{NEG} & 0.976 & 0.972 & 0.976 & 0.981 & +0.005 [−0.014, 0.024] \\
+Precisión \texttt{NEG} & 0.963 & 0.963 & 0.967 & 0.977 & +0.014 [−0.005, 0.036] \\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Figura 3.4}\phantomsection\label{datos:3.4}
+{\small\setlength{\tabcolsep}{5pt}%
+\noindent\begin{tabular}{@{}>{\centering\arraybackslash}p{\dimexpr 0.1947\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3894\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.4159\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Intervalo de confianza} & \textbf{Sin calibrar: n / peso / confianza / acierto} & \textbf{Con temperatura: n / peso / confianza / acierto} \\
+\midrule
+0.4–0.5 & — & 2 / 0.0013 / 0.4743 / 0.1145 \\
+0.5–0.6 & 5 / 0.0030 / 0.5546 / 0.0500 & 6 / 0.0045 / 0.5581 / 0.6282 \\
+0.6–0.7 & 2 / 0.0020 / 0.6756 / 1.0000 & 4 / 0.0026 / 0.6731 / 0.7287 \\
+0.7–0.8 & 2 / 0.0010 / 0.7433 / 1.0000 & 11 / 0.0076 / 0.7458 / 0.3955 \\
+0.8–0.9 & 10 / 0.0075 / 0.8582 / 0.4783 & 20 / 0.0191 / 0.8626 / 0.5294 \\
+0.9–1.0 & 775 / 0.9866 / 0.9984 / 0.9778 & 751 / 0.9650 / 0.9870 / 0.9881 \\
+\textbf{ECE} & \textbf{0.0256} & \textbf{0.0109} \\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Figura 3.5}\phantomsection\label{datos:3.5}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}%
+\noindent\begin{tabular}{@{}>{\centering\arraybackslash}p{\dimexpr 0.1375\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1375\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1905\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0969\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1625\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1240\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1511\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Cobertura objetivo} & \textbf{Cobertura real} & \textbf{Riesgo, aleatorio [IC 95\,\%]} & \textbf{Umbral} & \textbf{Errores que van a revisión} & \textbf{Riesgo, dirigido} & \textbf{Revisiones por semana} \\
+\midrule
+100\,\% & 1.000 & 2.86\,\% & 0.439 & 0\,\% & 22.9\,\% & 0 \\
+98\,\% & 0.981 & 2.01\,\% [0.93, 3.25] & 0.852 & 31.1\,\% & 22.3\,\% & \textasciitilde{}70 \\
+95\,\% & 0.950 & 0.53\,\% [0.11, 1.62] & 0.936 & 82.5\,\% & 20.5\,\% & \textasciitilde{}175 \\
+\textbf{90\,\%} & \textbf{0.901} & \textbf{0.42\,\% [0.03, 1.06]} & \textbf{0.974} & \textbf{86.6\,\%} & \textbf{18.3\,\%} & \textbf{\textasciitilde{}350} \\
+85\,\% & 0.851 & 0.45\,\% [0.03, 1.12] & 0.983 & 86.6\,\% & 18.2\,\% & \textasciitilde{}520 \\
+80\,\% & 0.801 & 0.40\,\% [0.00, 1.09] & 0.985 & 88.8\,\% & 17.2\,\% & \textasciitilde{}700 \\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Figura 3.6}\phantomsection\label{datos:3.6}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}%
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.1471\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0750\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1250\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1394\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1558\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1673\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1904\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Ámbito} & \textbf{\texttt{NEG}: oro solo} & \textbf{\texttt{NEG}: PPI Gemini} & \textbf{\texttt{NEG}: PPI RoBERTuito} & \textbf{Estrellas ≠ texto: oro solo} & \textbf{Estrellas ≠ texto: PPI Gemini} & \textbf{Estrellas ≠ texto: PPI RoBERTuito} \\
+\midrule
+Banco Azul & 15.3 & 3.5 (4.4×) & 4.5 (3.4×) & 11.1 & 6.3 (1.8×) & 6.4 (1.7×) \\
+Banco Rojo & 12.5 & 3.4 (3.7×) & 3.1 (4.0×) & 8.5 & 3.1 (2.8×) & 2.6 (3.3×) \\
+Banco Verde & 10.5 & 3.3 (3.2×) & 3.0 (3.5×) & 8.4 & 1.9 (4.5×) & 3.5 (2.4×) \\
+Banco Gris & 13.3 & 2.3 (5.7×) & 3.4 (3.9×) & 10.8 & 2.3 (4.7×) & 2.6 (4.2×) \\
+Banco Morado & 11.6 & 4.4 (2.6×) & 4.8 (2.5×) & 10.2 & 4.8 (2.1×) & 6.9 (1.5×) \\
+\textbf{Corpus} & 6.5 & 1.6 (4.1×) & 1.8 (3.6×) & 4.8 & 2.1 (2.3×) & 2.3 (2.1×) \\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Figura 3.7}\phantomsection\label{datos:3.7}
+{\footnotesize\setlength{\tabcolsep}{5pt}%
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.1438\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1241\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0996\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1974\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2108\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2243\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Banco} & \textbf{Estrellas} & \textbf{Puntaje del texto} & \textbf{\textbf{\textit{Gap} con PPI [IC 95\,\%]}} & \textbf{\textit{Gap} con el oro solo [IC 95\,\%]} & \textbf{Brecha neta ordinal [IC 95\,\%]} \\
+\midrule
+Banco Azul & 3.720 & 3.470 & \textbf{+0.262 [0.181, 0.344]} & +0.343 [0.182, 0.503] & −0.147 [−0.187, −0.106] \\
+Banco Rojo & 4.047 & 3.814 & \textbf{+0.218 [0.161, 0.275]} & +0.143 [0.021, 0.264] & −0.156 [−0.185, −0.127] \\
+Banco Verde & 4.419 & 4.314 & \textbf{+0.097 [0.041, 0.153]} & +0.070 [−0.051, 0.190] & −0.089 [−0.117, −0.061] \\
+Banco Gris & 4.272 & 4.041 & \textbf{+0.232 [0.182, 0.281]} & +0.363 [0.185, 0.541] & −0.163 [−0.187, −0.139] \\
+Banco Morado & 4.324 & 4.081 & \textbf{+0.212 [0.129, 0.294]} & +0.112 [−0.020, 0.244] & −0.123 [−0.164, −0.082] \\
+\textbf{Corpus} & 4.087 & 3.878 & \textbf{+0.207 [0.175, 0.239]} & +0.229 [0.157, 0.300] & −0.138 [−0.154, −0.122] \\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Figura 3.8}\phantomsection\label{datos:3.8}
+{\footnotesize\setlength{\tabcolsep}{5pt}%
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.1940\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1503\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1179\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1179\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1674\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.2524\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Banco} & \textbf{Filas} & \textbf{Por el modelo} & \textbf{Por el léxico} & \textbf{Excluidas} & \textbf{Elegibles para familias y tópicos} \\
+\midrule
+Banco Azul & 787\,875 & 83.2\,\% & 15.3\,\% & 1.5\,\% & 292\,190 (37.1\,\%) \\
+Banco Rojo & 623\,594 & 81.8\,\% & 16.7\,\% & 1.5\,\% & 166\,635 (26.7\,\%) \\
+Banco Verde & 590\,981 & 78.0\,\% & 20.1\,\% & 1.9\,\% & 93\,004 (15.7\,\%) \\
+Banco Gris & 518\,393 & 82.5\,\% & 16.1\,\% & 1.5\,\% & 120\,675 (23.3\,\%) \\
+Banco Morado & 128\,204 & 85.2\,\% & 13.3\,\% & 1.5\,\% & 30\,849 (24.1\,\%) \\
+\textbf{Corpus} & 2\,649\,047 & 81.7\,\% & 16.7\,\% & 1.6\,\% & 703\,353 (26.6\,\%) \\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Figura 3.9}\phantomsection\label{datos:3.9}
+{\small\setlength{\tabcolsep}{5pt}%
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.2544\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3077\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.2249\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2130\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Familia} & \textbf{Prevalencia [IC 95\,\%], 1\,500 extracciones ponderadas} & \textbf{Prevalencia por texto único, histórico} & \textbf{κ autor–Gemini [IC 95\,\%], 300 textos} \\
+\midrule
+Falla general de la app & 29.5\,\% [27.3, 31.9] & 27.4\,\% & 0.549 [0.439, 0.655] \\
+Acceso y autenticación & 24.4\,\% [22.3, 26.6] & 28.0\,\% & 0.701 [0.598, 0.795] \\
+Transferencias y pagos & 13.7\,\% [12.1, 15.5] & 14.4\,\% & 0.683 [0.544, 0.798] \\
+Productos y cuentas & 11.5\,\% [9.9, 13.1] & 13.0\,\% & 0.617 [0.471, 0.742] \\
+Lentitud general & 10.6\,\% [9.1, 12.1] & 9.7\,\% & 0.864 [0.741, 0.951] \\
+Usabilidad y recorrido & 8.3\,\% [6.9, 9.7] & 9.2\,\% & 0.740 [0.621, 0.843] \\
+Atención & 8.1\,\% [6.7, 9.5] & 9.0\,\% & 0.679 [0.484, 0.832] \\
+Compatibilidad, instalación y actualización & 7.9\,\% [6.6, 9.3] & 9.0\,\% & 0.766 [0.638, 0.872] \\
+Dinero y cargos & 2.7\,\% [1.9, 3.5] & 2.9\,\% & 0.615 [0.241, 0.872] \\
+Diseño visual & 1.8\,\% [1.2, 2.5] & 1.5\,\% & 0.737 [0.517, 0.893] \\
+Otro problema (último recurso) & 0.6\,\% [0.3, 1.1] & 1.1\,\% & 0.000 \\
+Marca de actualización & 16.3\,\% [14.4, 18.2] & 17.7\,\% & 0.70 \\
+Marca de seguridad & 2.1\,\% [1.4, 2.8] & 2.7\,\% & 0.56 \\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Figura 3.10}\phantomsection\label{datos:3.10}
+{\footnotesize\setlength{\tabcolsep}{5pt}%
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.1917\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2147\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1084\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1840\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1447\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1564\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Embeddings} & \textbf{Tamaño mínimo / muestras mínimas} & \textbf{Tópicos} & \textbf{Ruido por semilla} & \textbf{ARI entre semillas} & \textbf{¿Colapsa?} \\
+\midrule
+MiniLM & 25 / 5 & 117 & 39.8 / 41.3 / 39.4\,\% & 0.839 & No \\
+MiniLM & 25 / 10 & 91 & 39.8 / 43.6 / 42.5\,\% & 0.431 & No \\
+MiniLM & 25 / igual & 73 & 38.2 / 46.4 / 45.9\,\% & 0.615 & No \\
+MiniLM & 50 / 5 & 65 & 35.8 / 43.0 / 36.3\,\% & 0.400 & No \\
+MiniLM & 50 / 10 (elegida en el piloto) & 55 & 36.9 / 43.6 / 35.8\,\% & 0.713 & No \\
+MiniLM & 100 / 5 & 27 & 27.5 / 28.9 / 26.3\,\% & 0.975 & En el barrido de largo \\
+MiniLM & 50 / igual & 5 & 0.0 / 11.4 / 0.0\,\% & 0.546 & Sí \\
+MiniLM & 100 / 10 & 8 & 1.5 / 28.0 / 24.0\,\% & 0.113 & Sí \\
+MiniLM & 100 / igual & 5 & 0.5 / 0.6 / 0.3\,\% & 0.992 & Sí \\
+RoBERTuito base & 9 configuraciones & 2–5 & 0–1.1\,\% & 0.955–0.999 & Sí, en todas \\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Figura 3.11}\phantomsection\label{datos:3.11}
+(a) \textit{Benchmarks} en CPU, 2\,000 textos.\par\nopagebreak
+
+{\footnotesize\setlength{\tabcolsep}{5pt}%
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.2657\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1316\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1477\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1316\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1477\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1757\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Entorno} & \textbf{fp32 sin ordenar} & \textbf{fp32 ordenado} & \textbf{int8 sin ordenar} & \textbf{int8 ordenado} & \textbf{Memoria pico (MB)} \\
+\midrule
+Apple Silicon, 1 hilo & 37.8 & 147.6 & 5.5 & 22.2 & 1\,219–1\,536 \\
+Apple Silicon, 4 hilos & 51.0 & 199.4 & 19.3 & 79.7 & 1\,492–1\,689 \\
+Cloud Run, 1 vCPU, 2 GiB & 5.5 & \textbf{22.6} & 6.3 & 27.2 & 1\,228–1\,382 \\
+Cloud Run, 2 vCPU, 4 GiB, 2 hilos & 11.2 & 46.0 & 20.9 & 88.4 & 1\,237–1\,389 \\
+\bottomrule
+\end{tabular}\par}
+(b) Corridas medidas.\par\nopagebreak
+
+{\small\setlength{\tabcolsep}{5pt}%
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3847\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1510\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3134\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1510\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Corrida} & \textbf{Textos} & \textbf{Costo o tiempo} & \textbf{Por 1\,000 textos} \\
+\midrule
+Familias, negativas de la plata & 40\,382 & 3.64 USD & \textasciitilde{}0.09 USD \\
+Familias, negativas de la muestra de PPI & 39\,635 & 3.60 USD & 0.091 USD \\
+Familias, histórico completo & 659\,416 & \textbf{60.61 USD} & 0.092 USD \\
+Sentimiento, histórico en la T4 (por semilla) & 1\,429\,675 & 346–357 s de GPU y 1\,630 s de preparación & 0 USD \\
+\bottomrule
+\end{tabular}\par}
+
+\section*{Figura 3.12}\phantomsection\label{datos:3.12}
+{\small\setlength{\tabcolsep}{5pt}%
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.2931\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.2356\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.2356\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.2356\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Ventana} & \textbf{≤ 5\,\% de días marcados} & \textbf{≤ 10\,\%} & \textbf{≤ 20\,\%} \\
+\midrule
+\textbf{1 día} & \textbf{40.6\,\% (41)} & \textbf{54.5\,\% (55)} & \textbf{65.3\,\% (66)} \\
+2 días & 36.6\,\% (37) & 48.5\,\% (49) & 57.4\,\% (58) \\
+3 días & 32.7\,\% (33) & 42.6\,\% (43) & 54.5\,\% (55) \\
+4 días & 29.7\,\% (30) & 36.6\,\% (37) & 52.5\,\% (53) \\
+5 días & 19.8\,\% (20) & 39.6\,\% (40) & 49.5\,\% (50) \\
+7 días & 16.8\,\% (17) & 30.7\,\% (31) & 41.6\,\% (42) \\
+10 días & 14.9\,\% (15) & 26.7\,\% (27) & 39.6\,\% (40) \\
+14 días & 10.9\,\% (11) & 19.8\,\% (20) & 33.7\,\% (34) \\
+21 días & 10.9\,\% (11) & 19.8\,\% (20) & 33.7\,\% (34) \\
+30 días & 6.9\,\% (7) & 14.9\,\% (15) & 29.7\,\% (30) \\
+Mes calendario & 6.9\,\% (7) & 15.8\,\% (16) & 27.7\,\% (28) \\
+\bottomrule
+\end{tabular}\par}

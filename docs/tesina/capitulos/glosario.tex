@@ -1,0 +1,97 @@
+% Generado por tools/build_thesis_latex.py desde docs/thesis/; no se edita a mano.
+\chapter*{Glosario}\phantomsection\label{h:glosario:glosario}\label{archivo:glosario}
+\addcontentsline{toc}{chapter}{Glosario}
+\markboth{Glosario}{Glosario}
+
+Cada término se define una vez. Los términos técnicos que no tienen traducción establecida se dejan en inglés y en cursiva.
+
+\begingroup\small\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.3039\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.6961\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Término} & \textbf{Definición} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Término} & \textbf{Definición} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{AIOps} & Aquí, en un sentido acotado: las señales automáticas que vigilan la calidad del modelo y de los datos y avisan a una persona. \\
+\textbf{Anclaje} & Efecto por el que una persona que ve una etiqueta propuesta tiende a aceptarla. Aquí, ver la propuesta de Gemini subió el acuerdo en 7 puntos; por eso el oro se anota a ciegas y la muestra que mide al modelo en operación se revisa a ciegas. \\
+\textbf{AURC} (\textit{area under the risk-coverage curve}) & Área bajo la curva de cobertura y riesgo: el error medio entre lo aceptado a lo largo de todas las coberturas. Menor es mejor. \\
+\textbf{\textit{Backfill}} & Predicción de todo el histórico de reseñas de una sola vez, al desplegar o al promover un modelo nuevo. Se distingue del \textit{delta}. \\
+\textbf{Banco Azul, Verde, Rojo, Morado y Gris} & Seudónimos fijos de los cinco bancos del corpus. Cada uno conserva el color de su marca. \\
+\textbf{\textit{Bootstrap}} & Remuestreo con reemplazo para estimar la variabilidad de una métrica. Aquí se usa estratificado y pareado (los dos modelos sobre las mismas réplicas) para comparar modelos. \\
+\textbf{Brecha neta ordinal} & Promedio, entre reseñas, de la diferencia entre la clase del texto y la de las estrellas en una escala de −2 a +2. Es negativa cuando el texto es, en promedio, más negativo que las estrellas. \\
+\textbf{CAS} (\textit{compare-and-swap}) & Escritura condicional que solo se aplica si el estado no cambió desde que se leyó. Evita que dos ejecuciones pisen el mismo estado. \\
+\textbf{Clase del texto} & El sentimiento que expresa el texto de una reseña: \texttt{NEG} (negativo), \texttt{NEU} (neutro) o \texttt{POS} (positivo). \texttt{NO\_\allowbreak{}EVALUABLE} marca el texto que no se puede juzgar. \\
+\textbf{Clasificación selectiva} & Clasificación con opción de abstenerse: el modelo solo decide cuando su confianza supera un umbral, y lo demás va a una persona. \\
+\textbf{Cláusula} & Fragmento de una reseña que expresa una sola idea. Es la unidad de los tópicos. \\
+\textbf{Cloud Run Job} & Tarea de GCP que corre un contenedor hasta terminar, sin servir peticiones. La sanitización, el \textit{delta} y la carga histórica de reseñas son Jobs; la ingesta diaria es un servicio de Cloud Run. \\
+\textbf{\textit{Cockpit}} & El tablero de agregados del portal: vistas diaria, de evolución, de tópicos, del \textit{gap} en estrellas y por versión de la app. \\
+\textbf{\textit{Confident learning}} & Familia de métodos que estima qué etiquetas observadas son erróneas a partir de las probabilidades de un modelo. \\
+\textbf{Corrección \textit{forward} y \textit{backward}} & Corrección de la pérdida con una matriz de transición entre la etiqueta verdadera y la observada: hacia adelante, se multiplican las probabilidades del modelo por la matriz; hacia atrás, se corrige la pérdida con su inversa. \\
+\textbf{\textit{Coverage}} (cobertura) & Fracción de las predicciones que se aceptan sin revisión humana. Con una cobertura del 90\,\%, la persona revisa el 10\,\% menos seguro. \\
+\textbf{c-TF-IDF} & Variante de TF-IDF de BERTopic que trata cada tópico como un documento, para obtener las palabras que mejor lo distinguen. \\
+\textbf{Cuantización int8} & Representar los pesos del modelo con enteros de 8 bits en lugar de números de 32 bits, para inferir más rápido en CPU. \\
+\textbf{Curva de cobertura y riesgo} & El error entre las predicciones aceptadas (riesgo) para cada cobertura posible. Sirve para fijar el umbral de la revisión humana. \\
+\textbf{\textit{Dead-letter queue}} & Cola donde terminan los mensajes que fallaron varias veces, para revisarlos sin bloquear a los demás. \\
+\textbf{Delora} & Método de aprendizaje con etiquetas ruidosas que separa las muestras limpias de las ruidosas con dos adaptadores LoRA y después entrena con las limpias. Motivó el proyecto y se descartó. \\
+\textbf{\textit{Delta}} & La predicción diaria de las reseñas nuevas. \\
+\textbf{Destilación} & Entrenar un modelo pequeño (el alumno) con las salidas de uno más grande (el maestro). Aquí, RoBERTuito aprende de las etiquetas de Gemini. \\
+\textbf{\textit{Dev}} \textbf{aleatorio y} \textbf{\textit{dev}} \textbf{dirigido} & Las dos particiones de desarrollo del oro: la aleatoria, que representa al corpus y sirve para comparar modelos y fijar umbrales, y la dirigida, que sobrerrepresenta casos difíciles y nunca se usa para cifras poblacionales. \\
+\textbf{\textit{Drift}} (deriva) & Cambio en la distribución de los datos de entrada o de las predicciones respecto de un periodo de referencia. \\
+\textbf{ECE} (\textit{expected calibration error}) & Diferencia media, ponderada por el número de casos, entre la confianza del modelo y su exactitud, en grupos de predicciones con una confianza parecida. Un modelo calibrado tiene un ECE cercano a 0. \\
+\textbf{Efecto de diseño de Kish} & Cuánto crece la varianza de una estimación por usar pesos desiguales en la muestra, respecto de una muestra aleatoria simple del mismo tamaño. \\
+\textbf{Elegibilidad} & Reglas deterministas que dicen, por tarea, si una reseña entra al modelo, se resuelve con el léxico o se excluye, siempre con un código de motivo. \\
+\textbf{\textit{Fail-closed}} & Comportamiento que, ante un error, niega en lugar de permitir (por ejemplo, un permiso que no se puede comprobar). \\
+\textbf{Familia de aspectos} & Una de las 11 categorías de problema con las que se codifican las reseñas negativas (por ejemplo, acceso, transferencias o atención). Las asigna Gemini con una guía validada. \\
+\textbf{\textit{Free tier}} & La cuota gratuita de los servicios de GCP, dentro de la cual se diseñó el sistema. \\
+\textbf{HITL} (\textit{human in the loop}) & Revisión humana dentro del flujo: la persona revisa las predicciones menos seguras y sus decisiones vuelven al sistema. \\
+\textbf{IAP} (\textit{Identity-Aware Proxy}) & Servicio de GCP que exige identidad y rol antes de dejar pasar a una aplicación. \\
+\textbf{IC} & Intervalo de confianza. En este trabajo es del 95\,\%, salvo donde se indica otro nivel. \\
+\textbf{Incongruencia en los extremos} & Una reseña de 1 o 2 estrellas cuyo texto es positivo, o una de 4 o 5 estrellas cuyo texto es negativo. \\
+\textbf{Índice de Rand ajustado} (ARI) & Acuerdo entre dos particiones de los mismos elementos, corregido por el azar. Vale 1 si son idénticas y cerca de 0 si coinciden como al azar. Aquí mide la estabilidad de los tópicos entre semillas. \\
+\textbf{κ de Cohen} & Acuerdo entre dos clasificaciones, corregido por el acuerdo esperado al azar. Vale 1 con acuerdo perfecto y 0 con acuerdo de azar. \\
+\textbf{\textit{Label Noise Bias}} & El sesgo que se introduce al tomar las estrellas como etiqueta del sentimiento del texto. Es el término paraguas del trabajo; sus casos se nombran con la taxonomía de Abaiyan et al. (\textit{Polite Inflator}, \textit{Obligatory 5-Star}). \\
+\textbf{\textit{Label smoothing}} & Técnica de entrenamiento que reparte una pequeña parte de la probabilidad de la etiqueta entre las demás clases. \\
+\textbf{\textit{Lease}} & Reserva temporal de un trabajo por una sola ejecución; vence si la ejecución muere, para que otra pueda retomarlo. \\
+\textbf{\textit{Ledger}} \textbf{de recibos} & Registro de cada lote procesado, que permite saber qué se cargó y repetir sin duplicar. \\
+\textbf{Léxico determinista} & Lista de 151 formas de una sola palabra, con su clase, que resuelve las reseñas de una palabra sin modelo. \\
+\textbf{LLM} (\textit{large language model}) & Modelo de lenguaje grande. Aquí, Gemini Flash en Vertex AI. \\
+\textbf{LoRA} (\textit{low-rank adaptation}) & Ajuste de un modelo preentrenado que aprende solo matrices de rango bajo sobre los pesos congelados. \\
+\textbf{Marcas de actualización y de seguridad} & Marcas independientes de las familias: la primera dice que la queja se refiere a una actualización de la app y la segunda, a la seguridad o la privacidad. \\
+\textbf{MLOps} & La práctica de operar modelos de aprendizaje automático en producción: inferencia, monitoreo, ciclo de vida y documentación. \\
+\textbf{Modo ciego} & Revisión humana en la que no se muestra la predicción del modelo ni su explicación, para no anclar al revisor. \\
+\textbf{NPMI} & Información mutua puntual normalizada entre las palabras de un tópico: una medida de su coherencia. \\
+\textbf{\textit{Obligatory 5-Star}} & En la taxonomía de Abaiyan et al., reseña con 4 o 5 estrellas y texto neutro. En este corpus es poco frecuente, porque el texto neutro es cerca del 3\,\% de las reseñas. \\
+\textbf{Oclusión} & Explicación de una predicción que quita cada palabra del texto y mide cuánto cambia la probabilidad de la clase. \\
+\textbf{Oro} (\textit{gold labels}) & Etiquetas humanas, anotadas a ciegas con una guía, que se usan para medir. Nunca se usan para entrenar. \\
+\textbf{Plata} (\textit{silver labels}) & Etiquetas de Gemini sobre una muestra grande del corpus, que se usan para entrenar. \\
+\textbf{\textit{Polite Inflator}} & En la taxonomía de Abaiyan et al., reseña con estrellas altas y texto negativo: la queja va acompañada de una calificación generosa. Es uno de los casos de la dirección dominante del ruido en este corpus, en la que el texto es más negativo que las estrellas. \\
+\textbf{PPI} (\textit{prediction-powered inference}) & Inferencia que combina muchas predicciones de un modelo con pocas etiquetas humanas, y corrige el sesgo del modelo con la diferencia medida en las etiquetas humanas. Da intervalos de confianza válidos. PPI++ ajusta con los datos un peso λ sobre las predicciones, para no perder precisión cuando el modelo es malo (sección \hyperref[sec:3.1.8]{3.1.8}). \\
+\textbf{Presupuesto de días marcados} & En la señal de incidentes, la fracción máxima de días en que se permite alertar; fija el umbral de cada banco. \\
+\textbf{Probabilidad de inclusión} (π) & La probabilidad que tenía una reseña de entrar a la muestra. Las estimaciones poblacionales ponderan cada reseña por 1/π. \\
+\textbf{PSI} (\textit{population stability index}) & Medida de cuánto cambió una distribución discretizada entre dos periodos. \\
+\textbf{\textit{Quality gates}} & Comprobaciones automáticas que debe pasar el código antes de integrarse (estilo, tipos, seguridad y pruebas). \\
+\textbf{RCE} (\textit{reversed cross-entropy}) & Entropía cruzada invertida: una pérdida robusta al ruido. Delora la usa para las reseñas que su detector marca como ruidosas, re-etiquetadas con la plata. \\
+\textbf{Rectificador} & En PPI, el término que corrige el sesgo del modelo con la diferencia entre la etiqueta humana y la predicción en el oro. \\
+\textbf{\textit{Replay}} & Volver a procesar datos ya guardados (por ejemplo, desde GCS) sin volver a extraerlos de la fuente. \\
+\textbf{\textit{Representation erasure}} & Explicar una predicción borrando partes de la entrada y midiendo cuánto cambia la salida. La oclusión es un caso. \\
+\textbf{\textit{Re-scoring}} & Volver a predecir todo el histórico con un modelo nuevo antes de promoverlo. \\
+\textbf{RoBERTuito} & Modelo RoBERTa preentrenado con tuits en español. El modelo elegido es “RoBERTuito ajustado con la plata de Gemini”. \\
+\textbf{\textit{Rollback}} (regreso) & Volver a la versión anterior del modelo moviendo el alias del registro. \\
+\textbf{Sanitización} & La sustitución de datos personales del texto (correos, teléfonos, cuentas…) por marcadores, antes de guardar la reseña. \\
+\textbf{\textit{Satisfaction Gap}} & Aquí, el \textit{gap} en estrellas: el promedio de estrellas menos el puntaje del texto (\texttt{NEG} = 1, \texttt{NEU} = 3, \texttt{POS} = 5), estimado con PPI por banco y periodo. Un valor positivo dice que las estrellas son más altas de lo que expresa el texto. \\
+\textbf{TDS} (\textit{trusted data source}) & La tabla de BigQuery con las reseñas sanitizadas, que es la fuente de todo el análisis. \\
+\textbf{\textit{Temperature scaling}} & Calibración que divide los \textit{logits} del modelo entre una temperatura T aprendida en datos de validación. No cambia la clase predicha. \\
+\textbf{\textit{Test}} \textbf{de una sola evaluación} & La partición del oro que se reservó y se evaluó una sola vez, con la regla de decisión fijada antes de mirarla. \\
+\textbf{TF-IDF} & Representación de un texto que da más peso a las palabras frecuentes en él y poco comunes en el resto de los textos. \\
+\textbf{Tópico} & Grupo de cláusulas parecidas que encuentra BERTopic. Es la capa de detalle, curada, debajo de las familias. \\
+\textbf{\textit{Vector scaling}} & En Guo et al., calibración que aprende un factor de escala y un sesgo por clase sobre los \textit{logits} ($w_k z_k + b_k$). Aquí se usó una variante restringida, con una sola temperatura más un sesgo por clase; a diferencia del \textit{temperature scaling}, puede cambiar la clase predicha. \\
+\textbf{\textit{Voice of the customer}} & La opinión de los clientes en sus propias palabras, como fuente de información para la organización. \\
+\textbf{Workload Identity Federation} & Mecanismo que permite a la CI autenticarse en GCP sin llaves de larga duración. \\
+\textbf{z robusto} & Puntaje z calculado con la mediana y la desviación absoluta de la mediana (MAD) en lugar de la media y la desviación estándar, para que los picos pasados no inflen la referencia. \\
+\end{longtable}
+\endgroup

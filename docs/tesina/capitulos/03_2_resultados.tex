@@ -1,0 +1,338 @@
+% Generado por tools/build_thesis_latex.py desde docs/thesis/; no se edita a mano.
+\section{Resultados}\label{h:03_2_resultados:32-resultados}\label{archivo:03_2_resultados}\label{sec:3.2}
+
+Esta sección presenta lo que se midió. Empieza con el corpus y la elegibilidad, y sigue el orden de las preguntas de investigación de la sección \hyperref[sec:1.3]{1.3}. Primero se mide cuánto ruido tienen las estrellas y en qué dirección, junto con la calidad de las etiquetas que permiten afirmarlo (\hyperref[sec:3.2.2]{3.2.2} y \hyperref[sec:3.2.3]{3.2.3}). Después se compara el modelo propio con el LLM y con los métodos robustos al ruido (\hyperref[sec:3.2.4]{3.2.4} a \hyperref[sec:3.2.6]{3.2.6}), y se estima la brecha entre estrellas y texto por banco (\hyperref[sec:3.2.8]{3.2.8}). La calibración y la revisión humana (\hyperref[sec:3.2.7]{3.2.7}) van antes de la brecha porque una de sus estimaciones usa el modelo calibrado. Al final están las familias y los tópicos (\hyperref[sec:3.2.9]{3.2.9}), la escala y el costo (\hyperref[sec:3.2.10]{3.2.10}) y los límites de la detección de incidentes (\hyperref[sec:3.2.11]{3.2.11}). Los resultados negativos se informan con el mismo detalle que los positivos. Las cifras son las del cierre de la experimentación, el 23 de octubre de 2026, sobre el corpus de 2\,649\,047 reseñas tomado el 16 de octubre, salvo donde se indica otra base; las de la operación se presentan en el capítulo 4.
+
+\subsection{Corpus, exploración y elegibilidad}\label{h:03_2_resultados:321-corpus-exploracion-y-elegibilidad}\label{sec:3.2.1}
+
+La sanitización encontró 16 datos personales en 15 filas del corpus\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eda_report.md\#1-hallazgos-principales}{EDA, sección 1}; \href{https://github.com/JhossePaul/master_project/blob/main/docs/operations/full_backfill.md}{extracción completa}}}. En las 1\,000 reseñas aleatorias del oro en las que se buscaron nombres de personas no apareció ninguno, lo que da una cota superior del 0.3\,\% al 95\,\%\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v1_report.md}{Informe del oro de la segunda ronda, sección 5}}}.
+
+El promedio de estrellas no es estable en el tiempo. En casi todos los bancos pasó de 1.9–3.5 antes de 2018 a 4.2–4.5 desde 2019. También cambia con la longitud del texto: las reseñas de una palabra promedian 4.75 estrellas; las de 11 a 20, 3.37; las de 21 a 40, 2.53, y las de más de 60, cerca de 1.9. Los elogios son cortos y las quejas, largas. Quitar las reseñas cortas sesga los agregados hacia lo negativo y quitar las largas, hacia lo positivo\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eda_report.md\#1-hallazgos-principales}{EDA, sección 1}}}.
+
+Pocos textos concentran el corpus. Tras la limpieza hay 1\,383\,138 textos únicos, el 52.2\,\% de las filas. Los 100 más frecuentes cubren el 31.1\,\% de las filas, y la forma más frecuente, un elogio de una palabra, el 6.5\,\%. Inferir una vez por texto único ahorra cerca de la mitad del cómputo. El detector de idioma marcó 48\,176 filas como inglés o portugués, pero en la muestra revisada casi todas eran español informal con faltas; excluirlas habría quitado el registro más coloquial. El tope de 128 tokens trunca menos del 0.1\,\% de las filas con los dos tokenizadores\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eda_report.md\#1-hallazgos-principales}{EDA, sección 1}; \href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eda_report.md\#51-longitud-en-tokens}{sección 5.1}}}.
+
+La serie mensual tiene picos, pero no ciclos. Hay campañas aparentes de calificación (el Banco Rojo en diciembre de 2018, con 21\,069 reseñas cortas y 4.39 estrellas) e incidentes aparentes (el Banco Azul en octubre de 2025, con 18\,493 reseñas y el 60.9\,\% de una estrella). La quincena sube el volumen de todas las estrellas por igual y no hay ciclo trimestral\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eda_temporal_report.md}{Patrones temporales}}}.
+
+Con las reglas de la tabla \hyperref[tabla:3.1]{3.1}, 2\,607\,115 filas son elegibles para el sentimiento y 703\,353 para familias y tópicos (tabla \hyperref[tabla:3.4]{3.4}). La versión previa de las reglas, con la que se tomaron las muestras, admitía 2\,629\,279 filas para el sentimiento. La diferencia son las 22\,164 reseñas de una palabra que el léxico no cubre.
+
+\begingroup\small\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.2577\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.4307\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1933\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1183\linewidth-2\tabcolsep\relax}@{}}
+\caption{Filas por regla de elegibilidad, sobre las 2\,649\,047 del corpus.}\label{tabla:3.4}\\
+\toprule
+\textbf{Tarea} & \textbf{Resultado} & \textbf{Filas} & \textbf{\%} \\
+\midrule
+\endfirsthead
+\caption[]{(continúa)}\\
+\toprule
+\textbf{Tarea} & \textbf{Resultado} & \textbf{Filas} & \textbf{\%} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Sentimiento & Excluida: texto sin palabras & 8 & 0.00 \\
+Sentimiento & Excluida: sin letras ni dígitos & 19\,586 & 0.74 \\
+Sentimiento & Excluida: Banco Morado antes de 2020 & 174 & 0.01 \\
+Sentimiento & Excluida: una palabra que el léxico no cubre & 22\,164 & 0.84 \\
+Sentimiento & Elegible por léxico & 443\,469 & 16.74 \\
+Sentimiento & Elegible por modelo & 2\,163\,646 & 81.68 \\
+Familias y tópicos & Excluida: sin sentimiento & 41\,932 & 1.58 \\
+Familias y tópicos & Excluida: sentimiento distinto de \texttt{NEG} & 1\,893\,282 & 71.47 \\
+Familias y tópicos & Excluida: negativa de una palabra & 10\,381 & 0.39 \\
+Familias y tópicos & Elegible & 703\,353 & 26.55 \\
+\end{longtable}
+\endgroup
+
+\nota{Nota}{en familias y tópicos, 99 filas (0.004\,\%) no tienen predicción en el \textit{backfill}. Por banco, la exclusión del sentimiento va del 1.5\,\% al 1.9\,\% (sección \hyperref[sec:3.2.9]{3.2.9}).}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eligibility_rules.md}{reglas de elegibilidad}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+
+Antes de 2020, la app del Banco Morado recibía de 1 a 15 reseñas al mes (175 entre 2015 y 2019), y desde entonces el volumen crece de forma sostenida. El corte elimina 174 filas y no 175 porque una cae antes en la regla de contenido. El corte alternativo habría eliminado 542, el 0.02\,\% del corpus\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eligibility_rules.md\#tarea-tnss}{Reglas de elegibilidad}}}.
+
+Las 465\,633 reseñas de una palabra que superan las tres primeras reglas promedian casi cinco estrellas. Excluirlas todas bajaría el promedio de cada banco entre 0.10 y 0.21 estrellas, un sesgo del mismo orden que el \textit{gap} que se quería medir, y no evitaría errores, porque los modelos aciertan en ellas cerca del 96\,\% de las veces. El léxico resultante tiene 151 formas. Al construirlo cubría el 95.3\,\% de esas filas, y con las reglas vigentes clasifica 443\,469, el 95.2\,\%. Excluir solo las que no cubre deja un sesgo de −0.001 a −0.007 estrellas\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eda_report.md\#53-léxico-determinista-para-reseñas-de-una-palabra}{EDA, sección 5.3}}}.
+
+\subsection{Las estrellas como etiqueta}\label{h:03_2_resultados:322-las-estrellas-como-etiqueta}\label{sec:3.2.2}
+
+La medida principal sale del \textit{dev} aleatorio de la segunda ronda del oro, 600 reseñas estratificadas por banco, periodo y estrellas, anotadas a ciegas y ponderadas por el inverso de su probabilidad de inclusión. Si las estrellas se convierten en clase (1–2$\bigstar$ \texttt{NEG}, 3$\bigstar$ \texttt{NEU}, 4–5$\bigstar$ \texttt{POS}), una de cada ocho reseñas evaluables, el 12.5\,\% (con un error estándar, EE, de 1.3 puntos), tiene estrellas que no dicen lo mismo que su texto, y el 5.7\,\% (EE 1.0) cae en la incongruencia de los extremos. El acuerdo de las estrellas con el oro, un κ de 0.68, es “sustancial” en la escala de \hyperlink{ref:landis1977}{Landis y Koch (1977)}, pero está lejos del de una etiqueta perfecta\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v1_report.md\#2-población-con-dev-aleatorio-n--600}{Informe del oro, sección 2}}}. La cifra es, además, estable. La primera ronda del oro y su re-anotación a ciegas dieron alrededor del 10\,\%, dentro de poco más de un error estándar combinado de la segunda\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/README.md\#qué-cifra-citar}{Historia de los resultados del análisis}}}.
+
+El ruido no se reparte por igual y se concentra en los niveles intermedios de la escala (figura \hyperref[figura:3.1]{3.1}). En el oro, la mayoría de las reseñas de 3$\bigstar$ y casi un tercio de las de 4$\bigstar$ tienen texto negativo, mientras que en las de 5$\bigstar$ eso ocurre pocas veces. La plata de Gemini, con unas 100\,000 filas ponderadas, reproduce la misma forma con más precisión, con texto negativo en casi tres cuartas partes de las reseñas de 3$\bigstar$ y en el 28.5\,\% de las de 4$\bigstar$\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/silver_v0_report.md\#sentimiento-del-texto-por-estrellas-ponderado}{Informe de la plata, sección 1}}}. Esto importa porque la 3$\bigstar$ es el único origen posible de la clase neutra cuando se entrena con estrellas, y casi nunca es texto neutro.
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_01_estrellas_vs_oro}
+\caption{Estrellas contra la clase del texto: conteos del oro (\textit{dev} aleatorio de la segunda ronda) y proporciones ponderadas de la plata de Gemini.}\label{figura:3.1}
+\nota{Cómo leerla}{con una etiqueta perfecta, las 1–2$\bigstar$ serían todas \texttt{NEG} y las 4–5$\bigstar$ todas \texttt{POS}. Los conteos del oro no son proporciones poblacionales (el diseño sobremuestrea las 3–4$\bigstar$); los de la plata sí están ponderados, y lo que falta para 100\,\% es \texttt{NO\_\allowbreak{}EVALUABLE}.}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v1_report.md\#2-población-con-dev-aleatorio-n--600}{informe del oro, sección 2} e \href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/silver_v0_report.md\#sentimiento-del-texto-por-estrellas-ponderado}{informe de la plata, sección 1}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.1]{apéndice C}.}
+\end{figure}
+
+La dirección del ruido en el corpus se estimó con PPI (sección \hyperref[sec:3.1.8]{3.1.8}). El ruido es casi todo de un solo signo. Con Gemini como predictor, el texto es más negativo que las estrellas en el 10.5\,\% [9.4, 11.5] de las reseñas y más positivo en menos del 1\,\%, y con RoBERTuito ajustado con la plata de Gemini las cifras son prácticamente las mismas (tabla \hyperref[tabla:3.5]{3.5}). Las reseñas de 4–5$\bigstar$ con texto negativo son el 4.5\,\% del corpus, mientras que las de 1–2$\bigstar$ con texto positivo son casi inexistentes\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/decision_record.md}{Registro de decisión, sección 5}}}. Con PPI, la proporción de estrellas distintas del texto queda en torno al 11.6\,\% con cualquiera de los dos predictores, compatible con el 12.1\,\% [9.7, 14.5] que da el oro solo con las mismas 794 etiquetas; el 12.5\,\% citado antes corresponde a las 600 de la segunda ronda\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md\#3-estimaciones-poblacionales-con-ppi}{Informe de calibración, sección 3}}}. Las estrellas, en suma, no se equivocan al azar, sino que esconden quejas. En la taxonomía de \hyperlink{ref:abaiyan2026}{Abaiyan et al. (2026)}, todo este desacuerdo cae bajo el \textit{Label Noise Bias}, y el caso del texto negativo con 4–5$\bigstar$ es el \textit{Polite Inflator}. El \textit{Obligatory 5-Star}, que en esa taxonomía es el texto neutro con 4–5$\bigstar$, es poco frecuente en este corpus, porque el texto neutro es raro en cualquier nivel de estrellas (figura \hyperref[figura:3.1]{3.1}).
+
+\subsection{Calidad de las etiquetas}\label{h:03_2_resultados:323-calidad-de-las-etiquetas}\label{sec:3.2.3}
+
+El ruido de las estrellas solo se puede afirmar si el oro es confiable, y la comparación con Gemini necesita una referencia de cuánto discrepan dos personas entre sí.
+
+Con la versión vigente del \textit{prompt}, Gemini coincide con el autor en el 95.7\,\% del \textit{dev} aleatorio de la segunda ronda, con un κ de 0.92 sobre 600 reseñas. Es la mejor estimación disponible, porque ni la guía ni el \textit{prompt} se ajustaron con esos textos. En el \textit{dev} dirigido, el de los casos difíciles, el acuerdo baja a 0.60, y su punto débil es la clase neutra, donde acierta apenas la mitad de los casos\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v1_report.md\#3-gemini-prompt_v3-contra-el-oro}{Informe del oro, sección 3}}}.
+
+En los 100 ítems que anotó la segunda persona, su acuerdo con el autor fue de κ 0.81 [0.70, 0.91] con cuatro clases y de 0.87 [0.75, 0.96] con tres, en los ítems que ambos juzgaron evaluables. En la parte de esos ítems que pertenece al \textit{dev}, Gemini coincidió con cada persona más de lo que ellas coincidieron entre sí, y las estrellas quedaron por debajo de todos. Los desacuerdos se explican sobre todo por la regla de la queja concreta, en textos con elogios y una queja puntual que la guía manda a \texttt{NEG} y que una lectura del tono general llevaría a \texttt{POS}\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v1_report.md\#7-acuerdo-entre-anotadores-gold_v1_a2}{Informe del oro, sección 7}}}. El techo humano, por lo tanto, ronda un κ de 0.8 a 0.9, y Gemini ya está en él.
+
+La consistencia del propio oro también se midió. Al re-anotar 50 ítems, el autor repitió su etiqueta en el 96\,\% de los casos, con un κ de 0.93\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v1_report.md\#1-calidad-del-etiquetado}{Informe del oro, sección 1}}}. En la calibración inicial, el anotador eligió la lectura amplia de la queja en nueve de los diez textos donde dos versiones del \textit{prompt} discrepaban\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v0_report.md}{Informe de la primera ronda del oro, sección 1.3}}}.
+
+Ver la propuesta de Gemini en la primera ronda subió el acuerdo con Gemini en siete puntos, del 92.5\,\% al 99.5\,\% (el κ pasó de 0.84 a 0.99), a la vez que reducía casi a la mitad el tiempo por reseña. Al re-anotarlas a ciegas, esas reseñas quedaron dos puntos por encima del bloque que siempre fue ciego, de modo que el anclaje deja un residuo que no desaparece\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v0_report.md\#14-anclaje}{Informe de la primera ronda del oro, sección 1.4}}}. El anclaje también infló a los modelos, porque RoBERTuito ajustado daba un κ de 0.95 en las reseñas asistidas y de 0.90 en las nuevas\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v1_report.md\#6-comparación-de-modelos-con-dev-ampliado}{Informe del oro, sección 6}}}.
+
+En el piloto, pedir una salida compacta bajó el costo un 58\,\%\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/labeling_pilot_v0.md}{Informe del piloto de Gemini}}}. Con un costo tan bajo, la restricción principal pasó a ser el tiempo humano.
+
+Dos hallazgos del etiquetado son negativos. La marca de duda que Gemini puede poner aparece en el 3\,\% de los textos y no separa los casos difíciles, así que no sirve para decidir qué revisar\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/labeling_pilot_v0.md\#3-comportamiento-de-las-etiquetas}{Informe del piloto de Gemini, sección 3}}}. Y la temperatura 0 no vuelve determinista a Gemini. Con la versión compacta del \textit{prompt} cambió cerca del 5\,\% de las etiquetas entre dos corridas, aunque con la versión vigente la estabilidad sube al 99.8\,\%. Ninguna versión del \textit{prompt} resultó significativamente mejor que otra con 400 reseñas; la diferencia entre la vigente y la original fue de +0.017 [−0.012, 0.049] de κ\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/labeling_pilot_v0.md\#4-segundo-piloto-salida-compacta-prompt_v1}{Informe del piloto de Gemini, sección 4}}}.
+
+\subsection{Competencia de modelos}\label{h:03_2_resultados:324-competencia-de-modelos}\label{sec:3.2.4}
+
+El modelo propio ajustado con la plata se acerca a Gemini en el \textit{dev}, con una diferencia que queda en el borde de la significancia. La comparación decisiva, en el \textit{test}, está en la sección \hyperref[sec:3.2.6]{3.2.6}.
+
+La figura \hyperref[figura:3.2]{3.2} resume los modelos de la tabla \hyperref[tabla:3.3]{3.3} en el \textit{dev} aleatorio (794 textos evaluables) y en el dirigido (297).
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_02_escalera}
+\caption{Escalera de modelos en el oro \textit{dev}: κ con IC 95\,\% en el bloque aleatorio y en el dirigido, macro-F1 y F1 de \texttt{NEU} (muestra sin ponderar).}\label{figura:3.2}
+\nota{Cómo leerla}{el bloque aleatorio mide cómo reproduce cada modelo al oro en una muestra representativa; el dirigido, los casos difíciles, y no es poblacional. Las variantes de Delora y la RCE se describen en la sección \hyperref[sec:3.1.6]{3.1.6}. Con tres semillas se da el rango; el IC de una semilla de RoBERTuito ajustado es de unos ±0.025.}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/sentiment/sentiment_models_v0_report.md\#1-resultados-en-el-oro-dev}{informe de la competencia de modelos, sección 1} e \href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v1_report.md\#6-comparación-de-modelos-con-dev-ampliado}{informe del oro, sección 6}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.2]{apéndice C}.}
+\end{figure}
+
+RoBERTuito y BETO, tal como los publica la biblioteca \textit{pysentimiento} (\hyperlink{ref:perez2024pysentimiento}{Pérez et al., 2024}; \hyperlink{ref:perez2022robertuito}{Pérez et al., 2022}; \hyperlink{ref:canete2020}{Cañete et al., 2020}), quedan por debajo de las estrellas en el \textit{dev} aleatorio cuando se usan sin ajuste, aunque las superan en el dirigido, con diferencias de κ cuyos intervalos excluyen el cero. La causa está en el esquema de etiquetas y no en la capacidad de los modelos, que se entrenaron con tuits cuyo criterio llama neutra a la mezcla de elogio y queja que la guía de este proyecto marca como \texttt{NEG}. TextBlob, un léxico en inglés, no sirve para este corpus\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/sentiment/sentiment_models_v0_report.md\#1-resultados-en-el-oro-dev}{Informe de la competencia de modelos, sección 1}}}.
+
+Un TF-IDF entrenado con las estrellas solo aprende a reproducirlas, y su ventaja sobre ellas no es significativa. La corrección \textit{forward}, con una matriz de transición estimada con la plata (\hyperlink{ref:patrini2017}{Patrini et al., 2017}), sube el κ a 0.831, pero nunca predice \texttt{NEU} y queda por debajo del mismo TF-IDF entrenado directamente con la plata. \textit{Confident learning} (\hyperlink{ref:northcutt2021}{Northcutt et al., 2021}) empeora el resultado, y de lo que marcó como ruido solo la mitad lo era según la plata\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/sentiment/sentiment_models_v0_report.md}{Informe de la competencia de modelos, sección 9}}}. Corregir el ruido de las estrellas, en suma, rinde menos que cambiar de etiqueta.
+
+El TF-IDF con regresión logística entrenado con la plata llega a un κ de 0.869, casi dos décimas por encima de las estrellas, con un modelo de 6.8 MB. Es la referencia que los modelos más caros tenían que superar.
+
+RoBERTuito, ajustado con 60\,287 textos de la plata (sección \hyperref[sec:3.1.5]{3.1.5}), alcanza un κ medio de 0.917 y supera al clásico en las tres semillas, con diferencias de unas cinco centésimas que excluyen el cero. BETO ajustado empata en el bloque aleatorio, pero queda por debajo en el dirigido y su señal de incertidumbre es peor (sección \hyperref[sec:3.2.7]{3.2.7}). Gemini llega a 0.933, y su ventaja sobre una corrida de RoBERTuito, de +0.021 [−0.000, 0.043], queda en el borde sin excluir el cero; en el bloque dirigido, incluso, se invierte. La diferencia entre los dos está en la clase neutra, donde Gemini acierta de cinco a siete casos más de los 30 del \textit{dev}, mientras que en \texttt{NEG}, la clase que importa para encontrar quejas, los dos tienen un \textit{recall} de 0.96\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v1_report.md\#6-comparación-de-modelos-con-dev-ampliado}{Informe del oro, sección 6}}}. En las 123 reseñas donde las estrellas difieren del oro, que son justamente las que el sistema debe rescatar, el orden se mantiene, con el 78\,\% de aciertos del clásico, alrededor del 82\,\% de RoBERTuito y el 85\,\% de Gemini.
+
+\subsection{Resultados negativos de los modelos}\label{h:03_2_resultados:325-resultados-negativos-de-los-modelos}\label{sec:3.2.5}
+
+El aprendizaje robusto al ruido no mejoró al ajuste simple con la plata, y otras variantes tampoco.
+
+El detector de Delora, elegido contra la plata sin mirar el oro, alcanzó una precisión de 0.79 a 0.87 contra el oro \textit{dev} según la semilla, pero marcó como ruidosas menos estrellas de las que la plata contradice, alrededor del 18\,\% frente al 23.6\,\%. Con el signo corregido (sección \hyperref[sec:3.1.6]{3.1.6}), su precisión contra la plata es de 0.93; con el del artículo quedaría bajo el azar\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/sentiment/sentiment_models_v0_report.md\#búsqueda-del-detector-de-delora}{Informe de la competencia de modelos, sección 12}}}.
+
+El clasificador resultante fue peor que el ajuste simple en las tres semillas, por unas cinco centésimas de κ, y apenas empató con el modelo clásico. Perdió sobre todo donde el problema es más difícil, en la clase neutra, en los casos del bloque dirigido y en calibración, y además costó unas diez veces más, cerca de una hora por semilla en la GPU T4 de Kaggle contra unos seis minutos\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/sentiment/sentiment_models_v0_report.md}{Informe de la competencia de modelos, sección 13}}}. El mecanismo se entiende con la figura \hyperref[figura:3.1]{3.1}. La segunda etapa entrena con las estrellas, y la clase neutra solo puede salir de las 3$\bigstar$, que casi nunca son texto neutro. Por la regla del protocolo, Delora se descartó.
+
+Suavizar las etiquetas de la plata con \textit{label smoothing} (\hyperlink{ref:szegedy2016}{Szegedy et al., 2016}; \hyperlink{ref:muller2019}{Müller et al., 2019}), con ε de 0.1 y 0.2, empató en clasificación, pero calibró peor porque volvió al modelo subconfiado. El ECE en la muestra, sin ponderar, pasó de 0.035 a 0.052 y 0.103\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/sentiment/sentiment_models_v0_report.md}{Informe de la competencia de modelos, sección 14}}}. Como son las probabilidades las que deciden qué revisa una persona, el resultado es una pérdida neta.
+
+Tampoco ayudaron otros intentos. Ni un sesgo aditivo hacia la clase neutra, elegido con la plata reciente, ni la limpieza del texto mejoraron el resultado en el oro. Ponderar cada texto por el número de filas que representa quedó en el borde de la significancia en el bloque aleatorio y por debajo en el dirigido\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/sentiment/sentiment_models_v0_report.md\#2-limpieza-del-texto-y-ponderación-ablaciones}{Informe de la competencia de modelos, sección 2}}}. Ninguno se adoptó.
+
+\subsection{La evaluación única en el \emph{test}}\label{h:03_2_resultados:326-la-evaluacion-unica-en-el-test}\label{sec:3.2.6}
+
+Los dos finalistas se compararon una sola vez en el \textit{test}, con la regla de la sección \hyperref[sec:3.1.6]{3.1.6}. El \textit{test} tiene 594 textos evaluables, de los cuales solo 22 son neutros. RoBERTuito ajustado obtuvo un κ de 0.929 (media de tres semillas) y Gemini de 0.943. La diferencia es de una a dos centésimas según la semilla, y todos los intervalos de confianza contienen el cero, tanto en la muestra como ponderados. En \texttt{NEG} no hay diferencia ni en \textit{recall} ni en precisión; la pequeña ventaja de Gemini está otra vez en la clase neutra, que con 22 ítems se mide con mucha incertidumbre\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/sentiment/sentiment_models_v0_report.md}{Informe de la competencia de modelos, sección 15}}}. Como las predicciones individuales del \textit{test} no se guardaron, esa partición no tiene matriz de confusión, y la figura \hyperref[figura:3.3]{3.3} muestra la del \textit{dev} aleatorio junto a las métricas por clase del \textit{test}.
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_03_confusion}
+\caption{Errores por clase. (a) Matriz de confusión en el \textit{dev} aleatorio (n = 794; el \textit{test} no tiene matriz porque sus predicciones no se guardaron). (b) Métricas por clase en el \textit{test} (n = 594).}\label{figura:3.3}
+\nota{Cómo leerla}{en (a), la diagonal son los aciertos; los dos modelos fallan igual en \texttt{NEG} y Gemini acierta más neutros. En (b), ningún IC de la diferencia excluye el cero.}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/gold_v1_report.md\#6-comparación-de-modelos-con-dev-ampliado}{informe del oro, sección 6} e \href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/sentiment/sentiment_models_v0_report.md}{informe de la competencia de modelos, sección 15}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.3]{apéndice C}.}
+\end{figure}
+
+El \textit{test} confirmó lo que había mostrado el \textit{dev}, sin señales de optimismo. Los dos modelos subieron un poco y la diferencia media entre ellos bajó de +0.021 a +0.014. RoBERTuito pierde 5 de las 212 quejas del \textit{test} con dos de sus semillas\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/decision_record.md\#11-límites-y-riesgos-para-la-model-card-y-la-fmea}{Registro de decisión, sección 11}}}. Por la regla aprobada, el modelo elegido es RoBERTuito ajustado con la plata de Gemini. En producción se usa la primera semilla, que es también la que se monitorea, y el \textit{test} quedó consumido.
+
+\subsection{Calibración y revisión humana}\label{h:03_2_resultados:327-calibracion-y-revision-humana}\label{sec:3.2.7}
+
+La temperatura reduce la sobreconfianza del modelo, y sus probabilidades sirven para decidir qué revisa una persona, con un límite en los casos difíciles.
+
+Sin calibrar, RoBERTuito ajustado está sobreconfiado, con una confianza media en el \textit{dev} de 0.995 y una exactitud de 0.971. Con \textit{temperature scaling}, la temperatura queda entre 1.68 y 1.75 y el ECE poblacional baja aproximadamente a la mitad, de 0.023–0.026 a 0.009–0.013. En la semilla desplegada la mejora se repite en el \textit{test} y en la plata reciente, aunque es pequeña y su intervalo roza el cero. En los casos difíciles el ECE sigue alto, y el \textit{vector scaling} no mejoró a la temperatura\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md\#1-calibración-decidido}{Informe de calibración, sección 1}}}. La calibración no cambia las clases, pero hace que la confianza signifique lo que dice en la mayoría de los casos.
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_04_confiabilidad}
+\caption{Confiabilidad de RoBERTuito ajustado (semilla desplegada) en el \textit{dev} aleatorio, antes y después de la temperatura, con predicciones fuera de partición y ponderada por población.}\label{figura:3.4}
+\nota{Cómo leerla}{en un modelo calibrado, confianza y acierto coinciden en cada intervalo. Casi todo el peso está en el último, donde la temperatura baja la confianza de 0.9984 a 0.9870 y la acerca al acierto; los intervalos bajos tienen de 2 a 20 casos y son ruidosos.}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md\#1-calibración-decidido}{informe de calibración, sección 1}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.4]{apéndice C}.}
+\end{figure}
+
+La revisión se decide con la probabilidad máxima calibrada. Un ensamble de las tres semillas no mejora esta señal en la práctica, y la de BETO ajustado es claramente peor, con el doble de área bajo la curva de riesgo.
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_05_cobertura_riesgo}
+\caption{Cobertura y riesgo de RoBERTuito ajustado (semilla desplegada, calibrado): error entre lo aceptado en el \textit{dev} aleatorio (ponderado, con IC 95\,\%) y en el dirigido.}\label{figura:3.5}
+\nota{Cómo leerla}{bajar la cobertura manda más textos a revisión y baja el error de lo aceptado. En el bloque aleatorio la curva se aplana después del 90\,\%; en el dirigido apenas baja. Las revisiones por semana son (1 − cobertura) × 3\,493 textos únicos por semana, el volumen de agosto a octubre de 2026.}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md\#2-umbral-hitl-de-sentimiento-decidido}{informe de calibración, sección 2}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.5]{apéndice C}.}
+\end{figure}
+
+Con una cobertura del 90\,\%, el error entre lo aceptado baja de 2.86\,\% a 0.42\,\% [0.03, 1.06], casi nueve de cada diez errores caen en la revisión y la carga es de unos 350 textos por semana. Revisar más casi no ayuda, porque una parte de los errores, entre el 11 y el 14\,\%, se comete con mucha confianza y ningún umbral la alcanza. Con esa evidencia, el autor fijó el 90\,\% como valor por defecto de un parámetro configurable\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md\#2-umbral-hitl-de-sentimiento-decidido}{Informe de calibración, sección 2}}}.
+
+Los casos difíciles se comportan de otro modo. En el \textit{dev} dirigido, el error entre lo aceptado ronda el 23\,\% sin revisión y apenas baja a un 17–18\,\% revisando el 20\,\% menos seguro, porque en esos textos la confianza calibrada vale menos\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md\#2-umbral-hitl-de-sentimiento-decidido}{Informe de calibración, sección 2}}}. La marca de duda de Gemini tampoco ofrece una alternativa, porque no apareció en ninguna de las 199 reseñas de la primera ronda del oro donde se buscó.
+
+En la prueba con la semana del 5 al 11 de octubre, la cola fue de 387 textos y la cobertura real quedó en el 86.4\,\%, por debajo del 90\,\% previsto. Descontando los textos que no eran evaluables, la revisión corrigió el 18.3\,\% [14.6, 22.6] de la cola, menos que el 24.9\,\% que anticipaba el \textit{dev} y fuera de su intervalo. Las correcciones se concentran en las predicciones \texttt{POS} que en realidad eran quejas, un tercio de esas predicciones, frente a una de cada cinco de las \texttt{NEU} y muy pocas de las \texttt{NEG}. En esa semana, la revisión rescató quejas como las que motivan el proyecto. La cola tomó unos 80 minutos de trabajo activo, más que los 40 a 60 estimados\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md}{Informe de temas por día y versiones, sección 6}}}.
+
+\subsection{El \emph{Satisfaction Gap} por banco}\label{h:03_2_resultados:328-el-satisfaction-gap-por-banco}\label{sec:3.2.8}
+
+Los intervalos de PPI son más estrechos que los del oro solo, y el \textit{gap} es positivo en los cinco bancos.
+
+Los dos predictores dan cifras compatibles entre sí y con el oro solo (tabla \hyperref[tabla:3.5]{3.5}), lo que indica que la estimación descansa en las etiquetas humanas y no en las particularidades de un modelo.
+
+\begingroup\small\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr 0.2975\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2342\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2342\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2342\linewidth-2\tabcolsep\relax}@{}}
+\caption{Estimaciones para el corpus con PPI y dos predictores, frente al oro solo.}\label{tabla:3.5}\\
+\toprule
+\textbf{Medida} & \textbf{PPI con Gemini} & \textbf{PPI con RoBERTuito ajustado} & \textbf{Oro solo} \\
+\midrule
+\endfirsthead
+\caption[]{(continúa)}\\
+\toprule
+\textbf{Medida} & \textbf{PPI con Gemini} & \textbf{PPI con RoBERTuito ajustado} & \textbf{Oro solo} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Texto \texttt{NEG} & 27.4\,\% [26.6, 28.2] & 26.3\,\% [25.4, 27.2] & 27.0\,\% [23.7, 30.2] \\
+Estrellas distintas del texto & 11.6\,\% [10.5, 12.6] & 11.7\,\% [10.6, 12.8] & 12.1\,\% [9.7, 14.5] \\
+Incongruencia en los extremos & 4.7\,\% [4.1, 5.4] & 4.8\,\% [4.2, 5.5] & 5.2\,\% [3.6, 6.9] \\
+Texto más negativo que las estrellas & 10.5\,\% [9.4, 11.5] & 10.5\,\% [9.4, 11.7] & 11.0\,\% [8.7, 13.4] \\
+Texto más positivo que las estrellas & 0.9\,\% [0.7, 1.1] & 0.8\,\% [0.5, 1.1] & 1.0\,\% [0.4, 1.7] \\
+Brecha neta ordinal (de −2 a +2) & −0.142 [−0.158, −0.126] & −0.138 [−0.154, −0.122] & −0.150 [−0.187, −0.112] \\
+\end{longtable}
+\endgroup
+
+\nota{Cómo leerla}{el oro solo usa las 794 etiquetas evaluables del \textit{dev} aleatorio de las dos rondas, ponderadas por 1/π; por eso su proporción de estrellas distintas del texto (12.1\,\%) no coincide con el 12.5\,\% de la segunda ronda sola.}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md\#3-estimaciones-poblacionales-con-ppi}{informe de calibración, secciones 3.1 y 3.2}; el oro solo es el que se calculó junto con Gemini; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+
+La ganancia de PPI está en la precisión. Para el corpus, según la medida, sus intervalos son de 2.0 a 4.1 veces más estrechos que los del oro solo, y por banco, en el texto \texttt{NEG} y en las estrellas distintas del texto, de 1.5 a 5.7 veces (figura \hyperref[figura:3.6]{3.6}). Con las mismas etiquetas humanas, eso equivale a haber anotado varias veces más reseñas. PPI ayuda menos en 2023–2024 y en las medidas raras, donde el oro casi no tiene casos con los que corregir al predictor\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md\#31-con-gemini-opción-a-hecho}{Informe de calibración, sección 3.1}}}.
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_06_ancho_ppi}
+\caption{Ancho del IC 95\,\% con PPI frente al oro solo, en puntos porcentuales, para el texto \texttt{NEG} y las estrellas distintas del texto. Entre paréntesis, cuántas veces más estrecho es el intervalo de PPI.}\label{figura:3.6}
+\nota{Cómo leerla}{un ancho menor es una estimación más precisa con las mismas 794 etiquetas humanas. Cada razón usa el ancho del oro solo calculado junto con su predictor; los dos anchos difieren en la tercera decimal.}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md\#3-estimaciones-poblacionales-con-ppi}{informe de calibración, secciones 3.1 y 3.2}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.6]{apéndice C}.}
+\end{figure}
+
+El \textit{gap} de la ecuación \hyperref[eq:3.16]{(3.16)} se estimó con PPI y RoBERTuito calibrado. En el corpus, las estrellas quedan +0.21 [0.17, 0.24] por encima de lo que expresa el texto, es decir, un poco más de dos décimas de estrella de satisfacción que el texto no respalda. Con el oro solo la estimación puntual es casi la misma, pero con un intervalo 2.2 veces más ancho\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md}{Informe de calibración, sección 3.5}}}.
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_07_gap_banco}
+\caption{\textit{Gap} en estrellas por banco (estrellas − puntaje del texto, con PPI y RoBERTuito calibrado), con el oro solo y la brecha neta ordinal como referencia.}\label{figura:3.7}
+\nota{Cómo leerla}{un \textit{gap} positivo dice que las estrellas son más altas de lo que expresa el texto. Las tres primeras medidas se estiman por separado, y por eso el \textit{gap} no es exactamente la resta de las otras dos (sección \hyperref[sec:3.1.8]{3.1.8}). Con el oro solo, los intervalos del Banco Verde y del Banco Morado cruzarían el cero. La brecha neta ordinal mide lo mismo en clases, sin el artefacto de la escala de 1 a 5.}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md}{informe de calibración, secciones 3.3 y 3.5}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.7]{apéndice C}.}
+\end{figure}
+
+Por banco, el \textit{gap} va de +0.10 en el Banco Verde a +0.26 en el Banco Azul, y el Banco Verde queda por debajo del Azul, el Rojo y el Gris, con intervalos que no se tocan; el suyo solo se traslapa con el del Banco Morado, y los de los otros cuatro se traslapan entre sí. La propuesta original del proyecto suponía un \textit{gap} de alrededor de +0.8 para el Banco Azul y de +0.2 para el Banco Morado. Lo medido es +0.26 y +0.21, así que la hipótesis inicial no se confirma. Las estrellas esconden quejas en todos los bancos, pero en una medida parecida y mucho menor de la que se esperaba para el banco con peor calificación\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md}{Informe de calibración, sección 3.5}}}. La brecha neta ordinal confirma que el Banco Verde es el de menor brecha; entre los otros cuatro el orden cambia respecto del \textit{gap}, pero sus intervalos también se traslapan.
+
+Las tres formas alternativas de calcular el indicador se descartaron, cada una por una razón distinta\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md}{Informe de calibración, sección 3.5}}}:
+
+\begin{itemize}
+\item Con las probabilidades, $1\,p(\texttt{NEG}) + 3\,p(\texttt{NEU}) + 5\,p(\texttt{POS})$, el agregado es el mismo (\textit{gap} de +0.209 [0.180, 0.238]), pero por reseña es peor, porque el error absoluto medio contra el oro sube de 0.075 con la clase a 0.107. Con esta variante el Banco Azul daría +0.27 en lugar de +0.26.
+\item Con $1 + 4\,p(\texttt{POS})$, la propuesta original, lo neutro cuenta como queja y el \textit{gap} sube a +0.28 [0.23, 0.32].
+\item Con el factor α de la propuesta original, el \textit{gap} solo se escala por (1 − α), y α no se puede estimar sin una calificación verdadera de 1 a 5.
+\end{itemize}
+
+La escala de clases tiene, además, un artefacto conocido. Del \textit{gap} puntual del predictor sin corregir con el oro (+0.19), las reseñas discordantes aportan +0.23 y las concordantes restan 0.04, porque cada reseña de 4$\bigstar$ con texto positivo, el 6.6\,\% del corpus, cuenta como una estrella de diferencia aunque estrellas y texto digan lo mismo. La brecha neta ordinal no tiene ese artefacto, y por eso se publica al lado del \textit{gap}.
+
+\subsection{Familias y tópicos}\label{h:03_2_resultados:329-familias-y-topicos}\label{sec:3.2.9}
+
+Las familias permiten medir proporciones de problemas, mientras que los tópicos automáticos cambian con la semilla. Las dos capas se calculan sobre las reseñas negativas de dos palabras o más, que son algo más de una de cada cuatro filas del corpus (figura \hyperref[figura:3.8]{3.8}).
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_08_elegibilidad_banco}
+\caption{Elegibilidad por banco: cómo se resuelve el sentimiento de cada fila y qué parte entra a familias y tópicos.}\label{figura:3.8}
+\nota{Cómo leerla}{las tres primeras columnas de porcentajes suman 100\,\% por banco; la última es la fracción de las filas del banco que son negativas de dos palabras o más. Las excluidas del Banco Morado incluyen 174 reseñas anteriores a 2020, cuando la app casi no tenía actividad.}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eligibility_rules.md}{reglas de elegibilidad}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.8]{apéndice C}.}
+\end{figure}
+
+Con la tercera versión de la taxonomía, en 1\,500 extracciones ponderadas que representan unas 706\,000 negativas estimadas (el conteo exacto con las reglas vigentes es de 703\,353, figura \hyperref[figura:3.8]{3.8}), el 24.7\,\% [22.6, 26.8] menciona dos familias o más, una de cada diez no nombra ningún problema concreto, el 16.3\,\% lleva la marca de actualización y el 2.1\,\% la de seguridad\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eda_report.md}{Informe del análisis exploratorio, sección 5.2.1}}}. En las 300 negativas que el autor codificó a ciegas, el conjunto completo de familias coincidió con el de Gemini en el 58.3\,\% [52.7, 64.0] de los casos, y el acuerdo por familia va de un κ de 0.55 en la falla general a 0.86 en la lentitud (figura \hyperref[figura:3.9]{3.9}). La coincidencia exacta es exigente porque basta una familia de más o de menos para fallar. Por familia, todas las que tienen casos suficientes alcanzan el κ de 0.60 que pedía la guía salvo la falla general (0.55), que es además la más frecuente, de modo que su prevalencia se mide con más error que la de las demás.
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_09_familias}
+\caption{Prevalencia de las familias entre las negativas y κ autor–Gemini por familia.}\label{figura:3.9}
+\nota{Cómo leerla}{la prevalencia es la fracción de negativas que menciona la familia (una reseña puede tener varias); la primera columna pondera las filas por su probabilidad de inclusión y la segunda cuenta cada texto único una vez. La guía pedía un κ de al menos 0.60; el de la marca de seguridad no es concluyente (de 6 a 8 casos en 300).}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eda_report.md}{informe del análisis exploratorio, sección 5.2.1}, \href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/scale/scale_report.md}{informe de escala, sección 8.3} e \href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md\#21-familias-con-gemini}{informe de temas por día y versiones, sección 2.1}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.9]{apéndice C}.}
+\end{figure}
+
+La taxonomía llegó a su forma final a través de resultados negativos. En la primera versión, una familia que mezclaba diseño y actualizaciones no alcanzaba un acuerdo aceptable y la proporción de reseñas con varias familias se inflaba; en la segunda, la familia de usabilidad no pasó la regla de validación\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/eda/eda_report.md}{Informe del análisis exploratorio, sección 5.2.1}}}. Gemini, además, no es reproducible reseña por reseña. Al repetir unas 40\,000 negativas con el mismo \textit{prompt} y el mismo modelo, el conjunto exacto de familias coincidió en dos de cada tres casos, mientras que la marca de actualización coincidió en casi todos y las proporciones agregadas no cambiaron\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md\#21-familias-con-gemini}{Informe de temas por día y versiones, sección 2.1}}}. Las familias sirven, por lo tanto, para medir proporciones, y no permiten afirmar nada sobre una reseña aislada.
+
+La figura \hyperref[figura:3.10]{3.10} compara la estabilidad de las configuraciones del piloto de tópicos (sección \hyperref[sec:3.1.9]{3.1.9}).
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_10_topicos_semillas}
+\caption{Estabilidad de los tópicos entre tres semillas de UMAP en el piloto, por configuración de HDBSCAN.}\label{figura:3.10}
+\nota{Cómo leerla}{un ARI de 1 dice que las tres semillas dan la misma partición; uno cercano a 0, que la partición cambia con la semilla. Las configuraciones que colapsan en pocos grupos gigantes son estables de forma trivial (RoBERTuito base) o inestables (MiniLM 100 / 10).}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/topics/topics_report.md\#21-embeddings-minilm-sí-robertuito-base-no}{informe de tópicos, sección 2.1}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.10]{apéndice C}.}
+\end{figure}
+
+Los tópicos dependen de la semilla. Entre las configuraciones de MiniLM que no colapsan, el ARI va de 0.40 a 0.975, y las pocas que parecen estables lo son porque agrupan casi todo en unos cuantos tópicos. La más estable de las que no colapsan termina colapsando en algunos puntos del barrido de longitud mínima, y RoBERTuito base colapsa siempre, porque no se entrenó para la similitud de oraciones\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/topics/topics_report.md\#21-embeddings-minilm-sí-robertuito-base-no}{Informe de tópicos, sección 2.1}}}. La configuración final, por cláusulas, con un tamaño mínimo de grupo de 100 y en los cinco bancos (97 tópicos), no se midió entre semillas. Con la misma semilla reproduce todas sus asignaciones, lo que demuestra reproducibilidad y deja sin medir la estabilidad\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md}{Informe de temas por día y versiones, sección 2.2}}}.
+
+Los demás resultados van en la misma dirección. Ninguna unidad de análisis permite recuperar las reseñas con varios aspectos a partir de los tópicos, aunque trabajar por cláusulas sube la cobertura del 63 al 76\,\%\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/topics/topics_report.md\#41-la-comparación-de-unidades-no-cambia-con-v21}{Informe de tópicos, sección 4.1}}}. De 35 tópicos revisados a mano, 19 resultaron útiles para producto o para ingeniería, pero ninguno era un tema nuevo fuera de la taxonomía de familias, y cerca de un tercio del peso de los principales era ruido o retórica\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/topics/topics_report.md\#47-revisión-del-autor-fase-4}{Informe de tópicos, sección 4.7}}}. El corte de longitud mínima, que se esperaba de cinco o seis palabras, resultó de una sola, porque casi la mitad de las negativas de dos palabras ya nombra un problema concreto\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/topics/topics_report.md\#43-topic_too_short-k--1-se-confirma-con-v21-y-los-5-bancos}{Informe de tópicos, sección 4.3}}}. De cuatro hipótesis temporales declaradas de antemano, solo se confirmó la de la marca de actualización. La marca sube del 13.4\,\% en los primeros días tras una versión al 22.5\,\% en la segunda semana, y en los meses de incidente conocidos del Banco Azul llega al 61.1\,\% [49.6, 71.5], contra el 14.1\,\% del resto\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/topics/topics_report.md\#44-h-t4-la-marca-u-sube-tras-cada-versión-y-en-los-incidentes-se-confirma}{Informe de tópicos, sección 4.4}}}.
+
+Con esa evidencia, el autor adoptó un diseño híbrido en el que las familias miden, la marca de actualización alerta y los tópicos quedan como capa de detalle curada, con identificadores congelados entre reajustes\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/topics/topics_decision_note.md}{Nota de decisión de tópicos}}}.
+
+\subsection{Escala y costo}\label{h:03_2_resultados:3210-escala-y-costo}\label{sec:3.2.10}
+
+El sentimiento se puede operar con un costo recurrente despreciable; las familias sí tienen un costo por texto, porque las asigna Gemini.
+
+En Cloud Run, con una vCPU y 2 GiB de memoria, RoBERTuito ajustado procesa 22.6 textos por segundo cuando los textos se ordenan por longitud antes de agruparlos en lotes, y unas cuatro veces menos sin ordenar. La misma ganancia aparece en todos los entornos (figura \hyperref[figura:3.11]{3.11}), así que ordenar es la decisión de ingeniería que más rinde. Cloud Run resultó unas 6.5 veces más lento que una computadora con Apple Silicon y un solo hilo. La cuantización int8 conserva la calidad, con un acuerdo del 99.75\,\% con el modelo original, y acelera en x86, pero en ARM es más lenta. La memoria pico fue de 1.2 a 1.4 GB, de modo que 1 GiB no alcanza\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/scale/scale_report.md}{Informe de escala, sección 1}}}. A esa velocidad, predecir todo el histórico tomaría unas 17 horas de CPU, y el \textit{delta} diario, de unos 500 textos, unos 25 segundos, un costo recurrente despreciable.
+
+El histórico se predijo en la GPU T4 de Kaggle el 22 de octubre de 2026, sobre las 2\,653\,238 filas de la tabla de reseñas sanitizadas, con reseñas hasta el 20 de octubre. Esas filas se agruparon en 1\,429\,675 textos únicos. Son más que los 1\,383\,138 de la sección \hyperref[sec:3.2.1]{3.2.1} porque aquí se agrupa por el texto sanitizado, sin la limpieza que usa el análisis exploratorio (minúsculas, sin URLs ni letras repetidas). Cada semilla tomó unos 6 minutos de GPU, más 27 minutos de preparación dedicados sobre todo a la tokenización. Las clases coincidieron prácticamente en todos los textos con las de la muestra de PPI, y el costo fue nulo\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/scale/scale_report.md}{Informe de escala, sección 9}}}.
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_11_costos}
+\caption{Costos y \textit{benchmarks}. (a) Velocidad de RoBERTuito ajustado en CPU (textos por segundo) y memoria pico. (b) Corridas medidas de familias con Gemini y del histórico de sentimiento en GPU.}\label{figura:3.11}
+\nota{Cómo leerla}{en (a), más es más rápido, y ordenar por longitud es la palanca más grande en todos los entornos. En (b), las familias cuestan lo mismo por texto en las tres corridas.}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/scale/scale_report.md}{informe de escala, secciones 1, 3 y 9}, \href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/topics/topics_report.md\#45-vía-b-a-escala-las-40-382-negativas-de-la-plata-codificadas}{informe de tópicos, sección 4.5} e \href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md\#21-familias-con-gemini}{informe de temas por día y versiones, sección 2.1}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.11]{apéndice C}.}
+\end{figure}
+
+Las familias cuestan unos 0.091 USD por cada 1\,000 textos, una tarifa que se mantuvo en las tres corridas. Con esa tarifa se había proyectado un histórico de unas 788\,000 negativas por unos 72 USD, y la corrida real etiquetó 659\,416 textos por 60.61 USD\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md\#21-familias-con-gemini}{Informe de temas por día y versiones, sección 2.1}}}. Como referencia, la plata de sentimiento costó 3.37 USD, unos 0.048 USD por cada 1\,000 textos\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/silver_v0_report.md}{Informe de la plata}}}, y usar Gemini como clasificador de sentimiento, la alternativa descartada, habría costado también unos 72 USD por el histórico y unos 0.02 USD al día por el \textit{delta}\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/decision_record.md}{Registro de decisión, sección 1}}}.
+
+Las series mensuales del histórico fijaron la línea base del monitoreo. El autor aprobó como plantilla \textbf{z ≥ 4} en las series de entrada y de \texttt{NEG} y \textbf{PSI ≥ 0.25} en la longitud. Con esos umbrales, cada serie habría alertado de 0 a 1.4 meses al año por banco, una frecuencia que una persona puede atender\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/scale/scale_report.md}{Informe de escala, sección 2}; \href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/decision_record.md}{registro de decisión, sección 9}}}. El Banco Azul cumple el requisito de entrada al monitor en abril de 2016, el Verde en septiembre de 2018, el Gris en octubre de 2018, el Rojo en abril de 2019 y el Morado en diciembre de 2021.
+
+Para la calidad del modelo resultaron cuatro umbrales\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/scale/scale_report.md}{Informe de escala, sección 8}; \href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/decision_record.md}{registro de decisión, sección 9}}}:
+
+\begin{itemize}
+\item \textbf{κ trimestral humano.} Con 100 revisiones por trimestre, el ruido taparía una caída de 0.05, y por eso se eligieron 300. Con ese tamaño, un modelo que no ha cambiado tiene un κ por debajo de 0.894 solo en el 5\,\% de los trimestres, de donde sale el umbral de \textbf{0.89}.
+\item \textbf{Tasa de corrección de la cola.} La línea base es de 24.9\,\% y su límite superior al 99\,\% en cuatro semanas, de 27.9\,\%. El aviso quedó en el \textbf{28\,\%}.
+\item \textbf{Acuerdo con Gemini.} El mínimo mensual de la partición reciente fue de 95.3\,\%, y el aviso quedó en el \textbf{94\,\%}.
+\item \textbf{Familias de Gemini.} El límite inferior del acuerdo exacto con el autor fue de 52.7\,\%, y el piso quedó en el \textbf{53\,\%}.
+\end{itemize}
+
+Una medición fue negativa, la de la búsqueda semántica en BigQuery, que tarda de 4.7 a 8.9 segundos por consulta y solo cabe en la cuota gratuita si la tabla se particiona por mes\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/scale/scale_report.md\#51-filtrar-antes-de-buscar-baja-lo-facturado-2026-10-22}{Informe de escala, sección 5.1}}}.
+
+\subsection{Temas por día y la señal de incidentes (resultado no alcanzado)}\label{h:03_2_resultados:3211-temas-por-dia-y-la-senal-de-incidentes-resultado-no-alcanzado}\label{sec:3.2.11}
+
+La medición no alcanzó para detectar incidentes. Lo que se entrega es una comparación exploratoria de ventanas de la señal, con su límite, y dos vistas descriptivas (método en la sección \hyperref[sec:3.1.11]{3.1.11}).
+
+En la prueba con series mensuales, las de tópicos detectaron los tres incidentes conocidos del Banco Azul con alrededor de un mes de cada diez en falsa alarma. Las de familias y marca de actualización también los detectaron, pero con el doble de falsas alarmas, y la marca sola detectó dos de tres con muy pocas. Las familias de diseño visual y de usabilidad avisaron en septiembre de 2025, un mes antes del rediseño, algo que el volumen de reseñas no hizo\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/topics/topics_report.md\#46-series-y-señal-por-familia-y-tópicos-contra-familias-a-escala}{Informe de tópicos, sección 4.6}}}. Con esos mismos incidentes, ponderar la prioridad por los votos de utilidad de las reseñas empeoró el orden, al punto de que julio de 2024 cayó al lugar 17\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/calibration/calibration_report.md\#4-priorización-q4-decidido}{Informe de calibración, sección 4}}}. Aun así, tres incidentes de un solo banco no permiten fijar umbrales.
+
+La figura \hyperref[figura:3.12]{3.12} compara las ventanas con los 101 incidentes evaluables de la lista de medios.
+
+\begin{figure}[!htbp]
+\centering
+\grafica{fig3_12_ventanas}
+\caption{Recall de la señal de incidentes según la ventana, con tres presupuestos de días marcados, sobre 101 incidentes de una lista de medios (entre paréntesis, detectados).}\label{figura:3.12}
+\nota{Cómo leerla}{cada columna fija cuántos días puede marcar la señal; en todas, la ventana de un día detecta más incidentes de la lista que las largas. La lista solo mide el recall: una alerta fuera de ella puede ser un incidente que los medios no reportaron.}
+\nota{Fuente}{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md\#13-resultado-la-ventana-de-1-día-capta-más-incidentes}{informe de temas por día y versiones, sección 1.3}; artefactos en el \hyperref[archivo:apendice_b]{apéndice B}.}
+\nota{Datos}{\hyperref[datos:3.12]{apéndice C}.}
+\end{figure}
+
+La ventana de un día capta más incidentes con cualquier presupuesto. Con el 10\,\% de días marcados detecta algo más de la mitad, contra menos de un tercio de la ventana semanal y una sexta parte del mes calendario. Los incidentes de la lista son, en su mayoría, caídas breves, y una ventana larga diluye un pico de un día entre muchos días normales. El \textit{recall} varía mucho por banco, alto en el Banco Azul y el Banco Rojo y bajo en el Banco Gris y el Banco Morado (artefactos en el \hyperref[archivo:apendice_b]{apéndice B}). La ventaja de la ventana diaria resiste la imprecisión de las fechas. Con una tolerancia de siete días sigue por encima de las demás, y en la mayoría de los incidentes con un pico claro cerca de la fecha reportada, el pico cae ese mismo día o el siguiente\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md\#14-sensibilidad-a-la-imprecisión-de-las-fechas}{Informe de temas por día y versiones, sección 1.4}}}. La ventana larga, sin embargo, ve lo que la diaria no: una lentitud de las transferencias del Banco Morado en octubre de 2023 no se nota el día del trabajo, pero es un pico muy claro en el mes\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md\#13-resultado-la-ventana-de-1-día-capta-más-incidentes}{Informe de temas por día y versiones, sección 1.3}}}.
+
+La comparación no valida un detector, por cuatro razones\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md\#3-alcance-acotado-a-lo-descriptivo-decisión-del-autor-2026-10-22}{Informe de temas por día y versiones, secciones 1.1 y 3}}}:
+
+\begin{itemize}
+\item la lista no es exhaustiva (no incluye redes sociales), así que solo mide el \textit{recall};
+\item está sesgada hacia las caídas de uno o dos días que llegan a la prensa, y casi no tiene problemas sostenidos, que son los que favorecen a la ventana larga;
+\item las fechas son imprecisas, porque la del medio es la de publicación y la de la reseña, la de su última edición;
+\item con umbrales elegidos sobre la misma lista, cualquier \textit{recall} estaría ajustado a la muestra.
+\end{itemize}
+
+Por esas razones, el 22 de octubre de 2026 el autor sacó la detección de incidentes del alcance del proyecto, y la comparación se conserva como resultado exploratorio\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/decision_record.md}{Registro de decisión, sección 3}}}.
+
+En la vista de temas por día, acceso y autenticación ocupa el primer lugar en casi la mitad de los días, y en una caída del Banco Azul el 12 de septiembre de 2021 la falla general reunió tres cuartas partes de las negativas del día, cuando su participación habitual era de menos de una cuarta parte\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md}{Informe de temas por día y versiones, sección 4}}}. En la vista por versión, la del rediseño del Banco Azul, publicada el 19 de octubre de 2025, reúne 13\,475 reseñas, casi nueve de cada diez negativas, y en tres cuartas partes de las quejas el problema se atribuye a la actualización\footnote{\notainforme{\href{https://github.com/JhossePaul/master_project/blob/main/docs/analytics/incidents/incidents_report.md}{Informe de temas por día y versiones, sección 5}}}. Las dos vistas coinciden con episodios conocidos, pero coincidir no es detectar.

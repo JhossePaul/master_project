@@ -1,0 +1,154 @@
+% Tesina complementaria. Los capítulos se generan desde docs/thesis/ con
+% tools/build_thesis_latex.py; este archivo solo lleva el formato y el orden.
+% Compila con XeLaTeX (Tectonic, latexmk -xelatex u Overleaf): ver README.md.
+\documentclass[11pt,letterpaper,oneside]{report}
+
+\usepackage[margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{libertinus-otf}
+% Libertinus Mono no tiene negrita: se usa la normal en lugar de una simulada.
+\setmonofont{LibertinusMono-Regular.otf}[
+  Scale=0.9, BoldFont=LibertinusMono-Regular.otf,
+  ItalicFont=LibertinusMono-Regular.otf,
+  BoldItalicFont=LibertinusMono-Regular.otf]
+\usepackage[spanish,mexico,es-noshorthands,es-noindentfirst]{babel}
+\unaccentedoperators
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{array,longtable,booktabs}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{pdflscape}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+
+\input{capitulos/portada}
+
+\definecolor{acento}{HTML}{00594C}
+\hypersetup{
+  colorlinks=true, allcolors=acento,
+  pdftitle={Label Noise Bias y Satisfaction Gap en reseñas de apps bancarias mexicanas},
+  pdfauthor={\TesinaAutor}, pdflang={es-MX},
+  bookmarksnumbered=true,
+}
+
+\graphicspath{{figuras/}}
+\newcommand{\grafica}[1]{%
+  \includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{#1}}
+
+% Nota, fuente y lectura de una tabla o figura.
+\newcommand{\nota}[2]{\par
+  {\setlength{\parskip}{0.25em}\footnotesize\raggedright
+   \noindent\textit{#1:} #2\par}}
+% Nota al pie con los informes técnicos que respaldan una afirmación.
+\newcommand{\notainforme}[1]{#1.}
+
+\newlist{referencias}{itemize}{1}
+\setlist[referencias]{label={},leftmargin=1.5em,itemindent=-1.5em,
+  labelwidth=0pt,labelsep=0pt,itemsep=0.5em}
+\setlist[itemize,1]{leftmargin=1.5em,itemsep=0.3em}
+\setlist[enumerate,1]{leftmargin=1.8em,itemsep=0.3em}
+
+\captionsetup{font=small,labelfont=bf,labelsep=period,
+  justification=raggedright,singlelinecheck=false}
+\captionsetup[longtable]{skip=6pt}
+\AtBeginDocument{\setlength{\LTcapwidth}{\textwidth}}
+\setlength{\LTpre}{0.4em}
+\setlength{\LTpost}{0.3em}
+\renewcommand{\arraystretch}{1.15}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em plus 0.1em minus 0.1em}
+\setlength{\emergencystretch}{3em}
+\linespread{1.08}
+\raggedbottom
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}{\large\color{acento}\chaptertitlename\ \thechapter}
+  {0.4em}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{1.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  {\Large\TesinaInstitucion\par}
+  \vspace{0.6em}
+  {\large\TesinaPrograma\par}
+  \vspace{4.5cm}
+  {\color{acento}\rule{\linewidth}{0.8pt}\par}
+  \vspace{1em}
+  {\LARGE\bfseries\TesinaTitulo\par}
+  \vspace{1em}
+  {\color{acento}\rule{\linewidth}{0.8pt}\par}
+  \vspace{1.6em}
+  {\large Tesina complementaria al reporte del proyecto\par}
+  \vfill
+  {\large\textbf{\TesinaAutor}\par}
+  \vspace{1.2em}
+  {Profesor de la materia: \TesinaProfesor\par}
+  \vspace{2cm}
+  {\TesinaFecha\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+\markboth{Resumen}{Resumen}
+\TesinaResumen
+
+{\setlength{\parskip}{0pt}\linespread{1}\selectfont
+\tableofcontents
+\listoffigures
+\listoftables
+}
+
+\cleardoublepage
+\pagenumbering{arabic}
+\input{capitulos/01_introduccion}
+\input{capitulos/02_antecedentes}
+
+\chapter{Análisis}
+\input{capitulos/03_1_metodologia}
+\input{capitulos/03_2_resultados}
+\input{capitulos/03_3_discusion}
+\input{capitulos/03_4_conclusiones}
+
+\chapter{Despliegue y operativización}
+\input{capitulos/04_1_extraccion}
+\input{capitulos/04_2_mlops}
+
+\chapter*{Referencias}
+\addcontentsline{toc}{chapter}{Referencias}
+\markboth{Referencias}{Referencias}
+\input{capitulos/referencias}
+
+\appendix
+\input{capitulos/apendice_a}
+\begin{landscape}
+\input{capitulos/apendice_b}
+\end{landscape}
+\input{capitulos/apendice_c}
+\input{capitulos/glosario}
+
+\end{document}
