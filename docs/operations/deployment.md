@@ -735,3 +735,27 @@ Observaciones que no bloquean:
 Los consumidores reciben configuración desde outputs/variables del despliegue.
 Para detalles de identidad, rutas, presupuestos y overrides, consultar los
 [contratos de ingesta](../contracts/ingestion_v2.md).
+
+## Respaldo de los datos de los experimentos
+
+El 2026-11-30 se respaldó `experiments/analytics/data/` en el bucket del data
+lake, sin borrar las copias locales:
+
+* `archive/epic5_local_20261130/data/` tiene los archivos que no estaban en GCS
+  (231, 5.35 GB), con las mismas rutas relativas;
+* `archive/epic5_local_20261130/manifest.json` indica, para cada archivo, su ruta
+  local, su MD5 y el objeto que lo contiene. Incluye también los 173 que ya
+  estaban en `archive/epic5/` o en `ml_artifacts/`, que no se duplicaron;
+* quedan fuera `load_work/`, que `load-local` vuelve a crear a partir de
+  `backfill/20261022/` y de BigQuery, y los archivos temporales.
+
+Los archivos incluyen texto de reseñas y etiquetas individuales: se quedan en el
+proyecto de GCP y no se versionan en git.
+
+**Para restaurar,** copia cada objeto del manifiesto a su ruta local y compara el
+MD5. Copiar solo la carpeta `data/` no basta, porque faltarían los archivos que
+están en otros prefijos.
+
+**Límite:** el bucket de dev no tiene *soft delete* ni versiones, y `pulumi
+destroy` lo elimina con su contenido. Mientras no se proteja, no borres las
+copias locales.
