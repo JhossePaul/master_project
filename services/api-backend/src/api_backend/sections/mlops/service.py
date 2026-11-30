@@ -290,7 +290,8 @@ def retrain_state(reg: Registry) -> ActionState:
         return _state(Action.RETRAIN, "Hay un entrenamiento en curso")
     return _state(
         Action.RETRAIN,
-        "Cuesta unos $1 de Gemini (tope $2) y el texto sale a Kaggle",
+        "Cuesta unos $1 de Gemini ($2 desde 2027; tope $3) "
+        "y el texto sale a Kaggle",
         enabled=True,
     )
 

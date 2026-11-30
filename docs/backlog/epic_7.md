@@ -32,7 +32,7 @@ Las verificaciones en dev que no bloquean están en [EPIC-8](epic_8.md) (pendien
 | Paso | Feature | Estado | Detalle |
 | :-: | :--- | :--- | :--- |
 | 11 | 7.12 Pruebas, revisión de seguridad, costo y cierre | Pendiente (las *quality gates* pasan en CI; faltan la revisión de seguridad en dev, la tabla de costo y la documentación) | [`11_cierre_y_pruebas.md`](epic_7/11_cierre_y_pruebas.md) |
-| — | 7.4 Publicar la versión 1 del reporte | Después del PR #32: probar los enlaces de la tesina; lectura final, tag `tesis-v1` y `version`, `commit` y `estado` en `thesis.json` (los enlaces al repositorio quedan fijos a ese commit). | — |
+| — | 7.4 Publicar la versión 1 del reporte | Enlaces de la tesina revisados el 2026-11-30 (151 al repositorio, 43 DOI y 9 más). Falta lectura final, tag `tesis-v1` y `version`, `commit` y `estado` en `thesis.json` (los enlaces al repositorio quedan fijos a ese commit). | — |
 
 ## 🧭 Principios que siguen valiendo
 

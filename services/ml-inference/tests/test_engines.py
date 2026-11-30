@@ -1,5 +1,6 @@
 """Motores de producción con los módulos de ``voc-nlp`` simulados."""
 
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -99,9 +100,53 @@ def test_gemini_cost_uses_the_configured_price() -> None:
         gemini_price_in=1.5,
         gemini_price_out=6.0,
     )
-    usage = settings.gemini_usage()
+    usage = settings.gemini_usage(datetime(2027, 6, 1, tzinfo=UTC))
     usage.prompt, usage.output, usage.thoughts = 1_000_000, 500_000, 500_000
     assert usage.cost_usd == 1.5 + 6.0
+
+
+@pytest.mark.parametrize(
+    ("now", "prices", "per_1000"),
+    [
+        (datetime(2026, 12, 31, 23, 59, tzinfo=UTC), (0.75, 3.75), 0.048),
+        (datetime(2027, 1, 1, tzinfo=UTC), (1.50, 7.50), 0.096),
+    ],
+)
+def test_gemini_price_follows_the_published_rate(
+    now: datetime, prices: tuple[float, float], per_1000: float
+) -> None:
+    from ml_inference.config import InferenceSettings
+
+    settings = InferenceSettings(
+        gcp_project_id="p", gcs_raw_datalake_bucket="b"
+    )
+    usage = settings.gemini_usage(now)
+    assert (usage.price_in, usage.price_out) == prices
+    assert settings.gemini_estimate(0.048, now) == pytest.approx(per_1000)
+
+
+def test_gemini_estimate_uses_the_larger_price_change() -> None:
+    from ml_inference.config import InferenceSettings
+
+    settings = InferenceSettings(
+        gcp_project_id="p",
+        gcs_raw_datalake_bucket="b",
+        gemini_price_in=0.75,
+        gemini_price_out=11.25,
+    )
+    now = datetime(2027, 6, 1, tzinfo=UTC)
+    assert settings.gemini_estimate(0.1, now) == pytest.approx(0.3)
+
+
+def test_gemini_prices_must_be_set_together() -> None:
+    from ml_inference.config import InferenceSettings
+
+    with pytest.raises(ValueError, match="set together"):
+        InferenceSettings(
+            gcp_project_id="p",
+            gcs_raw_datalake_bucket="b",
+            gemini_price_in=1.5,
+        )
 
 
 def test_gold_period_continues_after_2026() -> None:

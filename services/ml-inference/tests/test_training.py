@@ -504,14 +504,28 @@ def test_bad_kernel_output_fails(setup: dict, problem: str) -> None:
     )
 
 
-def test_recent_silver_stops_at_its_cap(setup: dict) -> None:
-    gemini = Gemini()
-    gemini.prompt_tokens = 2_000_000  # $1.50 por llamada
-    job = make(setup, Kaggle(["complete"]), gemini=gemini)
-    data = job.build(NOW)
-    # Una llamada de $1.50; la segunda pasaría el tope de $2.
-    assert data.recent_cost_usd == pytest.approx(1.5)
-    assert data.recent_cost_usd <= 2.0
+def test_recent_silver_stops_at_its_cap(
+    setup: dict, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from voc_nlp import sentiment_gemini
+
+    # Un texto por llamada, para que haya varias y el tope corte entre ellas.
+    monkeypatch.setattr(sentiment_gemini, "BATCH_SIZE", 1)
+
+    def cost(cap: float) -> float:
+        gemini = Gemini()
+        gemini.prompt_tokens = 2_000_000  # $1.50 por llamada
+        settings = setup["settings"].model_copy(
+            update={"recent_silver_max_usd": cap}
+        )
+        job = make(
+            setup, Kaggle(["complete"]), gemini=gemini, settings=settings
+        )
+        return job.build(NOW).recent_cost_usd
+
+    # Con $2, la segunda llamada pasaría el tope; con uno alto, sí se hace.
+    assert cost(2.0) == pytest.approx(1.5)
+    assert cost(100.0) > 2.0
     settings = setup["settings"].model_copy(update={"recent_silver_texts": 0})
     off = make(setup, Kaggle(["complete"]), settings=settings).build(NOW)
     assert off.recent_cost_usd == 0.0

@@ -397,10 +397,16 @@ class Training:
             for r in rows
             if r["text_key"] not in taken and r["text_key"] not in keys
         ][:n]
-        usage = self.settings.gemini_usage()
+        usage = self.settings.gemini_usage(now)
         prompt = sentiment_gemini.load_prompt()
         size = sentiment_gemini.BATCH_SIZE
-        estimate = size / 1000 * self.settings.recent_silver_usd_per_1000
+        estimate = (
+            size
+            / 1000
+            * self.settings.gemini_estimate(
+                self.settings.recent_silver_usd_per_1000, now
+            )
+        )
         texts = dict(items)
         out: list[Example] = []
         batches = 0

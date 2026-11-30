@@ -43,7 +43,7 @@ Todos con la imagen `ml-inference` (`python -m ml_inference <comando>`) y la cue
 
 **Avisos:** `DriftAlertMessage` en `voc-incident-alerts-topic` y `ModelQualityMessage` en `voc-model-quality-topic`, sin texto ni PII; Cloud Monitoring manda un correo con los comandos de respaldo.
 
-**Configuración que cambia con el tiempo** (variables de entorno de los Jobs, sin tocar código): `GEMINI_PRICE_IN` y `GEMINI_PRICE_OUT` (el precio introductorio vence el 2026-12-31 y de él dependen los topes de costo), `GOLD_VERSION`, `RECENT_SILVER_TEXTS`, `RECENT_SILVER_MONTHS` y `RECENT_SILVER_MAX_USD`.
+**Configuración que cambia con el tiempo** (variables de entorno de los Jobs, sin tocar código): `GEMINI_PRICE_IN` y `GEMINI_PRICE_OUT` (siempre las dos; sin ellas, el precio sigue la tarifa publicada según la fecha), `GOLD_VERSION`, `RECENT_SILVER_TEXTS`, `RECENT_SILVER_MONTHS` y `RECENT_SILVER_MAX_USD`.
 
 ---
 

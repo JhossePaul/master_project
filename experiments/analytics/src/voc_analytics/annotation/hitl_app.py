@@ -290,9 +290,13 @@ def _sidebar(c: Controller) -> None:
             )
         if c.progress and c.progress.quarter:
             st.metric(
-                f"Muestra a ciegas {c.progress.quarter}",
+                f"Muestra trimestral a ciegas ({c.progress.quarter})",
                 f"{c.progress.done} / {c.progress.target}",
                 help="Revisiones de ronda 1 ya subidas a BigQuery.",
+            )
+            st.caption(
+                "No cuenta los casos de baja confianza. "
+                "El modo del caso aparece arriba de la reseña."
             )
         st.metric("Contestadas en esta sesión", c.answered)
         st.metric("Por subir (caché local)", len(c.cache))

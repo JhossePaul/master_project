@@ -115,7 +115,7 @@ Cuando un riesgo tiene fila en la [FMEA](ethical_fmea_matrix.md), se nombra por 
 * **Delta diario:** un Job de Cloud Run de 1 vCPU y 4 GiB. Los pesos fp16 del registro se cargan en fp32, sin cuantizar a int8. Con 2 GiB el primer delta en dev se quedó sin memoria al calcular embeddings y asignar tópicos.
 * **Reentrenamiento:**
   * parte del **modelo base** de `pysentimiento`, no del modelo vigente, con la receta de los experimentos y **una semilla**: un error de una versión no se hereda a la siguiente;
-  * datos: la plata de entrenamiento de los experimentos, hasta 20 000 textos de los últimos 12 meses etiquetados por Gemini en ese momento (**tope de $2 por corrida**) y las revisiones humanas de la cola por baja confianza o por deriva. La revisión reemplaza a la plata del mismo texto;
+  * datos: la plata de entrenamiento de los experimentos, hasta 20 000 textos de los últimos 12 meses etiquetados por Gemini en ese momento (**tope de $3 por corrida**) y las revisiones humanas de la cola por baja confianza o por deriva. La revisión reemplaza a la plata del mismo texto;
   * **se excluyen** la muestra de monitoreo, la de doble revisión, las no evaluables y todo texto del oro *dev* y *test*;
   * las revisiones que sí entran se hacen en modo asistido, viendo la predicción, así que pueden arrastrar anclaje;
   * **el disparo es manual por defecto.** La política permite pasarlo a automático cuando el κ trimestral cae bajo su piso; aun así llega como mucho al *re-scoring* del candidato.

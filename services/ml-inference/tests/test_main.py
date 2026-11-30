@@ -391,7 +391,7 @@ def test_aspects_backfill_dispatch(
     import voc_nlp.aspects as aspects
 
     monkeypatch.setattr(
-        backfill, "estimate", lambda s, b: env.setdefault("e", b)
+        backfill, "estimate", lambda s, b, now: env.setdefault("e", b)
     )
     monkeypatch.setattr(
         aspects, "make_client", lambda project, location: "genai"
