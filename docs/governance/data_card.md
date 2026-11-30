@@ -215,7 +215,7 @@ El portal está en dev, en Cloud Run **detrás de Identity-Aware Proxy (IAP)**. 
 | *Re-scoring* | Ids de *tokens* de todos los textos únicos, una clave por texto y los pesos del candidato. Antes, el texto se exporta a una carpeta del bucket del proyecto | Dataset y kernel privados de Kaggle | El dataset y la carpeta, solo si la corrida termina bien; la regla de borrado a los 7 días no cubre esa carpeta |
 
 * **Los ids de *tokens* no anonimizan:** con el tokenizador se vuelven a leer como texto (con su preprocesamiento y hasta 128 *tokens*). Hay que tratarlos como texto.
-* Queda **pendiente** borrar, o confirmar que ya no existe, el dataset de un entrenamiento fallido (`voc-training-202610260031`).
+* El autor se hizo cargo del dataset que dejó un entrenamiento fallido (`voc-training-202610260031`) y cerró el pendiente el 2026-11-30; no se verificó en Kaggle desde el proyecto.
 * No viajan identificadores de reseña, hashes de usuario, banco, fecha ni estrellas.
 
 ## 7. Mantenimiento
@@ -228,5 +228,4 @@ El portal está en dev, en Cloud Run **detrás de Identity-Aware Proxy (IAP)**. 
 ## 8. Pendiente
 
 * Respaldar en Cloud Storage los insumos locales de los experimentos y borrar las copias de la laptop.
-* Borrar o confirmar el borrado del dataset de Kaggle del entrenamiento fallido.
 * Etiquetar la muestra a ciegas: sin ella no hay medición de calidad del modelo en producción ([Model Card](model_card.md#7-monitoreo)).

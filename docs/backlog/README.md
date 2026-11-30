@@ -8,15 +8,12 @@ Orden recomendado. Cada cambio de permisos o de infraestructura se aplica con la
 
 ### 1. Cierre técnico
 
-| # | Qué | Por qué vale la pena |
+| # | Qué | Terminado cuando |
 | :-: | :--- | :--- |
-| T1 | **Recrear las tres suscripciones de Pub/Sub que caducaron y evitar que vuelva a pasar (urgente):** `voc-raw-reviews-dlq-sub`, `voc-incident-alerts-sub` y `voc-model-quality-sub`. Desactivar la caducidad en las cuatro (`expiration_policy` con `ttl` vacío), porque `voc-raw-reviews-sub` también tiene el límite de 31 días sin actividad. Revisar con `pulumi refresh` antes de aplicar: un plan normal no ve que faltan. Después, corregir lo que la matriz de riesgos dice de esa cola | Si el procesamiento de una reseña falla cinco veces, hoy **se perdería**. Las métricas de las dos primeras terminan 31 días después de crearlas y las de la tercera, unos 32. En 41 días no registran ningún mensaje enviado a la cola de fallidos |
-| T2 | **Proteger los originales:** en dev, quitar `force_destroy` y `delete_contents_on_destroy` y activar `deletion_protection` en las tablas | `pulumi destroy` todavía borraría el bucket y BigQuery; la [copia protegida](../operations/deployment.md#bucket-protegido) no incluye los datos nuevos |
-| T3 | **Repetir el respaldo de las tablas humanas** con un script y correrlo después de cada sesión de etiquetado | Las etiquetas nuevas solo están en BigQuery y no se pueden volver a generar |
-| T4 | **Avisar cuando falle un Job o la ingesta** | Hoy solo avisan la deriva y la calidad; el delta que falló el 2026-11-19 solo se veía en MLOps |
-| T5 | **Limpiar Kaggle y `rescore/` también cuando una corrida falle**, sin impedir que se retome, y cubrir `rescore/` con el borrado a los 7 días | Esos datos equivalen al texto de las reseñas (FMEA F-13) |
-| T6 | **Que `promote` exija por línea de comandos un *re-scoring* completo**, como el botón del portal | Hoy basta con que el candidato tenga predicciones del oro *dev* |
-| T7 | **Reducir el `storage.admin` de Cloud Build** al bucket que necesita, comprobando que las imágenes se sigan construyendo, y revisar las tres cuentas propietarias | Cloud Build y las propietarias pueden quitar la retención de la copia |
+| T1 | **Desplegar los cambios técnicos del 2026-11-30:** protección del bucket, el dataset y las tablas; avisos de fallas; limpieza de Kaggle y `rescore/`, y la nueva condición de `promote`. Las cuatro suscripciones de Pub/Sub ya existen sin caducidad | El plan no borra ni reemplaza nada y se comprueba en dev |
+| T2 | **Reducir los permisos de Cloud Build** en los [pasos de la guía](../operations/deployment.md), con aprobación para cada cambio, y revisar las tres cuentas propietarias | Los builds funcionan sin `storage.admin` de proyecto y el autor confirma qué cuentas deben quedar |
+
+Después de cada sesión de etiquetado se corre el [respaldo de las tablas humanas](../operations/deployment.md#bucket-protegido).
 
 ### 2. Cierre del portal
 
@@ -31,12 +28,9 @@ Orden recomendado. Cada cambio de permisos o de infraestructura se aplica con la
 
 | # | Qué |
 | :-: | :--- |
-| A1 | Confirmar que llegó la prueba del correo de avisos (enviada el 2026-11-30) y abrir `/reporte` y `/gobernanza` con sesión |
-| A2 | Decidir si etiqueta los 2 137 casos de baja confianza en cola o una muestra aleatoria de unos 200, ponderada con los 338 revisados (42.6 % corregidos; son los menos seguros y no representan la cola). El monitor seguirá sin ponderar su tasa |
+| A1 | Abrir `/reporte` y `/gobernanza` con sesión |
+| A2 | Etiquetar en Streamlit los 2 137 casos de baja confianza que faltan (decisión del 2026-11-30). Con 338 revisados, el 42.6 % se corrigió; son los menos seguros y no representan la cola. La tasa del monitor cuenta 4 semanas sin ponderar: solo representa la cola si el etiquetado cabe en esa ventana |
 | A3 | Completar la muestra a ciegas del cuarto trimestre cuando exista. El primer κ fue de 0.894 [0.841, 0.942], con el umbral de 0.89 |
-| A4 | Hacer la lectura final y publicar la versión 1: tag `tesis-v1` y `version`, `commit` y `estado` en `thesis.json` |
-| A5 | Borrar de Kaggle el dataset `voc-training-202610260031` (a su cargo) |
-| A6 | Aprobar el borrado de cuatro ramas locales y tres *worktrees*; el 2026-11-30 no tenían commits sin mezclar ni cambios: `feature/cierre-tesis-gobernanza-hitl`, `claude/gobernanza-fmea-a205af`, `claude/streamlit-hitl-ad7205` y `claude/tesis-redaccion-d26a4a` |
 
 Después de la corrida de las 9:30 del 2026-12-01 hay que revisar el delta, la primera desde los despliegues del 2026-11-30.
 
@@ -46,9 +40,9 @@ No bloquean la entrega. Se retoman solo si aparece la condición.
 
 | Qué | Cuándo retomarlo |
 | :--- | :--- |
-| Borrar las copias locales (FMEA F-11) | Después de T2, T3 y T7 y de decidir si hace falta otra copia fuera del proyecto. Antes, `load-local`, `upload-gold-ids` y la validación de temas diarios tendrían que leer de GCS |
+| Borrar las copias locales (FMEA F-11) | Después de T1 y T2 y de decidir si hace falta otra copia fuera del proyecto. Antes, `load-local`, `upload-gold-ids` y la validación de temas diarios tendrían que leer de GCS |
 | Plata, oro, modelo y bancos fijos en el código | Con un oro nuevo, otro modelo u otro banco |
-| Avisos cuando el delta o el monitor omiten un paso y solo lo registran | Si T4 no basta para verlo |
+| Avisos cuando el delta o el monitor omiten un paso y solo lo registran | Si los avisos de fallas no bastan para verlo |
 | Duración y costo del monitor; costo de la ingesta | Si hace falta medir todo el costo; el de la ingesta necesita la exportación de Cloud Billing |
 | Días en hora de la Ciudad de México, en lugar de UTC | Si el corte diario afecta una decisión; cambia todas las series |
 | Portal en el teléfono y colores de las familias | Si el portal se usa fuera de la computadora o la lectura falla con usuarios |

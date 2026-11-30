@@ -139,5 +139,5 @@ Un Job corre cada lunes.
 | Deriva de entrada y de predicción | Por banco, con su política: z ≥ 4 contra los 12 meses previos (incluidas las 11 familias y la marca de actualización) y PSI ≥ 0.25 en la longitud | 5 alertas del 2026-11-02, sobre octubre, siguen abiertas; el autor decidió que no requieren acción |
 
 * **El κ trimestral solo se calcula con las 300 reseñas revisadas, y el monitor solo mira el último trimestre cerrado.** La muestra del tercer trimestre se completó a tiempo. La del cuarto debe terminarse antes de que cierre el primer trimestre de 2027, o el monitor ya no la calculará.
-* **No se ha comprobado que los avisos lleguen:** salían a una cuenta que el autor no revisa. El correo se fijó otra vez el 2026-11-30 y se aplica con el siguiente despliegue; falta confirmar que llega un aviso (FMEA: avisos que nadie recibe).
+* **Los avisos llegan por correo:** el 2026-11-30 se corrigió la cuenta y el autor confirmó que recibió una alerta de prueba. Falta establecer la revisión semanal de la bandeja (FMEA: avisos que nadie recibe).
 * Al promover un modelo se re-predice todo el histórico (sección 6).
