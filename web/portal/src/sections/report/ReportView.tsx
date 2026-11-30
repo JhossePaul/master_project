@@ -119,7 +119,7 @@ export default function ReportView() {
           <Toc current={chapter} />
         </div>
       </aside>
-      <article className="min-w-0 max-w-[68ch] flex-1 pb-16 font-serif text-[18px] leading-[1.7] text-text [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-1 [&_.katex-display]:text-[0.9em]">
+      <article className="min-w-0 max-w-[68ch] flex-1 pb-16 font-serif text-[18px] leading-[1.7] text-text [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-2 [&_.katex-display]:text-[0.9em]">
         <div className="mb-6 lg:hidden">
           <VersionLine />
         </div>

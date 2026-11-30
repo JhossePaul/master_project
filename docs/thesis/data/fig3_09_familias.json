@@ -175,7 +175,7 @@
   ],
   "marcas": [
    {
-    "familia": "Marca de actualización (u)",
+    "familia": "Marca de actualización",
     "codigo": "u",
     "prevalencia": 0.1633,
     "prevalencia_ic": [
@@ -187,7 +187,7 @@
     "kappa_ic": null
    },
    {
-    "familia": "Marca de seguridad (s)",
+    "familia": "Marca de seguridad",
     "codigo": "s",
     "prevalencia": 0.0207,
     "prevalencia_ic": [

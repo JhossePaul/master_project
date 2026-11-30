@@ -333,9 +333,6 @@ def render_references(entries: Sequence[dict[str, Any]]) -> str:
         "<!-- Generado por tools/check_thesis.py --write-references desde"
         " references.json; no se edita a mano. -->",
         "",
-        "Formato APA 7. Solo entradas verificadas en la fuente primaria"
-        " (ver `references.json` y `docs/governance/references.md`).",
-        "",
     ]
     for entry in verified:
         lines.append(f'<a id="{entry["id"]}"></a>')
