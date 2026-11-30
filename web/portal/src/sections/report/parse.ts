@@ -100,23 +100,35 @@ export type ResolvedLink =
   | { kind: "anchor"; id: string }
   | { kind: "hash"; hash: string }
   | { kind: "chapter"; file: string; hash: string }
+  | { kind: "governance"; file: string; hash: string }
   | { kind: "repo"; path: string; hash: string }
   | { kind: "external"; href: string };
 
+const THESIS_PREFIX = "docs/thesis/";
+const GOVERNANCE_PREFIX = "docs/governance/";
+
 /**
- * Clasifica un enlace de un capítulo: ancla propia, otro capítulo del
- * reporte, un archivo del repositorio (informes, código) o externo.
+ * Clasifica un enlace de un documento: ancla propia, capítulo del reporte,
+ * documento de gobernanza, archivo del repositorio (informes, código) o
+ * externo. `baseDir` es el directorio del repositorio donde vive `fromFile`.
  */
-export function resolveLink(fromFile: string, href: string): ResolvedLink {
+export function resolveLink(
+  fromFile: string,
+  href: string,
+  baseDir = "docs/thesis",
+): ResolvedLink {
   if (href.startsWith("#ancla:")) return { kind: "anchor", id: href.slice(7) };
   if (href.startsWith("#")) return { kind: "hash", hash: href.slice(1) };
   if (/^[a-z]+:/i.test(href)) return { kind: "external", href };
   const [path = "", hash = ""] = href.split("#");
-  const repoRel = joinPath(`docs/thesis/${fromFile}`, path);
-  if (repoRel.startsWith("docs/thesis/") && repoRel.endsWith(".md")) {
+  const repoRel = joinPath(`${baseDir}/${fromFile}`, path);
+  if (repoRel.startsWith(THESIS_PREFIX) && repoRel.endsWith(".md")) {
+    return { kind: "chapter", file: repoRel.slice(THESIS_PREFIX.length), hash };
+  }
+  if (repoRel.startsWith(GOVERNANCE_PREFIX) && repoRel.endsWith(".md")) {
     return {
-      kind: "chapter",
-      file: repoRel.slice("docs/thesis/".length),
+      kind: "governance",
+      file: repoRel.slice(GOVERNANCE_PREFIX.length),
       hash,
     };
   }

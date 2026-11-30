@@ -463,8 +463,8 @@ class RecordingReader:
         return self.answers.get(name, [])
 
 
-def bq_repo(reader: RecordingReader) -> BigQueryReviewsRepository:
-    settings = ApiSettings.model_validate(
+def bq_settings() -> ApiSettings:
+    return ApiSettings.model_validate(
         {
             "environment": "local",
             "portal_auth_mode": "local",
@@ -473,7 +473,10 @@ def bq_repo(reader: RecordingReader) -> BigQueryReviewsRepository:
             "user_hash_salt": "s" * 16,
         }
     )
-    return BigQueryReviewsRepository(reader, settings)  # type: ignore[arg-type]
+
+
+def bq_repo(reader: RecordingReader) -> BigQueryReviewsRepository:
+    return BigQueryReviewsRepository(reader, bq_settings())  # type: ignore[arg-type]
 
 
 def test_el_sql_de_la_tabla_poda_particiones_y_parametriza_todo() -> None:
@@ -583,3 +586,88 @@ def test_el_sql_de_la_busqueda_poda_por_mes() -> None:
     assert "top_k => @k_raw" in sql and params["k_raw"] == 6
     assert "COSINE" in sql
     assert hits == [VectorHit("a", "BBVA", 0.1), VectorHit("b", "BBVA", 0.3)]
+
+
+# -- muestra a ciegas ------------------------------------------------------
+
+
+def test_el_sql_oculta_la_prediccion_de_la_muestra_a_ciegas() -> None:
+    from api_backend.sections.reviews.filters import ReviewFilters
+
+    reader = RecordingReader({"reviews_count": [{"total": 0}]})
+    repo = bq_repo(reader)
+    f = ReviewFilters(
+        banks=("BBVA",),
+        date_from=date(2026, 1, 1),
+        date_to=date(2026, 1, 31),
+        sentiment=("NEG",),
+    )
+
+    repo.page(f, "fecha_desc", 1, 50)
+
+    sql, _, _ = reader.calls[0]
+    assert "reason = 'monitor_sample'" in sql
+    assert "COALESCE(status, 'queued') != 'submitted'" in sql
+    assert "IF(b.id_resena IS NULL, p.p_neg, NULL) AS p_neg" in sql
+    assert "IF(b.id_resena IS NULL, p.confidence, NULL) AS confidence" in sql
+    assert (
+        "IF(b.id_resena IS NULL, p.sentiment, 'NO_PREDICTED') "
+        "IN UNNEST(@sentiment)"
+    ) in sql  # filtrar por sentimiento no revela la predicción
+
+
+def test_la_ficha_de_una_reseña_a_ciegas_no_trae_explicacion() -> None:
+    from api_backend.sections.reviews.schemas import ExplanationRef
+
+    repo = sample_repository()
+    row = repo.reviews[0].row
+    repo.explanations[row.text_key] = ExplanationRef(
+        method="occlusion_v2", model_version="sintetico_v1", source="batch"
+    )
+    repo.reviews[0].row = row.model_copy(
+        update={
+            "sentiment": "NO_PREDICTED",
+            "p_neg": None,
+            "p_neu": None,
+            "p_pos": None,
+            "confidence": None,
+            "model_version": None,
+        }
+    )
+
+    from api_backend.sections.reviews.service import detail
+
+    out = detail(repo, row.bank_id, row.id_resena)
+
+    assert out.explanation is None
+    assert out.row.model_version is None
+
+
+def test_no_se_calcula_la_explicacion_de_una_reseña_a_ciegas() -> None:
+    c, app, row, online = explain_app()
+    body = {"bank_id": row.bank_id, "id_resena": row.id_resena}
+    c.post(f"/api/v1/explanations/{'b' * 64}", json=body)  # crea el repositorio
+    app.state.explanations_repository.blind.add(row.id_resena)
+
+    r = c.post(f"/api/v1/explanations/{row.text_key}", json=body)
+
+    assert r.status_code == 404
+    assert online.explained == []
+
+
+def test_el_sql_de_la_prediccion_excluye_la_muestra_a_ciegas() -> None:
+    from api_backend.sections.explanations.repository import (
+        BigQueryExplanationsRepository,
+    )
+
+    reader = RecordingReader({"explanation_prediction": []})
+    repo = BigQueryExplanationsRepository(
+        reader,  # type: ignore[arg-type]
+        None,  # type: ignore[arg-type]
+        bq_settings(),
+    )
+
+    repo.prediction("BBVA", "r1")
+
+    sql, _, _ = reader.calls[0]
+    assert "NOT EXISTS" in sql and "reason = 'monitor_sample'" in sql

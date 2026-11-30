@@ -894,8 +894,8 @@ describe("enlace único al Explorador", () => {
   });
 
   it("no sale fuera del Dashboard", async () => {
-    renderApp("/gobernanza");
-    await screen.findByText("En construcción");
+    renderApp("/gobernanza/fmea");
+    await screen.findByRole("heading", { level: 1 });
 
     expect(
       screen.queryByRole("link", { name: /Abrir en el Explorador/ }),

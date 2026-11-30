@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { type TaskSummary, useHitlSummary, useTopicVersions } from "@/api/hitl";
 import { useMe } from "@/api/me";
+import { Callout } from "@/components/Callout";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { buttonVariants } from "@/components/ui/button";
@@ -129,6 +130,20 @@ export default function HitlHome() {
   return (
     <div className="grid gap-6">
       <h1 className="font-serif text-3xl font-semibold">Revisión</h1>
+      <Callout title="El etiquetado se hace en Streamlit">
+        El etiquetado se hace en la app de Streamlit de los experimentos (
+        <code>experiments/analytics/hitl.sh</code>); esta pantalla queda como
+        consulta.{" "}
+        <a
+          className="underline"
+          href="https://github.com/JhossePaul/master_project/blob/main/docs/analytics/labeling/hitl_streamlit.md"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Ver la guía de la app
+        </a>
+        .
+      </Callout>
       {summary.data.tasks.length === 0 && !curatesTopics ? (
         <EmptyState
           title="No tienes colas asignadas"

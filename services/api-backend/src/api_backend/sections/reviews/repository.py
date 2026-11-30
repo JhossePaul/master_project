@@ -9,7 +9,7 @@ from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
-from typing import Any, Protocol
+from typing import Any, Final, Protocol
 
 from api_backend.bq.names import qualified
 from api_backend.bq.reader import BigQueryReader, Param
@@ -85,6 +85,19 @@ class ReviewsRepository(Protocol):
     ) -> dict[tuple[str, str], Group]: ...
 
 
+# Valor que ya usa el portal para "sin predicción".
+HIDDEN: Final = "'NO_PREDICTED'"
+
+
+def _masked(column: str, hidden: str = "NULL") -> str:
+    """Oculta la columna de una reseña que está en la muestra a ciegas.
+
+    La muestra de monitoreo se revisa sin ver la predicción del modelo; la
+    reseña vuelve a mostrarse cuando su revisión se envía.
+    """
+    return f"IF(b.id_resena IS NULL, {column}, {hidden})"
+
+
 def _ts(day: date) -> datetime:
     return datetime(day.year, day.month, day.day, tzinfo=UTC)
 
@@ -119,7 +132,9 @@ class BigQueryReviewsRepository:
             "p.bank_id IN UNNEST(@banks)",
         ]
         if f.sentiment:
-            where.append("p.sentiment IN UNNEST(@sentiment)")
+            where.append(
+                f"{_masked('p.sentiment', HIDDEN)} IN UNNEST(@sentiment)"
+            )
             params.append(
                 Param("sentiment", "STRING", list(f.sentiment), array=True)
             )
@@ -167,17 +182,26 @@ class BigQueryReviewsRepository:
             "WHERE x.fecha >= @from_ts AND x.fecha < @to_ts "
             "AND x.bank_id IN UNNEST(@banks) AND x.topic_id >= 0 "
             "GROUP BY x.id_resena), "
+            "b AS (SELECT DISTINCT id_resena "
+            f"FROM {self._table('hitl_queue')} "
+            "WHERE reason = 'monitor_sample' "
+            "AND COALESCE(status, 'queued') != 'submitted'), "
             "h AS (SELECT DISTINCT id_resena "
             f"FROM {self._table('hitl_reviews')} "
             "WHERE TRUE AND task = 'sentiment'), "
             "base AS (SELECT p.id_resena, p.bank_id, p.text_key, p.fecha, "
-            "p.version_app, p.estrellas, p.sentiment, p.p_neg, p.p_neu, "
-            "p.p_pos, p.confidence, p.model_version, a.families, "
+            "p.version_app, p.estrellas, "
+            f"{_masked('p.sentiment', HIDDEN)} AS sentiment, "
+            f"{_masked('p.p_neg')} AS p_neg, {_masked('p.p_neu')} AS p_neu, "
+            f"{_masked('p.p_pos')} AS p_pos, "
+            f"{_masked('p.confidence')} AS confidence, "
+            f"{_masked('p.model_version')} AS model_version, a.families, "
             "a.flag_update, a.flag_security, a.prompt_version, t.topic_ids, "
             "h.id_resena IS NOT NULL AS hitl_reviewed "
             f"FROM {self._table('review_predictions_current')} AS p "
             "LEFT JOIN a USING (id_resena) LEFT JOIN t USING (id_resena) "
             "LEFT JOIN h USING (id_resena) "
+            "LEFT JOIN b ON b.id_resena = p.id_resena "
             f"WHERE {' AND '.join(where)}) "
         )
         return sql, params

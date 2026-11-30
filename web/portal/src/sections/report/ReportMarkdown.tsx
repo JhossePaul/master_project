@@ -9,6 +9,17 @@ import { chapterByFile, META, REPO_URL } from "./content";
 import { Mermaid } from "./Mermaid";
 import { resolveLink } from "./parse";
 
+/** Ruta del portal de un documento de gobernanza (`model_card.md`). */
+export function governanceHref(file: string, hash: string): string {
+  const slug = {
+    "model_card.md": "model-card",
+    "data_card.md": "data-card",
+    "ethical_fmea_matrix.md": "fmea",
+  }[file];
+  const base = slug ? `/gobernanza/${slug}` : null;
+  return base ? (hash ? `${base}#${hash}` : base) : "";
+}
+
 function repoHref(path: string, hash: string): string {
   const ref = META.commit ?? "main";
   return `${REPO_URL}/blob/${ref}/${path}${hash ? `#${hash}` : ""}`;
@@ -20,15 +31,17 @@ function chapterHref(slug: string, hash: string): string {
 }
 
 function ReportLink({
+  baseDir,
   fromFile,
   href = "",
   children,
 }: {
+  baseDir: string;
   fromFile: string;
   href?: string;
   children?: ReactNode;
 }) {
-  const link = resolveLink(fromFile, href);
+  const link = resolveLink(fromFile, href, baseDir);
   const cls =
     "text-green-700 underline decoration-green-300 underline-offset-2";
   switch (link.kind) {
@@ -45,6 +58,25 @@ function ReportLink({
       if (!chapter) return <span>{children}</span>;
       return (
         <Link className={cls} to={chapterHref(chapter.slug, link.hash)}>
+          {children}
+        </Link>
+      );
+    }
+    case "governance": {
+      const to = governanceHref(link.file, link.hash);
+      if (!to)
+        return (
+          <a
+            className={cls}
+            href={repoHref(`docs/governance/${link.file}`, link.hash)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {children}
+          </a>
+        );
+      return (
+        <Link className={cls} to={to}>
           {children}
         </Link>
       );
@@ -70,7 +102,11 @@ function ReportLink({
   }
 }
 
-function components(fromFile: string, figureLabel?: string): Components {
+function components(
+  fromFile: string,
+  baseDir: string,
+  figureLabel?: string,
+): Components {
   return {
     h1: ({ node: _n, ...p }) => (
       <h1
@@ -107,7 +143,7 @@ function components(fromFile: string, figureLabel?: string): Components {
       />
     ),
     a: ({ node: _n, href, children }) => (
-      <ReportLink fromFile={fromFile} href={href}>
+      <ReportLink baseDir={baseDir} fromFile={fromFile} href={href}>
         {children}
       </ReportLink>
     ),
@@ -157,10 +193,13 @@ function components(fromFile: string, figureLabel?: string): Components {
 export function ReportMarkdown({
   markdown,
   fromFile,
+  baseDir = "docs/thesis",
   figureLabel,
 }: {
   markdown: string;
   fromFile: string;
+  /** Directorio del repositorio de `fromFile`, para resolver sus enlaces. */
+  baseDir?: string;
   figureLabel?: string;
 }) {
   return (
@@ -168,7 +207,7 @@ export function ReportMarkdown({
       skipHtml
       remarkPlugins={[remarkGfm, remarkMath]}
       rehypePlugins={[rehypeSlug, rehypeKatex]}
-      components={components(fromFile, figureLabel)}
+      components={components(fromFile, baseDir, figureLabel)}
     >
       {markdown}
     </ReactMarkdown>

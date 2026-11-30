@@ -9,9 +9,9 @@ describe("accesibilidad", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("el shell con una sección en construcción no tiene violaciones", async () => {
-    const { container } = renderApp("/gobernanza");
-    await screen.findByText("En construcción");
+  it("la sección de gobernanza no tiene violaciones", async () => {
+    const { container } = renderApp("/gobernanza/fmea");
+    await screen.findByRole("heading", { level: 1 });
     expect(await axe(container)).toHaveNoViolations();
   });
 });
