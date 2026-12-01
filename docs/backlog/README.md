@@ -10,8 +10,7 @@ Orden recomendado. Cada cambio de permisos o de infraestructura se aplica con la
 
 | # | Qué | Terminado cuando |
 | :-: | :--- | :--- |
-| T1 | **Desplegar los cambios técnicos del 2026-11-30:** protección del bucket, el dataset y las tablas; avisos de fallas; limpieza de Kaggle y `rescore/`, y la nueva condición de `promote`. Las cuatro suscripciones de Pub/Sub ya existen sin caducidad | El plan no borra ni reemplaza nada y se comprueba en dev |
-| T2 | **Reducir los permisos de Cloud Build** en los [pasos de la guía](../operations/deployment.md), con aprobación para cada cambio, y revisar las tres cuentas propietarias | Los builds funcionan sin `storage.admin` de proyecto y el autor confirma qué cuentas deben quedar |
+| T1 | **Reducir los permisos de Cloud Build** en los [pasos de la guía](../operations/deployment.md), con aprobación para cada cambio, y revisar las tres cuentas propietarias | Los builds funcionan sin `storage.admin` de proyecto y el autor confirma qué cuentas deben quedar |
 
 Después de cada sesión de etiquetado se corre el [respaldo de las tablas humanas](../operations/deployment.md#bucket-protegido).
 
@@ -40,7 +39,7 @@ No bloquean la entrega. Se retoman solo si aparece la condición.
 
 | Qué | Cuándo retomarlo |
 | :--- | :--- |
-| Borrar las copias locales (FMEA F-11) | Después de T1 y T2 y de decidir si hace falta otra copia fuera del proyecto. Antes, `load-local`, `upload-gold-ids` y la validación de temas diarios tendrían que leer de GCS |
+| Borrar las copias locales (FMEA F-11) | Después de T1 y de decidir si hace falta otra copia fuera del proyecto. Antes, `load-local`, `upload-gold-ids` y la validación de temas diarios tendrían que leer de GCS |
 | Plata, oro, modelo y bancos fijos en el código | Con un oro nuevo, otro modelo u otro banco |
 | Avisos cuando el delta o el monitor omiten un paso y solo lo registran | Si los avisos de fallas no bastan para verlo |
 | Duración y costo del monitor; costo de la ingesta | Si hace falta medir todo el costo; el de la ingesta necesita la exportación de Cloud Billing |
